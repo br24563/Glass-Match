@@ -193,6 +193,10 @@ class GlassDatabase:
         for frame in (db.properties, db.sellmeier, db.spectral_nk):
             if not frame.empty and "glass_id" in frame.columns:
                 frame["glass_id"] = frame["glass_id"].astype(str)
+        # Bulk properties of crystals from cited vendor datasheets, attached
+        # to the literature pages they describe (material_properties.py).
+        from glassmatch import material_properties as _mp
+        _mp.attach(db)
         return db
 
     def glass_ids(self) -> list:

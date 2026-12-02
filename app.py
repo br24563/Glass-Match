@@ -314,6 +314,13 @@ include_all_temps = st.sidebar.checkbox(
          "temperature, not another material: one crystal otherwise fills the "
          "results with a row per temperature. Hidden by default; n(T) for a "
          "crystal is in Glass Detail.")
+one_per_material = st.sidebar.checkbox(
+    "One row per crystal (its best-ranked measurement)", value=True,
+    help="A crystal is in the database once per published measurement "
+         "(silicon by Li, by Franta ...). Those are different numbers for one "
+         "material, so the results show the best-ranked one and say how many "
+         "it stands for. Untick to list, and open in Glass Detail, each "
+         "measurement.")
 require_data = st.sidebar.checkbox("Require available data (missing = fail)",
                                    value=False,
                                    help="If off, missing data is flagged, not failed.")
@@ -458,6 +465,11 @@ if not include_all_temps:
     results = results[results["glass"].map(gm_band.at_room_temperature)
                       ].reset_index(drop=True)
 n_temp_hidden = _n_before - len(results)
+_n_before = len(results)
+if one_per_material:
+    from glassmatch.matching import one_row_per_material as _one_row  # noqa: E402
+    results = _one_row(results, gm_band.material_keys(db))
+n_pages_folded = _n_before - len(results)
 results.attrs.update(_attrs)
 n_band_data_removed = 0
 if bands_required:

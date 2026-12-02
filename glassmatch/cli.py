@@ -2,6 +2,7 @@
 
     glassmatch version
     glassmatch info N-BK7
+    glassmatch find 517642                   # by glass code; also "fused silica"
     glassmatch n N-BK7 486.1 587.6 656.3 1064
     glassmatch search --nd 1.50:1.55 --vd 60:70 --top 10
     glassmatch search --nd 1.6:1.8 --band 0.4:0.7 --tmin 99 --thickness 10
@@ -30,20 +31,37 @@ def _range(text):
 
 
 def _resolve(db, name: str, maker: str | None = None) -> str:
-    """A glass_id from an id or a glass name; errors on no or several hits."""
-    g = db.glasses
-    if (g["glass_id"] == name).any():
+    """A glass_id from an id, a catalog name, a glass code or a crystal's
+    material (glassmatch.lookup); errors on no or several hits."""
+    from glassmatch import lookup
+    if (db.glasses["glass_id"] == name).any():
         return name
-    hit = g[g["glass_name"].astype(str).str.upper() == name.upper()]
-    if maker:
-        hit = hit[hit["manufacturer_id"].astype(str).str.upper() == maker.upper()]
-    if hit.empty:
-        raise SystemExit(f"no glass named {name!r}"
-                         + (f" from {maker}" if maker else ""))
-    if len(hit) > 1:
-        raise SystemExit(f"{name!r} is ambiguous: "
-                         + ", ".join(hit["glass_id"]) + " (use the id or --maker)")
-    return str(hit["glass_id"].iloc[0])
+    try:
+        return lookup.resolve(db, name, maker)
+    except LookupError as e:
+        raise SystemExit(str(e))
+
+
+def cmd_find(args) -> int:
+    from glassmatch import lookup
+    db = _db()
+    hits = lookup.find(db, args.query, args.maker, every_kind=True)
+    if hits.empty:
+        print(f"nothing matches {args.query!r}")
+        return 1
+    how = {"id": "glass id", "name": "catalog name",
+           "name~": "catalog name, ignoring hyphens and spaces",
+           "code": "glass code (n_d, V_d)",
+           "material": "literature measurement of this material",
+           "contains": "name contains the query"}
+    kinds = list(dict.fromkeys(hits["match"]))
+    print(f"{len(hits)} match(es) for {args.query!r} - "
+          + "; ".join(f"{k}: {how[k]}" for k in kinds))
+    with pd.option_context("display.width", 200, "display.max_columns", 20):
+        print(hits.head(args.top).to_string(index=False))
+    if len(hits) > args.top:
+        print(f"... {len(hits) - args.top} more (--top)")
+    return 0
 
 
 def _db():
@@ -89,6 +107,10 @@ def cmd_info(args) -> int:
             unit = "" if unit != unit else unit
             print(f"  {label}: {r['value']} {unit}  [{r['data_type']}, "
                   f"{r['source_id']}]")
+            if str(r["data_type"]).startswith("datasheet"):
+                # A hand-transcribed value: its conditions and the second
+                # datasheet that confirms it are part of the answer.
+                print(f"      {r['notes']}")
     return 0
 
 
@@ -182,8 +204,22 @@ def cmd_search(args) -> int:
             # No value in a band = removed, not "missing".
             summary = summary[summary["glass_id"].map(
                 lambda g: trans.get(g) is not None)]
+    # Crystals and IR materials have no catalog n_d. They are judged, and
+    # shown, on n at a reference wavelength instead - the centre of the first
+    # band unless --n-ref says otherwise - and the output says so.
+    n_ref = args.n_ref
+    if n_ref is None:
+        n_ref = ((bands[0][0] + bands[0][1]) / 2.0 * 1000.0 if args.band
+                 else 587.5618)
+    nd_override = {}
+    for gid, nd in zip(summary["glass_id"], summary["nd"]):
+        if nd is None or nd != nd:
+            v, _ = db.n_at(str(gid), n_ref)
+            if v is not None:
+                nd_override[str(gid)] = v
     out = match_glasses(summary, req, DEFAULT_WEIGHTS, transmissions=trans,
-                        require_data=args.require_data)
+                        require_data=args.require_data,
+                        nd_override=nd_override)
     keep = set(AVAILABLE_STATUSES) | ({"obsolete"} if args.include_obsolete else set())
     if args.preferred:
         keep = {"preferred"}
@@ -199,6 +235,20 @@ def cmd_search(args) -> int:
                   "room temperature hidden (--all-temperatures to include)",
                   file=sys.stderr)
         out = out[room]
+    if not args.all_pages:
+        # Several published measurements of one crystal are one material.
+        from glassmatch.band import material_keys
+        from glassmatch.matching import one_row_per_material
+        n_rows = len(out)
+        out = one_row_per_material(out, material_keys(db))
+        if len(out) < n_rows:
+            print(f"{n_rows - len(out)} further measurement(s) of crystals "
+                  "already listed folded into their best-ranked one "
+                  "(--all-pages to list each)", file=sys.stderr)
+    n_shown = int(out["glass_id"].isin(nd_override).sum())
+    if n_shown:
+        print(f"nd is n at {n_ref:g} nm for {n_shown} material(s) with no "
+              "catalog n_d (--n-ref to change)", file=sys.stderr)
     if args.band:
         out = out.assign(transmission_pct=out["glass_id"].map(trans),
                          **{c: out["glass_id"].map(v) for c, v in per_band.items()})
@@ -206,6 +256,8 @@ def cmd_search(args) -> int:
                         "density", "cte", "dn_dt", "transmission_pct",
                         *per_band)
             if c in out.columns]
+    if "measurements" in out.columns and (out["measurements"] > 1).any():
+        cols.append("measurements")
     extra = [c.strip() for c in (args.columns or "").split(",") if c.strip()]
     where = {}
     for w in args.where or []:
@@ -584,6 +636,12 @@ def build_parser() -> argparse.ArgumentParser:
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("version", help="package and data version").set_defaults(
         func=cmd_version)
+    p = sub.add_parser("find", help="every material a name, glass code "
+                       "(517642) or crystal (\"fused silica\") can mean")
+    p.add_argument("query")
+    p.add_argument("--maker")
+    p.add_argument("--top", type=int, default=40)
+    p.set_defaults(func=cmd_find)
     p = sub.add_parser("info", help="one glass, every property with its source")
     p.add_argument("glass")
     p.add_argument("--maker")
@@ -645,6 +703,14 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--all-temperatures", action="store_true",
                    help="include crystal measurements made away from room "
                         "temperature (15-30 C); hidden by default")
+    p.add_argument("--all-pages", action="store_true",
+                   help="list every published measurement of a crystal, not "
+                        "only its best-ranked one")
+    p.add_argument("--n-ref", type=float, metavar="NM",
+                   help="wavelength (nm) at which materials with no catalog "
+                        "n_d (crystals, IR materials) are judged and shown; "
+                        "default: the centre of the first --band, else the "
+                        "d line")
     p.add_argument("--require-data", action="store_true")
     p.add_argument("--top", type=int, default=20)
     p.add_argument("--columns", help="extra columns, comma-separated "

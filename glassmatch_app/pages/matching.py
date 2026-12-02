@@ -50,6 +50,10 @@ def render(ctx):
         st.caption(f"{ctx.n_temp_hidden:,} crystal measurement(s) made away "
                    "from room temperature are hidden (sidebar: 'Include "
                    "crystal measurements away from room temperature').")
+    if getattr(ctx, "n_pages_folded", 0):
+        st.caption(f"{ctx.n_pages_folded:,} further measurement(s) of crystals "
+                   "already listed are folded into their best-ranked one "
+                   "(sidebar: 'One row per crystal').")
     if n_excluded:
         detail = ", ".join(f"{r['glass_id']} (no {r['blocking_missing']})"
                            for r in excluded_examples[:3])

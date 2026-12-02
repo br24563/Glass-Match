@@ -16,6 +16,17 @@ numbers, values "typical for this glass type", or anything you cannot attribute.
 you are unsure whether a number is manufacturer-reported or derived, say so in the
 notes and label it `data_type=calculated` — guessing is worse than a gap.
 
+Values typed in by hand are accepted in one place only,
+`data/normalized/material_properties.csv` (crystal bulk properties that no
+catalog file gives), and only when **two independent datasheets** state the
+same value: put the first in `source_id`, the second in `confirmed_by` /
+`confirmed_value`, copy the vendor's conditions (temperature, indenter load,
+orientation) into `conditions`, and add both pages to `sources.csv` with
+their URL and access date. A CTE needs a stated temperature inside
+-30 ... +70 °C, and none is given for a birefringent crystal. `pytest
+tests/test_material_properties.py` refuses a row that breaks a rule. Never
+enter a value from memory, a handbook you have not opened, or one source.
+
 Missing data is fine. Fabricated data is not. A glass with three sourced properties
 is useful; a glass with fifteen invented ones is actively harmful.
 
@@ -76,7 +87,8 @@ SCHOTT-N-BK7,density,2.51,g/cm3,,manufacturer,SCHOTT-DS-2025,June 2025 datasheet
 ```
 
 - `glass_id` must already exist in `glasses.csv` (format `<MANUFACTURER>-<CODE>`).
-- `data_type` is one of `manufacturer`, `calculated`, `interpolated`, `user_imported`.
+- `data_type` is one of `manufacturer`, `calculated`, `interpolated`, `user_imported`
+  (`datasheet (transcribed)` belongs to `material_properties.csv` only).
 - Use `reference_wavelength` for anything wavelength-dependent (n_d = 587.6 nm).
 - Units follow `glassmatch/database.py` (`PROPERTY_UNITS`); use nm internally and
   µm only where the source reports µm.

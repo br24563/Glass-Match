@@ -4,6 +4,42 @@ All notable changes to GlassMatch. This project follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html); data-only releases bump
 the patch version, schema/format changes bump the minor version.
 
+## [Unreleased]
+
+### Changed - check these when upgrading from 0.9.2
+- **Searches show one row per crystal.** A crystal is in the database once
+  per published measurement; the results now show the best-ranked one with
+  a `measurements` count instead of a row each (silicon: 4 room-temperature
+  rows -> 1). App: *One row per crystal*; CLI: `--all-pages` lists each.
+- **`glassmatch search` judges materials with no catalog n_d on n at a
+  reference wavelength**, as the app does: the centre of the first `--band`,
+  else the d line; `--n-ref NM` sets it, and the output says which rows it
+  applies to. IR glasses and crystals showed `nd` as NaN and lost score for
+  a "missing" index (3-5 um: chalcogenides 79.0 -> 100.0).
+
+### Added
+- **Crystal bulk properties from cited vendor datasheets**
+  (`data/normalized/material_properties.csv`, `glassmatch/material_properties.py`):
+  density, CTE and Knoop hardness for CaF2, Ge, Si, ZnSe, KBr, NaCl and
+  sapphire density - 17 values, each from a TYDEX datasheet and confirmed
+  by Edmund Optics' IR table within 1-5 %, with the vendor's conditions.
+  Data type `datasheet (transcribed)`; attached to the 45 bulk,
+  room-temperature literature pages of those materials, never replacing a
+  parsed value. Crystals can now be filtered on density and CTE, and **a
+  lens using one gets a thermal focus shift** (it was refused for "no
+  CTE"), noted as using a datasheet point value. The first hand-entered
+  values in the database: the rules are in CONTRIBUTING.md and checked by
+  `tests/test_material_properties.py`; values the two sources disagree on
+  (ZnS density, sapphire hardness) and single-source materials (BaF2, KCl,
+  GaAs, MgF2) stay missing (VALIDATION.md section 12).
+- **Find a material the way it is asked for** (`glassmatch/lookup.py`,
+  `glassmatch find QUERY`): catalog name with or without hyphens (`NBK7`),
+  six-digit glass code (`517642`, `517642.251`), or a crystal's formula,
+  name or common name (`CaF2`, `calcium fluoride`, `fused silica`) - the
+  material names are read from the database, not a hand-kept list. `info`,
+  `n`, `dndt` and `export-*` accept the same; a query that means several
+  glasses lists them and is never resolved to one.
+
 ## [0.9.2] - 2026-11-12 (data version 2026.11.12)
 
 ### Changed - check these when upgrading from 0.9.1
