@@ -537,6 +537,14 @@ def _scaled(db, rx: Prescription, t_c: float, mount_cte: float,
         if v is None:
             raise PrescriptionError(f"{g}: no CTE in the database")
         cte[g] = v * 1e-6
+        for r in db.property_provenance(g, "cte"):
+            if str(r.get("data_type", "")).startswith("datasheet"):
+                # A crystal's CTE from a vendor datasheet is its value at
+                # one temperature, not a glass catalog's -30/+70 C mean.
+                notes.append(f"{g}: CTE {v:g}e-6/K is a vendor datasheet "
+                             f"value ({r['source_id']}; {r['notes'].split(';')[0]}), "
+                             "used as constant over the span")
+                break
     if not (CTE_RANGE[0] <= t_c <= CTE_RANGE[1]):
         if not allow_cte_extrapolation:
             raise PrescriptionError(

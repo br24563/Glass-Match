@@ -10,6 +10,27 @@ import pandas as pd
 import streamlit as st
 
 
+def with_other_measurements(db, ids, all_temperatures=False):
+    """ids, each crystal followed by the other literature pages of the same
+    material (glassmatch.band.material_keys) - the measurements "one row per
+    crystal" folded away. Pages measured away from room temperature are
+    added only when those are shown too."""
+    from glassmatch.band import at_room_temperature, material_keys
+    keys = material_keys(db)
+    g = db.glasses[db.glasses["manufacturer_id"].astype(str) == "RII"]
+    by_key = {}
+    for gid, name in zip(g["glass_id"].astype(str), g["glass_name"].astype(str)):
+        if all_temperatures or at_room_temperature(name):
+            by_key.setdefault(keys.get(gid, gid), []).append(gid)
+    out, seen = [], set()
+    for gid in ids:
+        for x in [gid] + sorted(by_key.get(keys.get(str(gid), str(gid)), [])):
+            if x not in seen:
+                seen.add(x)
+                out.append(x)
+    return out
+
+
 def render(ctx):
     _candidates_for = ctx._candidates_for
     _data_key = ctx._data_key
@@ -20,7 +41,14 @@ def render(ctx):
     trans = ctx.trans
     trans_basis = ctx.trans_basis
     st.header("Glass detail + provenance")
-    gid = st.selectbox("Glass", scoped["glass_id"].tolist() if len(scoped) else results["glass_id"].tolist())
+    pool = scoped["glass_id"].tolist() if len(scoped) else results["glass_id"].tolist()
+    if getattr(ctx, "one_per_material", False):
+        pool = with_other_measurements(db, pool,
+                                       getattr(ctx, "include_all_temps", False))
+    gid = st.selectbox("Glass", pool,
+                       help="A crystal folded to one row in the results is "
+                            "followed here by its other published "
+                            "measurements, so each can be opened.")
     row = db.get_glass_row(gid)
     mfr = db.get_manufacturer_row(str(row["manufacturer_id"]))
     c1, c2, c3 = st.columns(3)

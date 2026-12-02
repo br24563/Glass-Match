@@ -59,7 +59,7 @@ def test_search_hides_off_room_temperature_crystal_pages_by_default():
     rest on request."""
     root = Path(__file__).resolve().parents[1]
     base = [sys.executable, "-m", "glassmatch.cli", "search", "--band", "3:5",
-            "--require-band-data", "--top", "400"]
+            "--require-band-data", "--top", "400", "--all-pages"]
     room = subprocess.run(base, capture_output=True, text=True, cwd=root)
     every = subprocess.run(base + ["--all-temperatures"], capture_output=True,
                            text=True, cwd=root)

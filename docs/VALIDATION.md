@@ -395,6 +395,31 @@ Open, not changed here: temperature-specific crystal pages are still separate
 materials (their temperature is now in the name); using them in n(λ, T) is
 cryogenic work for a later phase.
 
+## 12. Crystal bulk properties transcribed from datasheets
+
+The 232 literature pages give crystals an index and nothing else, so a
+crystal could not be filtered on density or CTE and the lens thermal model
+refused any design that used one. `material_properties.csv` adds 17 values
+for 7 materials (CaF₂, Ge, Si, ZnSe, KBr, NaCl density/CTE/Knoop where
+available; sapphire density), from TYDEX's material pages, each confirmed
+by Edmund Optics' IR materials table:
+
+| Check | Rule | Result |
+|---|---|---|
+| Second source | `confirmed_value` within 1 % (density) / 5 % (CTE, Knoop) | all 17 rows; largest CaF₂ CTE 18.5 vs 18.85 (1.9 %) |
+| Rejected for disagreement | the two sources differ | ZnS density (4.09 vs 5.27), sapphire Knoop (2000 vs 2200), ZnS CTE |
+| Rejected as single-source | only one datasheet found | BaF₂, KCl, GaAs, MgF₂ (all properties) |
+| Rejected by scope | CTE given as a 20-1000 °C mean; family mixes two materials | fused silica / crystal quartz (one `glass_family`) |
+| Rejected as anisotropic | CTE differs by axis | sapphire, quartz CTE |
+| Errors seen on vendor pages | caught by the two-source rule | Si Young's modulus "1.89e10 Pa"; ZnS density = ZnSe's |
+
+Attached to 45 pages: bulk, not film, measured at 15-30 °C or at an
+unstated temperature; a CTE never to a single o- or e-ray page. A
+literature page that already has a value from any other source keeps it.
+A silicon singlet at 3-5 µm now gets a thermal focus shift (20 → 40 °C,
+aluminium mount), with a note that the CTE is a datasheet point value.
+*Pinned by* `tests/test_material_properties.py`.
+
 ## Not validated
 
 * LZOS, Corning and the IR / polymer makers come from a third-party mirror
@@ -404,6 +429,9 @@ cryogenic work for a later phase.
   shown as such, with their citation. Nonlinear-index (n2) measurements are
   shown verbatim, one per paper, never averaged: n2 depends on pulse duration
   and method.
+* Crystal density, CTE and hardness (§12) are vendor datasheet figures for
+  the material in general - not for the sample a literature page measured,
+  and not for a particular vendor's grade or orientation.
 * Abrasion, grindability and chemical-resistance classes are each maker's own
   scale; GlassMatch shows them per glass and does not compare them across
   makers.

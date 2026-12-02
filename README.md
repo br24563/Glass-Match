@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 Open-source optical glass selection, comparison, and material database.
-**2,959 materials · 18 source collections · 364 traceable sources** · data
+**2,959 materials · 18 source collections · 372 traceable sources** · data
 version pinned by [`MANIFEST.json`](data/normalized/MANIFEST.json) ·
 [how the data is validated](docs/VALIDATION.md) — search,
 rank, compare, and inspect provenance for oxide glasses, crystals, IR
@@ -179,6 +179,7 @@ so it is never stale. `GLASSMATCH_CACHE=0` turns it off.
 ```text
 glassmatch version                      # package + data version, counts
 glassmatch info N-BK7                   # every property with its source
+glassmatch find 517642                  # by glass code, name, or "fused silica"
 glassmatch n N-BK7 486.1 587.6 1064     # index; never extrapolated
 glassmatch search --nd 1.5:1.55 --vd 60:70 --preferred --top 10
 glassmatch search --nd 1.6:1.8 --band 0.4:0.7 --tmin 99 --thickness 10 --csv out.csv
@@ -201,6 +202,7 @@ glassmatch band --preset LWIR                   # V and P at 8/10/12 um
 glassmatch lens ir_design.zmx --design-band LWIR -T 60   # IR lens, thermal focus
 glassmatch search --band 8:12 --tmin 50 --require-band-data
 glassmatch search --band 3:5 --tmin 50 --basis external   # uncoated blanks
+glassmatch search --band 8:12 --nd 2.4:2.7 --n-ref 10000  # IR: n at 10 um
 glassmatch export-codev N-BK7 E-FD5 -o private.seq   # CODE V private catalog
 glassmatch check                        # data matches its manifest
 ```
@@ -421,9 +423,22 @@ are disambiguated with status-flag suffixes — zero duplicate `glass_id`s.
   row records the download page, publication date and access date.
 - Mirror `.agf` files (LZOS, Corning, IR and polymer makers, which publish no
   current catalog): `mirror-vintage-unknown; verify vs manufacturer catalog`.
-- Every glass value comes from a parsed catalog record; nothing is
-  hand-transcribed. The curated substitution pairs in `equivalents.csv` cite
-  the manufacturer catalogs as cross-references only.
+- Every glass value comes from a parsed catalog record. The one exception
+  is `material_properties.csv`: density, CTE and Knoop hardness of
+  crystals (which no parsable catalog gives), typed in from vendors'
+  published datasheets. Each value names its datasheet (URL, access date)
+  **and a second, separately fetched datasheet that states the same value**
+  - within 1 % for density, 5 % for CTE and hardness - with the vendor's
+  conditions (temperature, indenter). They carry their own data type,
+  `datasheet (transcribed)`, rank below every parsed value, and are attached
+  only to bulk, room-temperature literature pages of that material. A CTE
+  is the vendor's value at one temperature inside -30/+70 °C, never a
+  catalog mean, and is given only for cubic crystals; the lens thermal model
+  says so when it uses one. Values the two datasheets disagree on stay
+  missing (zinc sulphide's density, sapphire's hardness), as do materials
+  only one datasheet covers. `tests/test_material_properties.py` checks
+  every rule on the shipped file. The curated substitution pairs in
+  `equivalents.csv` cite the manufacturer catalogs as cross-references only.
 - No scraping behind access controls.
 
 **Crystals and tabulated optical constants are a different case.** The 199

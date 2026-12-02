@@ -1,5 +1,5 @@
 {
-  "data_version": "2026.11.12",
+  "data_version": "2026.12.01",
   "files": {
     "dn_dt_measured.csv": {
       "rows": 116668,
@@ -17,6 +17,10 @@
       "rows": 18,
       "sha256": "7d488df8a1ed7f8cffd883df33507d7f02a4f9e62821fea6aa687c732c7cf29d"
     },
+    "material_properties.csv": {
+      "rows": 17,
+      "sha256": "be51c5681b87880e994ed956337cf7f963ce18d69dcfc134ec523f066362f5a2"
+    },
     "nonlinear_n2.csv": {
       "rows": 177,
       "sha256": "27c70fb7066d0a388a6b7959676067f892e8b28ee48888960710c2bb687593e2"
@@ -30,8 +34,8 @@
       "sha256": "d34e5b97e74f4698547c7b9c090f87448090a9a0a1585c418832a1f8aa00dbdb"
     },
     "sources.csv": {
-      "rows": 364,
-      "sha256": "7d647d88cf062091378f3442e18051b5e83021ddfd029e726c0463be3a7b9d44"
+      "rows": 372,
+      "sha256": "7f4690567c6186696fcec7279cdaebfb640b3c973fc6ab7cd6a758b394a955c6"
     },
     "spectral_nk.csv": {
       "rows": 143181,
@@ -55,7 +59,7 @@
     "manufacturers": 18,
     "materials": 2959,
     "obsolete": 1202,
-    "sources": 364,
+    "sources": 372,
     "verified_dispersion_fits": 2789
   }
 }

@@ -1,0 +1,18 @@
+material,property,value,unit,conditions,data_type,source_id,confirmed_by,confirmed_value,notes
+Calcium fluoride (fluorite),density,3.18,g/cm3,300 K,datasheet (transcribed),TYDEX-CAF2-WEB-2026-11-13,EDMUND-IR-MATERIALS-WEB-2026-11-13,3.18,
+Calcium fluoride (fluorite),cte,18.5,1e-6/K,300 K,datasheet (transcribed),TYDEX-CAF2-WEB-2026-11-13,EDMUND-IR-MATERIALS-WEB-2026-11-13,18.85,Value at the stated temperature - not a mean over -30/+70 C.
+Calcium fluoride (fluorite),knoop_hardness,158.3,HK,200 g indenter; (100),datasheet (transcribed),TYDEX-CAF2-WEB-2026-11-13,EDMUND-IR-MATERIALS-WEB-2026-11-13,158.3,
+Germanium,density,5.323,g/cm3,298 K,datasheet (transcribed),TYDEX-GE-WEB-2026-11-13,EDMUND-IR-MATERIALS-WEB-2026-11-13,5.33,
+Germanium,cte,6.1,1e-6/K,293 K,datasheet (transcribed),TYDEX-GE-WEB-2026-11-13,EDMUND-IR-MATERIALS-WEB-2026-11-13,6.1,Value at the stated temperature - not a mean over -30/+70 C.
+Silicon,density,2.329,g/cm3,,datasheet (transcribed),TYDEX-SI-WEB-2026-11-13,EDMUND-IR-MATERIALS-WEB-2026-11-13,2.33,
+Silicon,cte,2.55,1e-6/K,25 C,datasheet (transcribed),TYDEX-SI-WEB-2026-11-13,EDMUND-IR-MATERIALS-WEB-2026-11-13,2.55,Value at the stated temperature - not a mean over -30/+70 C.
+Zinc selenide,density,5.27,g/cm3,300 K,datasheet (transcribed),TYDEX-ZNSE-WEB-2026-11-13,EDMUND-IR-MATERIALS-WEB-2026-11-13,5.27,CVD zinc selenide.
+Zinc selenide,cte,7.1,1e-6/K,273 K,datasheet (transcribed),TYDEX-ZNSE-WEB-2026-11-13,EDMUND-IR-MATERIALS-WEB-2026-11-13,7.1,Value at the stated temperature - not a mean over -30/+70 C. The same page gives 7.8 at 373 K and 8.3 at 473 K. CVD zinc selenide.
+Zinc selenide,knoop_hardness,120,HK,50 g indenter,datasheet (transcribed),TYDEX-ZNSE-WEB-2026-11-13,EDMUND-IR-MATERIALS-WEB-2026-11-13,120,CVD zinc selenide.
+Potassium bromide,density,2.753,g/cm3,300 K,datasheet (transcribed),TYDEX-KBR-WEB-2026-11-13,EDMUND-IR-MATERIALS-WEB-2026-11-13,2.75,
+Potassium bromide,cte,43,1e-6/K,300 K,datasheet (transcribed),TYDEX-KBR-WEB-2026-11-13,EDMUND-IR-MATERIALS-WEB-2026-11-13,43,Value at the stated temperature - not a mean over -30/+70 C.
+Potassium bromide,knoop_hardness,7,HK,200 g indenter; (100),datasheet (transcribed),TYDEX-KBR-WEB-2026-11-13,EDMUND-IR-MATERIALS-WEB-2026-11-13,7,The same page gives 5.9 in (110).
+Sodium chloride,density,2.17,g/cm3,300 K,datasheet (transcribed),TYDEX-NACL-WEB-2026-11-13,EDMUND-IR-MATERIALS-WEB-2026-11-13,2.17,
+Sodium chloride,cte,44,1e-6/K,273 K,datasheet (transcribed),TYDEX-NACL-WEB-2026-11-13,EDMUND-IR-MATERIALS-WEB-2026-11-13,44,Value at the stated temperature - not a mean over -30/+70 C.
+Sodium chloride,knoop_hardness,18.2,HK,200 g indenter; (100),datasheet (transcribed),TYDEX-NACL-WEB-2026-11-13,EDMUND-IR-MATERIALS-WEB-2026-11-13,18.2,The same page gives 15.2 in (110).
+Aluminium oxide (sapphire),density,3.98,g/cm3,,datasheet (transcribed),TYDEX-SAPPHIRE-WEB-2026-11-13,EDMUND-IR-MATERIALS-WEB-2026-11-13,3.97,

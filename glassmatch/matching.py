@@ -135,6 +135,29 @@ def score_glass(props: dict, requirements: dict, weights: dict,
     return out
 
 
+def one_row_per_material(results: pd.DataFrame, material_of: dict) -> pd.DataFrame:
+    """Ranked results with several measurements of one material folded into
+    the best-ranked of them.
+
+    A crystal is in the database once per published measurement (silicon by
+    Li, by Franta, by Shkondin ...): different numbers for one material, not
+    different materials to choose between. `material_of` maps glass_id ->
+    material key (glassmatch.band.material_keys); `results` must already be
+    in rank order. The kept row is the first of each material, and a
+    `measurements` column says how many rows it stands for - the others are
+    one option away, never dropped silently. attrs are kept.
+    """
+    if results.empty:
+        return results.assign(measurements=pd.Series(dtype=int))
+    key = results["glass_id"].map(lambda g: material_of.get(str(g), str(g)))
+    first = ~key.duplicated()
+    out = results[first].copy()
+    out["measurements"] = key.map(key.value_counts())[first].astype(int)
+    out = out.reset_index(drop=True)
+    out.attrs.update(results.attrs)
+    return out
+
+
 def match_glasses(summary: pd.DataFrame, requirements: dict, weights: dict,
                   transmissions: dict | None = None,
                   require_data: bool = False,

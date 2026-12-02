@@ -50,6 +50,16 @@ Values are internal transmittance (bulk only) unless you pick *Uncoated
 blank* in the sidebar or `--basis external`, which adds the reflection at
 both surfaces for every material alike.
 
+A crystal is listed once, by its best-ranked published measurement, with
+the number of measurements it stands for (`--all-pages`, or untick *One row
+per crystal*, to see each). Materials with no catalog n_d are judged on n
+at a reference wavelength - the band centre on the command line unless
+`--n-ref` sets it - and the output says so.
+
+Not sure of the exact name? `glassmatch find 517642`, `glassmatch find
+NBK7` or `glassmatch find "fused silica"` list what a glass code, a name or
+a crystal can mean.
+
 ## 3. Index at another temperature or in vacuum
 
 **App:** *Glass Detail* → *Index at temperature n(λ, T, p)*: set the
