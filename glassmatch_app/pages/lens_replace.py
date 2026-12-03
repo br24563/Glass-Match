@@ -17,6 +17,65 @@ def _fmt(v, unit="mm", digits=5):
     return "n/a" if v is None or v != v else f"{v:+.{digits}f} {unit}"
 
 
+def _melt_section(db, rx, t_c, mount):
+    """This design with the glasses of the lots you bought, from their melt
+    certificates (glassmatch.melt)."""
+    from glassmatch import melt
+    with st.expander("Melt data: this design with your production lots"):
+        st.caption(
+            "Upload melt certificates (CSV: glass, lot, line, n, and optionally "
+            "accuracy, temperature_c, maker - one row per measured line; line "
+            "'vd' gives V_d). Each lot is fitted as the catalog index plus an "
+            "index and dispersion offset, checked against every measured line, "
+            "and given only between the shortest and longest wavelength "
+            "measured. The design is traced with the lots in place of their "
+            "catalog glasses.")
+        up = st.file_uploader("Melt certificates", type=["csv", "json"],
+                              key="melt_file", accept_multiple_files=True)
+        if not up:
+            return
+        work = melt.working_copy(db)
+        certs = []
+        for f in up:
+            try:
+                certs += melt.read_certificates(
+                    f.name, text=f.getvalue().decode("utf-8-sig"))
+            except (melt.MeltError, ValueError, KeyError) as e:
+                st.error(f"{f.name}: {e}")
+        mapping, fits, problems = melt.load_lots(work, certs)
+        if fits:
+            st.dataframe(pd.DataFrame([f.summary() for f in fits]),
+                         hide_index=True, width="stretch")
+            for f in fits:
+                for n in f.notes:
+                    st.caption(f"{f.base_id} lot {f.lot}: {n}")
+        for glass, lot, why in problems:
+            st.warning(f"{glass} lot {lot}: not used - {why}")
+        if not mapping:
+            return
+        cmp = melt.compare_lens(work, rx, mapping, t_c=t_c, mount_cte=mount)
+        if cmp["reason"]:
+            st.warning(f"Comparison unavailable: {cmp['reason']}")
+        else:
+            st.dataframe(pd.DataFrame(cmp["rows"]), hide_index=True,
+                         width="stretch",
+                         column_config={k: st.column_config.NumberColumn(
+                             format="%.6f") for k in ("catalog", "melt")}
+                         | {"change": st.column_config.NumberColumn(format="%.2e")})
+        for n in cmp["notes"]:
+            st.caption(n)
+        ids = list(work.__dict__.get("_melt_fits", {}))
+        from glassmatch.export_agf import export_agf
+        c1, c2 = st.columns(2)
+        c1.download_button("Lots as Zemax .agf", export_agf(work, ids).text
+                           .encode("utf-8"), "melt_lots.agf",
+                           "application/octet-stream", key="melt_agf")
+        c2.download_button("Lots as CODE V private catalog",
+                           melt.export_codev_lots(work, ids).encode("utf-8"),
+                           "melt_lots.seq", "application/octet-stream",
+                           key="melt_codev")
+
+
 def render(ctx):
     db = ctx.db
     st.header("Lens glass replacement (first-order screening)")
@@ -98,6 +157,8 @@ def render(ctx):
                  f"{_fmt(th['efl_change'])}).")
         for n in th["notes"]:
             (st.warning if n.startswith("EXTRAPOLATED") else st.caption)(n)
+
+    _melt_section(db, rx, t_c if not th["reason"] else None, mount)
 
     st.subheader("Rank replacements")
     glasses = rx.glasses()

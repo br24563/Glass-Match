@@ -75,8 +75,9 @@ def _td_valid(wl_um, *temps) -> str | None:
 
 def _table(db, glass_id: str) -> dict:
     """basis -> wavelength_um -> sorted [(t_lo, t_hi, dn_dt 1e-6/K, ref, sid)],
-    built per glass on first use."""
-    gid = str(glass_id)
+    built per glass on first use. A melt lot (glassmatch.melt) uses its
+    catalog glass's tables: dn/dT is a property of the glass type."""
+    gid = db.__dict__.get("_melt_base", {}).get(str(glass_id), str(glass_id))
     cache = db.__dict__.setdefault("_dndt_tables", {})
     if gid in cache:
         return cache[gid]

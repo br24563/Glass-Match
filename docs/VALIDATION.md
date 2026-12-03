@@ -420,6 +420,29 @@ A silicon singlet at 3-5 µm now gets a thermal focus shift (20 → 40 °C,
 aluminium mount), with a note that the CTE is a datasheet point value.
 *Pinned by* `tests/test_material_properties.py`.
 
+## 13. Melt data
+
+Model: n_melt(λ) = n_cat(λ) + a + b (n_cat(λ) − n_cat(d)) - an index
+offset and a dispersion scale about d that keeps the catalog's relative
+partial dispersions.
+
+| Check | Result |
+|---|---|
+| Recovers a known offset (N-BK7, a = 2.3e-4, b = -3e-3, six lines g...t printed to 8 decimals) | a within 5e-9, b within 1e-6 |
+| n_d / V_d certificate | n_d and (n_d-1)/(n_F-n_C) reproduced exactly; no index outside F...C |
+| A line 1e-4 off on a six-line certificate (accuracy 1e-5) | refused, residuals listed |
+| Accuracy | never finer than half a unit of the last printed digit |
+| Certificate at 30 °C, catalog at 20 °C (N-BK7, lot = catalog) | after conversion with the catalog's relative dn/dT, a < 2e-7; unconverted it would read as an offset of ~2.8e-5 |
+| Registered lot | Zemax formula 1 refit within 1e-6 of the model at 401 points over the span; .agf re-import gives the same n_d and LD = span |
+| Glass with measured dn/dT tables only (CDGM H-ZK1) | the lot uses the catalog glass's tables |
+
+What it does not do: the offset is a model of the lot between the lines it
+measured, not a measurement elsewhere; a certificate with one line gives an
+offset at that wavelength only. Internal transmittance, CTE and dn/dT are
+those of the glass type (inherited and labelled) - a certificate does not
+restate them. Real certificate layouts vary by maker; only the CSV / JSON
+form above is read. *Pinned by* `tests/test_melt.py`.
+
 ## Not validated
 
 * LZOS, Corning and the IR / polymer makers come from a third-party mirror
