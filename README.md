@@ -65,6 +65,12 @@ materials, polymers, and moldables.
   maker's own measured dn/dT tables (116,639 values from five makers'
   workbooks), with the method shown and nothing extrapolated
   ([VALIDATION.md §8](docs/VALIDATION.md)).
+- **Melt data**: give the melt certificate of the lot you bought (indices
+  at its measured lines, or n_d and V_d) and GlassMatch fits the lot as the
+  catalog glass plus an index and dispersion offset, refuses a certificate
+  the offset cannot reproduce within its accuracy, traces your lens with
+  the lots in place of the catalog glasses, and exports them to Zemax and
+  CODE V - only over the wavelengths the certificate measured.
 - **Lens glass replacement** (first-order screening; each replaced element
   keeps its own power by default, the modified design is written back into
   the original .zmx / .seq, `glassmatch audit` scans a folder of designs for
@@ -198,6 +204,7 @@ glassmatch replace design.zmx           # rank replacements for its obsolete gla
 glassmatch replace design.seq N-SF5 --maker SCHOTT --resolve-surface 3
 glassmatch replace design.zmx N-SF5 --use E-FD5 --use-maker HOYA -o new.zmx
 glassmatch audit designs/ --csv obsolete.csv    # obsolete glasses in a folder
+glassmatch melt certs.csv --lens design.zmx -T 40 --agf lots.agf  # your melt lots
 glassmatch band --preset LWIR                   # V and P at 8/10/12 um
 glassmatch lens ir_design.zmx --design-band LWIR -T 60   # IR lens, thermal focus
 glassmatch search --band 8:12 --tmin 50 --require-band-data

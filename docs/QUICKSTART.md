@@ -145,6 +145,39 @@ optical design program. Outside −30/+70 °C (the range the catalog CTEs are
 measured over) no thermal shift is given unless you pass
 `--allow-cte-extrapolation`.
 
+## 6. Check a lens with the lots you actually bought
+
+**App:** *Lens Glass Replacement* -> *Melt data: this design with your
+production lots*: upload one or more melt certificates.
+
+**CLI:**
+
+```text
+glassmatch melt docs/examples/melt_certificates_example.csv --lens docs/examples/doublet.zmx -T 40
+```
+
+A certificate is a CSV, one row per measured line:
+
+```text
+glass,maker,lot,line,n,accuracy,temperature_c
+N-BK7,SCHOTT,EXAMPLE,F,1.52258,1e-5,20
+N-BK7,SCHOTT,EXAMPLE,d,1.51700,1e-5,20
+N-BK7,SCHOTT,EXAMPLE,C,1.51452,1e-5,20
+```
+
+(Illustrative values. `line` is a line name - i h g F' F e d D C' C r s t - or a wavelength in
+nm; a row with line `vd` gives V_d, for certificates that state only n_d
+and V_d.) The values in the example file are **illustrative**, generated
+from the catalog with a chosen offset - not real certificates.
+
+You get, per lot, the fitted offset and its worst residual, the lot's n_d
+and V_d against the catalog's, and for the lens the change in EFL, focus,
+axial colour, secondary spectrum and thermal focus shift. A lot is only
+used between the shortest and longest wavelength its certificate measured;
+a certificate the offset cannot reproduce within its accuracy is refused,
+with the residuals. `--agf lots.agf` / `--codev lots.seq` write the lots for
+your design program.
+
 ## Exporting
 
 CSV and JSON from the *Search & Compare* tab, a Zemax `.agf` of any selection

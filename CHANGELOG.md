@@ -6,6 +6,38 @@ the patch version, schema/format changes bump the minor version.
 
 ## [Unreleased]
 
+### Added - melt data (Phase 2)
+- **The glass of the lot you bought, from its melt certificate**
+  (`glassmatch/melt.py`, `glassmatch melt CERT...`, app: *Lens Glass
+  Replacement -> Melt data*). Certificates as CSV (`glass,lot,line,n`
+  plus optional `accuracy`, `temperature_c`, `maker`; line `vd` for V_d)
+  or JSON. Each lot is the catalog index with an index and dispersion
+  offset, `n_cat + a + b (n_cat - n_cat,d)`: least-squares over the measured
+  lines, or exact from n_d and V_d. **Refused** when the offset misses a
+  measured line by more than 2x its accuracy (never finer than the printed
+  digits), when the catalog has no index at a measured wavelength, or when
+  a stated measurement temperature cannot be brought to the catalog's with
+  the glass's dn/dT. **Given only between the shortest and longest
+  wavelength measured** (F...C for an n_d / V_d certificate); a single line
+  is an offset, not a glass.
+- **A lens with your lots**: `glassmatch melt CERT --lens design.zmx -T 40`
+  traces the design with its catalog glasses and with the lots, and lists
+  the change in EFL, focus, axial colour, secondary spectrum, Petzval sum
+  and thermal focus shift (the g line is left out when a lot does not
+  reach it).
+- **Lots exported** to Zemax .agf (`--agf`; LD is the measured span) and a
+  CODE V private catalog (`--codev`; each lot listed only at its measured
+  wavelengths). A lot is registered in memory as `MELT-<glass id>-<lot>`,
+  with a Zemax formula 1 fit matching the offset model within 1e-6 over its
+  span; CTE, dn/dT and the other glass-type properties are inherited from
+  the catalog glass and labelled so. The shipped CSVs are never changed.
+- `glassmatch audit DIR` skips a CSV without radius / thickness columns
+  (a melt certificate, or its own `--csv` output) instead of reporting
+  it as an unreadable lens.
+- `docs/examples/melt_certificates_example.csv`: two ILLUSTRATIVE lots
+  (generated from the catalog with a chosen offset, not real
+  certificates) for the example doublet.
+
 ### Changed - check these when upgrading from 0.9.2
 - **Searches show one row per crystal.** A crystal is in the database once
   per published measurement; the results now show the best-ranked one with

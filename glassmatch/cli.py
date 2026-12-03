@@ -11,6 +11,7 @@
     glassmatch columns                       # every sortable column
     glassmatch n2 --material CaF2            # nonlinear index measurements
     glassmatch export-agf SCHOTT-N-BK7 OHARA-S-BSL7 -o shortlist.agf
+    glassmatch melt certs.csv --lens design.zmx   # your lots vs the catalog
     glassmatch check
 
 Every number printed carries the same provenance rules as the app: catalog
@@ -517,6 +518,19 @@ def cmd_audit(args) -> int:
         raise SystemExit(f"no .zmx / .seq / .json / .csv files in {args.directory}")
     rows, problems = [], 0
     for f in files:
+        if f.suffix.lower() == ".csv":
+            # A design folder holds other tables too (melt certificates, this
+            # command's own --csv output): a CSV without the prescription
+            # columns is not a lens, and not a failure.
+            try:
+                head = f.open(encoding="utf-8-sig").readline().lower()
+            except OSError:
+                head = ""
+            cols = {c.strip() for c in head.split(",")}
+            if not {"radius", "thickness"} <= cols:
+                print(f"{f}: skipped - not a lens prescription (no radius / "
+                      "thickness columns)")
+                continue
         try:
             rx = lens.read_prescription(db, f)
         except (lens.PrescriptionError, ValueError, KeyError, OSError) as e:
@@ -617,6 +631,85 @@ def cmd_export_agf(args) -> int:
     for gid, why in res.skipped:
         print(f"  skipped {gid}: {why}")
     return 0
+
+
+def _melt_lines(db, fit, gid) -> list:
+    """Human-readable lines describing one fitted lot."""
+    worst = max((abs(v) for v in fit.residuals.values()), default=0.0)
+    lo, hi = fit.span_nm
+    span = f"{lo:g} nm" if hi - lo <= 1.0 else f"{lo:g}-{hi:g} nm"
+    out = [f"{fit.base_id} lot {fit.lot}: {fit.kind} model, "
+           f"{len(fit.measured)} measured index value(s)"
+           + (" and V_d" if fit.kind == "nd_vd" else "") + f", given at {span}",
+           f"   dn = a + b (n_cat - n_cat,d): a = {fit.a:+.3e}, b = {fit.b:+.4e}; "
+           f"worst residual {worst:.1e} (accuracy {fit.accuracy:.1e})"]
+    if gid:
+        nd0 = db.property_value(fit.base_id, "refractive_index_nd")
+        vd0 = db.property_value(fit.base_id, "abbe_number_vd")
+        nd1 = db.property_value(gid, "refractive_index_nd")
+        vd1 = db.property_value(gid, "abbe_number_vd")
+        txt = f"   registered as {gid}: n_d {nd0:.6f} -> {nd1:.6f} ({nd1 - nd0:+.2e})"
+        if vd0 is not None and vd1 is not None:
+            txt += f", V_d {vd0:.3f} -> {vd1:.3f} ({vd1 - vd0:+.3f})"
+        out.append(txt)
+    out += [f"   note: {n}" for n in fit.notes]
+    return out
+
+
+def cmd_melt(args) -> int:
+    from glassmatch import melt
+    db = _db()
+    certs = []
+    for f in args.certificates:
+        try:
+            certs += melt.read_certificates(f)
+        except (melt.MeltError, OSError, ValueError, KeyError) as e:
+            raise SystemExit(f"cannot read {f}: {e}")
+    mapping, fits, problems = melt.load_lots(db, certs)
+    registered = {(f.base_id, f.lot): g for g, f in
+                  db.__dict__.get("_melt_fits", {}).items()}
+    for fit in fits:
+        for line in _melt_lines(db, fit, registered.get((fit.base_id, fit.lot))):
+            print(line)
+    for glass, lot, why in problems:
+        print(f"{glass} lot {lot}: NOT USED - {why}")
+    if args.lens:
+        rx = _rx(db, args.lens)
+        cmp = melt.compare_lens(db, rx, mapping, t_c=args.temperature,
+                                mount_cte=args.mount_cte)
+        print()
+        print(f"{rx.name or args.lens}: catalog glasses vs the lots "
+              f"({', '.join(f'{b} -> {m}' for b, m in cmp['used'].items()) or 'none'})")
+        if cmp["reason"]:
+            print(f"  unavailable: {cmp['reason']}")
+        else:
+            print(f"  {'quantity':34s} {'catalog':>14s} {'melt':>14s} {'change':>12s}")
+            for r in cmp["rows"]:
+                unit = "1/mm" if r["quantity"] == "Petzval sum" else "mm"
+                print(f"  {r['quantity']:34s} {r['catalog']:+14.6f} "
+                      f"{r['melt']:+14.6f} {r['change']:+12.2e}  {unit}")
+        for n in cmp["notes"]:
+            print(f"  note: {n}")
+        if cmp["unused"]:
+            print(f"  not in this design: {', '.join(cmp['unused'])}")
+        print("  First-order (paraxial) screening only.")
+    ids = list(db.__dict__.get("_melt_fits", {}))
+    if args.agf and ids:
+        from glassmatch.export_agf import export_agf
+        res = export_agf(db, ids)
+        with open(args.agf, "w", encoding="utf-8", newline="") as f:
+            f.write(res.text)
+        print(f"wrote {len(res.exported)} melt glass(es) to {args.agf} "
+              "(LD = each lot's measured span)")
+        for gid, why in res.skipped:
+            print(f"  skipped {gid}: {why}")
+    if args.codev and ids:
+        with open(args.codev, "w", encoding="utf-8", newline="") as f:
+            f.write(melt.export_codev_lots(db, ids))
+        print(f"wrote {len(ids)} melt glass(es) to {args.codev} (each at its "
+              "measured wavelengths only)")
+    # 0: every certificate used; 2: some refused; 1: none could be used.
+    return 0 if not problems else (1 if not ids else 2)
 
 
 def cmd_check(args) -> int:
@@ -813,6 +906,19 @@ def build_parser() -> argparse.ArgumentParser:
                    help="include crystal measurements away from room temperature")
     p.add_argument("--csv")
     p.set_defaults(func=cmd_band)
+    p = sub.add_parser("melt", help="glasses of production lots from melt "
+                       "certificates: fit, compare a lens, export")
+    p.add_argument("certificates", nargs="+",
+                   help="CSV (glass,lot,line,n[,accuracy,temperature_c,maker]) "
+                        "or JSON melt certificate files")
+    p.add_argument("--lens", help="compare this design with its catalog "
+                   "glasses against the same design with the lots")
+    p.add_argument("--temperature", "-T", type=float,
+                   help="with --lens: also the thermal focus shift to T")
+    p.add_argument("--mount-cte", type=float, default=23.6)
+    p.add_argument("--agf", help="write the lots as a Zemax .agf catalog")
+    p.add_argument("--codev", help="write the lots as a CODE V private catalog")
+    p.set_defaults(func=cmd_melt)
     p = sub.add_parser("export-codev", help="write glasses as a CODE V "
                        "private catalog (.seq)")
     p.add_argument("glasses", nargs="+")
