@@ -23,6 +23,9 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
+import shutil
+import time
 from pathlib import Path
 
 import pandas as pd
@@ -89,10 +92,45 @@ def directory(data_dir) -> Path | None:
         return None
     try:
         p = root() / key(data_dir)
+        new = not p.exists()
         p.mkdir(parents=True, exist_ok=True)
+        os.utime(p)                     # last used, for _prune
+        if new:
+            _prune(p.parent)
         return p
     except OSError:
         return None
+
+
+UNUSED_DAYS = 14
+
+
+def _prune(base: Path) -> None:
+    """Delete cache directories not used for UNUSED_DAYS. Every data change,
+    code fix and release makes a new one (~6 MB each) and the old one is
+    never read again. Only names key() can produce are touched."""
+    limit = time.time() - UNUSED_DAYS * 86400
+    for d in base.iterdir():
+        try:
+            if (re.fullmatch(r"[0-9a-f]{16}", d.name) and d.is_dir()
+                    and d.stat().st_mtime < limit):
+                shutil.rmtree(d, ignore_errors=True)
+        except OSError:
+            continue
+
+
+def _store(path: Path, write) -> None:
+    """write(temporary path), then rename: another process (or a crash) never
+    sees a half-written file. Failure leaves no file: the cache is optional."""
+    tmp = path.with_name(f"{path.name}.{os.getpid()}.tmp")
+    try:
+        write(tmp)
+        os.replace(tmp, path)
+    except Exception:  # noqa: BLE001 - mixed-type column, read-only disk...
+        try:
+            tmp.unlink(missing_ok=True)
+        except OSError:
+            pass
 
 
 def frame(cache_dir: Path | None, name: str, build) -> pd.DataFrame:
@@ -106,13 +144,8 @@ def frame(cache_dir: Path | None, name: str, build) -> pd.DataFrame:
                 pass
     df = build()
     if cache_dir is not None:
-        try:
-            df.to_parquet(cache_dir / f"{name}.parquet", index=False)
-        except Exception:  # noqa: BLE001 - mixed-type column, read-only disk...
-            try:
-                (cache_dir / f"{name}.parquet").unlink(missing_ok=True)
-            except OSError:
-                pass
+        _store(cache_dir / f"{name}.parquet",
+               lambda p: df.to_parquet(p, index=False))
     return df
 
 
@@ -125,14 +158,11 @@ def obj(cache_dir: Path | None, name: str, build):
                 return json.loads(path.read_text(encoding="utf-8"))
             except (OSError, ValueError):
                 pass
-    value = build()
+    text = json.dumps(build(), default=_plain)
     if cache_dir is not None:
-        try:
-            (cache_dir / f"{name}.json").write_text(
-                json.dumps(value, default=_plain), encoding="utf-8")
-        except (OSError, TypeError, ValueError):
-            pass
-    return json.loads(json.dumps(value, default=_plain))
+        _store(cache_dir / f"{name}.json",
+               lambda p: p.write_text(text, encoding="utf-8"))
+    return json.loads(text)
 
 
 def _plain(v):

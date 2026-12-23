@@ -25,10 +25,17 @@ import sys
 import pandas as pd
 
 
-def _range(text):
+def _range(text, option: str):
     """'1.5:1.6' -> (1.5, 1.6); '1.5:' or ':1.6' leave one side open."""
-    lo, _, hi = str(text).partition(":")
-    return (float(lo) if lo.strip() else None, float(hi) if hi.strip() else None)
+    lo, colon, hi = str(text).partition(":")
+    try:
+        if not colon:
+            raise ValueError
+        return (float(lo) if lo.strip() else None,
+                float(hi) if hi.strip() else None)
+    except ValueError:
+        raise SystemExit(f"{option} needs LO:HI, two numbers with either one "
+                         f"left out for no limit (got {text!r})") from None
 
 
 def _resolve(db, name: str, maker: str | None = None) -> str:
@@ -172,18 +179,25 @@ def cmd_search(args) -> int:
     if args.maker:
         makers = {m.upper() for m in args.maker}
         summary = summary[summary["manufacturer_id"].str.upper().isin(makers)]
+    # What cannot be listed is dropped first, so its bands are never computed.
+    keep = set(AVAILABLE_STATUSES) | ({"obsolete"} if args.include_obsolete else set())
+    if args.preferred:
+        keep = {"preferred"}
+    summary = summary[summary["status"].isin(keep)]
+    if not args.include_mirrors:
+        summary = summary[summary["data_tier"] != "unverified_mirror"]
     req = {}
     for key, text in (("nd", args.nd), ("vd", args.vd),
                       ("density", args.density), ("cte", args.cte)):
         if text:
-            req[f"{key}_min"], req[f"{key}_max"] = _range(text)
+            req[f"{key}_min"], req[f"{key}_max"] = _range(text, f"--{key}")
     if args.dndt_max is not None:
         req["dndt_abs_max"] = args.dndt_max
     trans = {}
     per_band = {}
     if args.band:
         from glassmatch.transmission import band_label, multi_band_transmission
-        bands = [_range(b) for b in args.band]
+        bands = [_range(b, "--band") for b in args.band]
         if any(lo is None or hi is None or lo >= hi for lo, hi in bands):
             raise SystemExit("--band needs LO:HI with LO < HI (um)")
         t_groups = {str(g): x for g, x in db.transmission.groupby("glass_id")}
@@ -203,8 +217,8 @@ def cmd_search(args) -> int:
             req["transmission_mode"] = args.mode
         if args.require_band_data:
             # No value in a band = removed, not "missing".
-            summary = summary[summary["glass_id"].map(
-                lambda g: trans.get(g) is not None)]
+            summary = summary[[trans.get(g) is not None
+                               for g in summary["glass_id"]]]
     # Crystals and IR materials have no catalog n_d. They are judged, and
     # shown, on n at a reference wavelength instead - the centre of the first
     # band unless --n-ref says otherwise - and the output says so.
@@ -221,16 +235,10 @@ def cmd_search(args) -> int:
     out = match_glasses(summary, req, DEFAULT_WEIGHTS, transmissions=trans,
                         require_data=args.require_data,
                         nd_override=nd_override)
-    keep = set(AVAILABLE_STATUSES) | ({"obsolete"} if args.include_obsolete else set())
-    if args.preferred:
-        keep = {"preferred"}
-    out = out[out["status"].isin(keep)]
-    if not args.include_mirrors:
-        out = out[out["data_tier"] != "unverified_mirror"]
     if not args.all_temperatures:
         # One crystal measured at 15 temperatures is one material, not 15.
-        from glassmatch.band import at_room_temperature
-        room = out["glass"].map(at_room_temperature)
+        from glassmatch.band import room_temperature_mask
+        room = room_temperature_mask(out["glass"])
         if (~room).any():
             print(f"{int((~room).sum())} crystal measurement(s) made away from "
                   "room temperature hidden (--all-temperatures to include)",
@@ -264,7 +272,7 @@ def cmd_search(args) -> int:
     for w in args.where or []:
         col, _, rng = w.partition("=")
         col, _, maker = col.strip().partition("@")
-        where[col] = _range(rng) + ((maker,) if maker else ())
+        where[col] = _range(rng, f"--where {col}=") + ((maker,) if maker else ())
     wanted = list(dict.fromkeys(extra + list(where)
                                 + ([args.sort] if args.sort else [])))
     wanted = [c for c in wanted if c not in out.columns]
@@ -283,15 +291,16 @@ def cmd_search(args) -> int:
                                    args.wavelength)
         out = out.join(table[[c for c in wanted if c in table.columns]],
                        on="glass_id")
-        if where:
-            try:
-                mask = gm_columns.range_filter(
-                    out.set_index("glass_id"), where,
-                    keep_missing=not args.require_data,
-                    makers=out["manufacturer_id"].to_numpy())
-            except ValueError as e:
-                raise SystemExit(f"{e} (e.g. --where {next(iter(where))}@OHARA=LO:HI)")
-            out = out[mask.to_numpy()]
+    if where:
+        from glassmatch import columns as gm_columns
+        try:
+            mask = gm_columns.range_filter(
+                out.set_index("glass_id"), where,
+                keep_missing=not args.require_data,
+                makers=out["manufacturer_id"].to_numpy())
+        except ValueError as e:
+            raise SystemExit(f"{e} (e.g. --where {next(iter(where))}@OHARA=LO:HI)")
+        out = out[mask.to_numpy(dtype=bool)]
     if args.sort:
         out = out.sort_values(args.sort, ascending=not args.desc,
                               na_position="last", kind="stable")
@@ -302,6 +311,8 @@ def cmd_search(args) -> int:
     if args.csv:
         out.to_csv(args.csv, index=False)
         print(f"wrote {len(out)} rows to {args.csv}")
+    elif out.empty:
+        print("no material meets these limits")
     else:
         with pd.option_context("display.width", 140, "display.max_columns", 20):
             print(out.to_string(index=False))
@@ -440,6 +451,8 @@ def cmd_replace(args) -> int:
     ax = _lines_label(tri)[1]
     if args.use:
         # Write the design with one chosen replacement, nothing else changed.
+        if not args.output:
+            raise SystemExit("--use needs -o FILE to write the new design to")
         if len(old) != 1:
             raise SystemExit("--use needs exactly one glass to replace "
                              "(name it)")
@@ -592,7 +605,7 @@ def cmd_band(args) -> int:
     if not args.include_obsolete:
         bt = bt[bt["status"] != "obsolete"]
     if not args.all_temperatures:
-        bt = bt[bt["glass"].map(band.at_room_temperature)]
+        bt = bt[band.room_temperature_mask(bt["glass"])]
     bt = bt.sort_values("v_band", ascending=False).head(args.top)
     print(f"{band.triad_label(triad)}: V = (n_mid - 1)/(n_short - n_long), "
           "P = (n_mid - n_long)/(n_short - n_long) - calculated")
@@ -648,7 +661,11 @@ def _melt_lines(db, fit, gid) -> list:
         vd0 = db.property_value(fit.base_id, "abbe_number_vd")
         nd1 = db.property_value(gid, "refractive_index_nd")
         vd1 = db.property_value(gid, "abbe_number_vd")
-        txt = f"   registered as {gid}: n_d {nd0:.6f} -> {nd1:.6f} ({nd1 - nd0:+.2e})"
+        txt = f"   registered as {gid}: "
+        if nd0 is not None and nd1 is not None:
+            txt += f"n_d {nd0:.6f} -> {nd1:.6f} ({nd1 - nd0:+.2e})"
+        else:
+            txt += "n_d not given (no catalog n_d, or the lot was not measured there)"
         if vd0 is not None and vd1 is not None:
             txt += f", V_d {vd0:.3f} -> {vd1:.3f} ({vd1 - vd0:+.3f})"
         out.append(txt)

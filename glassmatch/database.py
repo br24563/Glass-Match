@@ -3,6 +3,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from pathlib import Path
+
+import numpy as np
 import pandas as pd
 
 def _default_data_dir() -> Path:
@@ -127,6 +129,14 @@ PROPERTY_UNITS = {
 }
 
 
+def _plain(column: pd.Series) -> list:
+    """A column as a list of Python values; an Arrow-backed string column goes
+    through numpy, because its own tolist() boxes values one at a time."""
+    if pd.api.types.is_numeric_dtype(column.dtype):
+        return column.tolist()
+    return column.to_numpy(dtype=object).tolist()
+
+
 @dataclass
 class GlassDatabase:
     data_dir: Path = field(default_factory=lambda: DEFAULT_DATA_DIR)
@@ -237,10 +247,35 @@ class GlassDatabase:
             return None
         return self._get_row("sources", "source_id", source_id)
 
+    def _positions(self, table: str) -> dict:
+        """glass_id -> positions of its rows in a table, in file order, grouped
+        once: comparing the whole glass_id column per call took ~6 ms."""
+        frame = getattr(self, table)
+        cache = self.__dict__.setdefault("_row_lookups", {})
+        hit = cache.get(("positions", table))
+        if hit is None or hit[0] is not frame or hit[1] != len(frame):
+            hit = (frame, len(frame),
+                   {} if frame.empty or "glass_id" not in frame.columns
+                   else frame.groupby(frame["glass_id"].astype(str)).indices)
+            cache["positions", table] = hit
+        return hit[2]
+
+    def _lists(self, table: str) -> dict:
+        """A table's columns as plain lists, converted once: taking a few rows
+        of an Arrow-backed frame costs ~5 ms, indexing a list nothing."""
+        frame = getattr(self, table)
+        cache = self.__dict__.setdefault("_row_lookups", {})
+        hit = cache.get(("lists", table))
+        if hit is None or hit[0] is not frame or hit[1] != len(frame):
+            hit = (frame, len(frame), {c: _plain(frame[c]) for c in frame.columns})
+            cache["lists", table] = hit
+        return hit[2]
+
     def properties_for(self, glass_id: str) -> pd.DataFrame:
         if self.properties.empty:
             return self.properties
-        return self.properties[self.properties["glass_id"] == glass_id].copy()
+        at = self._positions("properties").get(str(glass_id), [])
+        return self.properties.iloc[at].copy()
 
     def property_value(self, glass_id: str, prop: str):
         v = self._property_index().get((str(glass_id), str(prop)))
@@ -279,14 +314,15 @@ class GlassDatabase:
             f = self.properties
             if not f.empty and {"glass_id", "property", "value"}.issubset(f.columns):
                 dt = f["data_type"] if "data_type" in f.columns else pd.Series([""] * len(f))
-                for i, (gid, prp, val, d) in enumerate(
-                        zip(f["glass_id"], f["property"], f["value"], dt)):
+                for gid, prp, val, d in zip(_plain(f["glass_id"]),
+                                            _plain(f["property"]),
+                                            _plain(f["value"]), _plain(dt)):
                     r = order.get(str(d), 4)
                     key = (str(gid), str(prp))
                     cur = best.get(key)
                     if cur is None or r < cur[0]:
-                        best[key] = (r, i, val)
-            idx = {k: v[2] for k, v in best.items()}
+                        best[key] = (r, val)
+            idx = {k: v[1] for k, v in best.items()}
             self._prop_idx = idx
         return idx
 
@@ -300,19 +336,24 @@ class GlassDatabase:
         return ids
 
     def property_provenance(self, glass_id: str, prop: str) -> list:
-        frame = self.properties_for(glass_id)
-        frame = frame[frame["property"] == prop]
-        rows = []
-        for _, r in frame.iterrows():
-            src = self.get_source_row(str(r.get("source_id", "")))
+        if self.properties.empty:
+            return []
+        rows, cols = [], self._lists("properties")
+        sources = self._lists("sources")
+        _, source_at = self._row_lookup("sources", "source_id")
+        for i in self._positions("properties").get(str(glass_id), ()):
+            if cols["property"][i] != prop:
+                continue
+            r = {c: v[i] for c, v in cols.items()}
+            j = source_at.get(str(r.get("source_id", "")))
             rows.append({
                 "value": r.get("value"), "unit": r.get("unit", ""),
                 "reference_wavelength_nm": r.get("reference_wavelength_nm", ""),
                 "data_type": r.get("data_type", ""),
                 "source_id": r.get("source_id", ""),
-                "source_name": src["source_name"] if src is not None else "",
-                "source_url": src["source_url"] if src is not None else "",
-                "license": src["license"] if src is not None else "",
+                "source_name": "" if j is None else sources["source_name"][j],
+                "source_url": "" if j is None else sources["source_url"][j],
+                "license": "" if j is None else sources["license"][j],
                 "notes": r.get("notes", ""),
             })
         return rows
@@ -338,8 +379,8 @@ class GlassDatabase:
             rows = {}
             f = self.sellmeier
             if not f.empty and "glass_id" in f.columns:
-                for _, r in f.iterrows():
-                    rows.setdefault(str(r["glass_id"]), []).append(r.to_dict())
+                for r in f.to_dict("records"):
+                    rows.setdefault(str(r["glass_id"]), []).append(r)
             self._sm_rows = rows
         return rows
 
@@ -360,11 +401,9 @@ class GlassDatabase:
         return self.equivalents[(self.equivalents["glass_id_a"] == glass_id) |
                                 (self.equivalents["glass_id_b"] == glass_id)].copy()
 
-    def _spectral_nk_index(self) -> dict:
-        """glass_id -> {wavelength_um: (n, k, data_type)}, built once.
-
-        spectral_nk.csv is the largest table in the database (~135k rows), so
-        the per-glass slice is memoized rather than rescanned per plot.
+    def _nk_points(self, glass_id: str) -> list:
+        """[(wavelength_um, n, k, data_type)] of one glass's table, sorted by
+        wavelength; built when first asked for.
 
         A reference page may publish n and k as two separate tables, and the
         importer stores them as separate rows sharing wavelengths (RII-SI-GREEN-1995
@@ -375,57 +414,53 @@ class GlassDatabase:
         at 1.01 um, so n_at reported "unavailable" for wavelengths the cited
         reference plainly tabulates.  The label of a merged row says so.
         """
-        idx = getattr(self, "_nk_idx", None)
-        if idx is None:
-            idx = {}
-            f = self.spectral_nk
-            if not f.empty and "glass_id" in f.columns:
-                cols = set(f.columns)
-                has_n, has_k = "n" in cols, "k" in cols
-                n_source = f["n"] if has_n else None
-                k_source = f["k"] if has_k else None
-                dt_source = (f["data_type"] if "data_type" in cols
-                             else pd.Series(["literature"] * len(f), index=f.index))
-                # One pass over plain lists (rows in file order, so "first
-                # value wins" is unchanged); per-group .loc indexing made
-                # this the slowest step of the detail page's first render.
-                gids = f["glass_id"].astype(str).tolist()
-                ws = f["wavelength_um"].astype(float).tolist()
-                ns = n_source.tolist() if has_n else [None] * len(f)
-                ks = k_source.tolist() if has_k else [None] * len(f)
-                dts = dt_source.astype(str).tolist()
-                tmp: dict = {}
-                for gid, w, n, k, dt in zip(gids, ws, ns, ks, dts):
-                    if n is not None and n != n:
-                        n = None
-                    if k is not None and k != k:
-                        k = None
-                    entry = tmp.setdefault(gid, {}).setdefault(
-                        w, {"n": None, "k": None, "labels": set()})
-                    if n is not None and entry["n"] is None:
-                        entry["n"] = float(n)   # first value wins; a disagreement
-                        entry["labels"].add(dt)  # is data quality, not ours to
-                    if k is not None and entry["k"] is None:  # resolve silently
-                        entry["k"] = float(k)
-                        entry["labels"].add(dt)
-                for gid, merged in tmp.items():
-                    idx[gid] = {
-                        w: (v["n"], v["k"],
-                            NK_BOTH_LABELS if (v["n"] is not None and v["k"] is not None
-                                               and len(v["labels"]) > 1)
-                            else (next(iter(v["labels"])) if v["labels"] else "literature"))
-                        for w, v in merged.items()}
-            self._nk_idx = idx
-        return idx
+        done = self.__dict__.setdefault("_nk_cache", {})
+        gid = str(glass_id)
+        if gid in done:
+            return done[gid]
+        at = self._positions("spectral_nk").get(gid, ())
+        cols = self._lists("spectral_nk") if len(at) else {}
+
+        def column(name, default=None):
+            return [cols[name][i] for i in at] if name in cols else [default] * len(at)
+        merged: dict = {}               # wavelength -> [n, k, labels used]
+        for w, n, k, label in zip(column("wavelength_um"), column("n"), column("k"),
+                                  column("data_type", "literature")):
+            e = merged.setdefault(float(w), [None, None, []])
+            for j, v in enumerate((n, k)):
+                # First value wins; a disagreement is data quality
+                # (validate_spectral_nk_frame), not ours to resolve silently.
+                if v is not None and v == v and e[j] is None:
+                    e[j] = float(v)
+                    if str(label) not in e[2]:
+                        e[2].append(str(label))
+        done[gid] = [(w, n, k, NK_BOTH_LABELS if len(used) > 1
+                      else used[0] if used else "literature")
+                     for w, (n, k, used) in sorted(merged.items())]
+        return done[gid]
+
+    def _n_table(self, glass_id: str) -> list:
+        """[(wavelength_um, n)] of one glass's tabulated n, sorted; at a
+        repeated wavelength the first value wins, as in _nk_points. Kept apart
+        from it because a search asks every crystal for n and none for k."""
+        done = self.__dict__.setdefault("_n_tables", {})
+        gid = str(glass_id)
+        if gid not in done:
+            done[gid] = []
+            at = self._positions("spectral_nk").get(gid)
+            if at is not None and "n" in self.spectral_nk.columns:
+                n = self.spectral_nk["n"].to_numpy(dtype=float)[at]
+                w = self.spectral_nk["wavelength_um"].to_numpy(dtype=float)[at]
+                w, first = np.unique(w[~np.isnan(n)], return_index=True)
+                done[gid] = list(zip(w.tolist(), n[~np.isnan(n)][first].tolist()))
+        return done[gid]
 
     def spectral_nk_for(self, glass_id: str) -> pd.DataFrame | None:
         """Tabulated n/k for a crystal, or None when the page had no table."""
-        pts = self._spectral_nk_index().get(str(glass_id))
+        pts = self._nk_points(glass_id)
         if not pts:
             return None
-        rows = [{"wavelength_um": w, "n": n, "k": k, "data_type": dt}
-                for w, (n, k, dt) in sorted(pts.items())]
-        return pd.DataFrame(rows)
+        return pd.DataFrame(pts, columns=["wavelength_um", "n", "k", "data_type"])
 
     def n_at(self, glass_id: str, wavelength_nm: float):
         """n at a reference wavelength, plus how it was obtained.
@@ -448,24 +483,12 @@ class GlassDatabase:
         for wl_nm, value, dtype in self._n_reference_index().get(gid, ()):
             if abs(wl_nm - wavelength_nm) < tol:
                 return value, dtype
-        df = self.spectral_nk_for(gid)
-        if df is not None and len(df):
-            pts = df.dropna(subset=["n"])
-            if len(pts) >= 2:
-                w_um = wavelength_nm / 1000.0
-                lo, hi = (float(pts["wavelength_um"].min()),
-                          float(pts["wavelength_um"].max()))
-                if lo <= w_um <= hi:
-                    from glassmatch.importers.refractiveindex_yaml import _interp
-                    # _interp reads (wavelength_um, n) pairs; the third zip
-                    # argument of an earlier draft made zip() iterate None and
-                    # raised before _interp was reached, so this branch - the
-                    # only way a crystal answers an off-grid wavelength - was
-                    # dead for 123 of the 124 materials that can use it.
-                    val, _rng = _interp(
-                        w_um, list(zip(pts["wavelength_um"], pts["n"])))
-                    if val is not None and val == val:
-                        return float(val), "interpolated"
+        table = self._n_table(gid)
+        if table:
+            from glassmatch.importers.refractiveindex_yaml import _interp
+            val, _rng = _interp(wavelength_nm / 1000.0, table)
+            if val is not None and val == val:
+                return float(val), "interpolated"
         coef = self.sellmeier_for(gid, sellmeier_only=True)
         if coef is not None:
             lo, hi = self.dispersion_range(gid, coef)

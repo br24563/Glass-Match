@@ -172,11 +172,11 @@ def render(ctx):
             + "Basis: " + gpairs.PAIR_BASIS + ".")
         st.download_button("Export pairs CSV", pv.to_csv(index=False).encode(),
                            "glassmatch_pairs.csv", "text/csv", key="dl_pairs")
+        names = [f"{c} ({cm}) + {f} ({fm})" for c, cm, f, fm in
+                 zip(pv["crown"], pv["crown_maker"], pv["flint"], pv["flint_maker"])]
         pick = st.selectbox(
             "Show a pair on the partial-dispersion diagram", range(len(pv)),
-            format_func=lambda k: f"{pv['crown'].iloc[k]} ({pv['crown_maker'].iloc[k]})"
-                                  f" + {pv['flint'].iloc[k]} ({pv['flint_maker'].iloc[k]})",
-            key="pf_pick")
+            format_func=names.__getitem__, key="pf_pick")
         st.plotly_chart(partial_dispersion_figure(
             pool_t, pair=(pv["crown_id"].iloc[pick], pv["flint_id"].iloc[pick]),
             height=520), width="stretch")

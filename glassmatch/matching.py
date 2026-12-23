@@ -83,14 +83,20 @@ def score_glass(props: dict, requirements: dict, weights: dict,
     ir_mode: V_d is meaningless (chalcogenide/IR) — its weight moves to
     nd + transmission and a missing vd never penalizes.
     """
-    w = normalize_weights(weights)
+    return _score(props, requirements, normalize_weights(weights),
+                  constrained_keys(requirements), require_data, ir_mode)
+
+
+def _score(props: dict, req: dict, w: dict, constrained: set,
+           require_data: bool, ir_mode: bool) -> dict:
+    """score_glass with what is the same for every glass already worked out:
+    normalised weights and the constrained properties."""
     if ir_mode and w.get("vd", 0.0) > 0:
         move = w["vd"]
         w = dict(w)
         w["vd"] = 0.0
         w["nd"] = w.get("nd", 0.0) + 0.6 * move
         w["transmission"] = w.get("transmission", 0.0) + 0.4 * move
-    req = requirements
     out, flags, missing = {}, {}, []
     s, _ = _band_score(props.get("nd"), req.get("nd_min"), req.get("nd_max"))
     out["nd"], flags["nd"] = s, "missing" if s is None else ("met" if s == 1.0 else "partial")
@@ -118,7 +124,7 @@ def score_glass(props: dict, requirements: dict, weights: dict,
             missing.append(k)
     # "Require available data" fails a glass only when a property the user
     # actually asked about has no value to judge it by.
-    blocking = [k for k in missing if k in constrained_keys(req)]
+    blocking = [k for k in missing if k in constrained]
     out["blocking_missing"] = blocking
     out["excluded"] = bool(require_data and blocking)
     num = sum(w[k] * (out[k] if out[k] is not None else 0.0) for k in WEIGHT_KEYS)
@@ -158,6 +164,13 @@ def one_row_per_material(results: pd.DataFrame, material_of: dict) -> pd.DataFra
     return out
 
 
+RESULT_COLUMNS = [
+    "glass_id", "glass", "manufacturer", "manufacturer_id", "family",
+    "material_class", "status", "data_tier", "ir_mode", "nd", "vd", "nd_basis",
+    "density", "cte", "dn_dt", "compatibility", "completeness", "missing",
+    "excluded", "blocking_missing", *(f"score_{k}" for k in WEIGHT_KEYS)]
+
+
 def match_glasses(summary: pd.DataFrame, requirements: dict, weights: dict,
                   transmissions: dict | None = None,
                   require_data: bool = False,
@@ -184,7 +197,11 @@ def match_glasses(summary: pd.DataFrame, requirements: dict, weights: dict,
     nd_override = nd_override or {}
     dndt_max = (requirements or {}).get("dndt_abs_max")
     over_dndt = 0
-    for _, r in summary.iterrows():
+    w, constrained = normalize_weights(weights), constrained_keys(requirements)
+    # Only the columns read below: the summary has ~50, and a Series per row
+    # (iterrows) made this the slowest step of every app interaction.
+    used = [c for c in RESULT_COLUMNS if c in summary.columns]
+    for r in summary[used].to_dict("records"):
         gid = str(r["glass_id"])
         dndt = r.get("dn_dt")
         dndt = None if dndt is None or dndt != dndt else float(dndt)
@@ -195,8 +212,7 @@ def match_glasses(summary: pd.DataFrame, requirements: dict, weights: dict,
         props = {"nd": nd_used, "vd": r.get("vd"), "density": r.get("density"),
                  "cte": r.get("cte"), "transmission": transmissions.get(gid)}
         ir = is_ir_glass(r)
-        sc = score_glass(props, requirements, weights, require_data=require_data,
-                         ir_mode=ir)
+        sc = _score(props, requirements, w, constrained, require_data, ir)
         if dndt_max is not None and dndt is None:
             sc["blocking_missing"] = sc["blocking_missing"] + ["dn/dT"]
             sc["excluded"] = bool(require_data)
@@ -220,7 +236,9 @@ def match_glasses(summary: pd.DataFrame, requirements: dict, weights: dict,
                      "blocking_missing": ", ".join(sc["blocking_missing"]),
                      **{f"score_{k}": (None if sc[k] is None else round(float(sc[k]) * 100, 1))
                         for k in WEIGHT_KEYS}})
-    out = pd.DataFrame(rows)
+    # Columns are stated so that an empty result still has them.
+    out = pd.DataFrame(rows, columns=RESULT_COLUMNS)
+    out["excluded"] = out["excluded"].astype(bool)
     if not out.empty:
         # Equal scores are common (every glass that meets every requirement
         # scores the same), so the order inside a tie must mean something and
@@ -235,9 +253,8 @@ def match_glasses(summary: pd.DataFrame, requirements: dict, weights: dict,
     out = out.reset_index(drop=True)
     # Drop the rows "require data" rejected, and record how many went so the UI
     # can say so rather than silently shrinking the result set.
-    excluded = out[out["excluded"]] if "excluded" in out else out.iloc[0:0]
-    kept = out[~out["excluded"]].drop(columns=["excluded", "blocking_missing"]) \
-        if "excluded" in out else out
+    excluded = out[out["excluded"]]
+    kept = out[~out["excluded"]].drop(columns=["excluded", "blocking_missing"])
     kept = kept.reset_index(drop=True)
     kept.attrs["excluded_count"] = int(len(excluded))
     kept.attrs["dndt_filtered"] = over_dndt

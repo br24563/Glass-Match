@@ -1,5 +1,5 @@
 {
-  "data_version": "2026.12.01",
+  "data_version": "2026.12.23",
   "files": {
     "dn_dt_measured.csv": {
       "rows": 116668,
@@ -11,7 +11,7 @@
     },
     "glasses.csv": {
       "rows": 2959,
-      "sha256": "1ce29aaca7c7c5a8121ad394f0ac71d92d13905d18c1e8872b5ca918a19249a2"
+      "sha256": "f120d4df32354b9f0978a61af75ca09651efb1eaea74ffd40fe8f12fa4a32cb7"
     },
     "manufacturers.csv": {
       "rows": 18,

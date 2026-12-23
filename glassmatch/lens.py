@@ -311,8 +311,9 @@ def read_seq(db, text: str) -> Prescription:
                 t = float(tok[2])
                 od = math.inf if abs(t) >= 1e10 else t * scale
         elif k in ("S", "STO") or re.fullmatch(r"S\d+", k):
-            if k == "STO" and len(tok) == 1:
-                stop = len(surfs) - 1
+            if k == "STO" and (len(tok) == 1 or re.fullmatch(r"S\d+", tok[1].upper())):
+                # A bare STO marks the current surface, "STO S3" surface 3.
+                stop = len(surfs) - 1 if len(tok) == 1 else int(tok[1][1:]) - 1
                 continue
             v = float(tok[1]) if len(tok) > 1 else 0.0
             if curv_mode:
@@ -339,11 +340,12 @@ def read_seq(db, text: str) -> Prescription:
 
 
 def read_prescription(db, path=None, text: str | None = None,
-                      fmt: str | None = None) -> Prescription:
-    """Read a prescription file; the format follows the extension."""
+                      fmt: str | None = None, data: bytes | None = None) -> Prescription:
+    """Read a prescription file; the format follows the extension. `data` is
+    the file's bytes when it is not on disk (an upload)."""
     encoding = "utf-8"
     if text is None:
-        data = Path(path).read_bytes()
+        data = Path(path).read_bytes() if data is None else data
         utf16 = data[:2] in (b"\xff\xfe", b"\xfe\xff")
         encoding = "utf-16" if utf16 else "utf-8"
         text = (data.decode("utf-16") if utf16
@@ -404,7 +406,9 @@ def export_prescription(db, rx: Prescription, fmt: str | None = None) -> tuple:
             raise PrescriptionError(f"can only write {fmt} back into a {fmt} file "
                                     "it was read from; use JSON")
         return json.dumps(rx.to_dict(), indent=1), "json", "utf-8"
-    lines = src["text"].splitlines()
+    raw = src["text"].splitlines(keepends=True)
+    lines = [ln.splitlines()[0] for ln in raw]
+    ends = [ln[len(body):] for ln, body in zip(raw, lines)]
     scale = src["scale"]
     if fmt == "zmx":
         need = set()
@@ -459,7 +463,8 @@ def export_prescription(db, rx: Prescription, fmt: str | None = None) -> tuple:
             lines[ln] = " ".join(tok) + (f" !{comment}" if bang else "")
     else:
         raise PrescriptionError(f"unknown format {fmt!r}")
-    return "\n".join(lines) + "\n", fmt, src.get("encoding", "utf-8")
+    return ("".join(ln + end for ln, end in zip(lines, ends)), fmt,
+            src.get("encoding", "utf-8"))
 
 
 # ---------------------------------------------------------------------------
@@ -689,6 +694,8 @@ def element_power(rx: Prescription, n: list, i: int) -> float:
 
 def _secant(f, x0: float, x1: float, tol: float = 1e-13):
     e0, e1 = f(x0), f(x1)
+    if abs(e0) < tol:
+        return x0
     for _ in range(40):
         if e1 == e0:
             return None
@@ -846,6 +853,9 @@ def replacement_candidates(db, rx: Prescription, old: str, media=None,
     if base["reason"]:
         raise PrescriptionError(f"the original design cannot be traced: "
                                 f"{base['reason']}")
+    if not math.isfinite(base["efl"]):
+        raise PrescriptionError("the design is afocal (no finite focal length), "
+                                "so there is no focus to compare")
     s = db.summary_frame()
     o = s[s["glass_id"] == old]
     if o.empty:
@@ -872,8 +882,8 @@ def replacement_candidates(db, rx: Prescription, old: str, media=None,
                  & s["glass_id"].isin(ok)].copy()
         # Literature pages measured far from room temperature (CdTe at 20 K)
         # and single rays of birefringent crystals are not lens materials.
-        from glassmatch.band import at_room_temperature
-        cand = cand[cand["glass"].map(at_room_temperature)]
+        from glassmatch.band import room_temperature_mask
+        cand = cand[room_temperature_mask(cand["glass"])]
         if "optic_axis" in db.glasses.columns:
             ax = db.glasses.set_index("glass_id")["optic_axis"]
             cand = cand[~cand["glass_id"].map(ax).isin(["o", "e"])]

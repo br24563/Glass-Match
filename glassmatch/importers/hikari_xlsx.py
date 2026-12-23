@@ -35,7 +35,6 @@ import pandas as pd
 
 from glassmatch.spectra import zemax_n
 
-SOURCE_NOTE = "HIKARI All Catalog Data workbook"
 # The fit reproduces the catalog's own tabulated index (printed to 5-6
 # decimals) far inside this; a larger miss means a wrong row or column.
 N_TOL = 5e-5

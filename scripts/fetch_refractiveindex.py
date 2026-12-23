@@ -86,10 +86,6 @@ def _get(url: str) -> bytes:
         return r.read()
 
 
-def _get_json(url: str):
-    return json.loads(_get(url).decode("utf-8"))
-
-
 def main() -> int:
     import argparse
     import re

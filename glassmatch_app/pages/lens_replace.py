@@ -90,10 +90,7 @@ def render(ctx):
                           key="rx_file")
     try:
         if up is not None:
-            data = up.getvalue()
-            text = (data.decode("utf-16") if data[:2] in (b"\xff\xfe", b"\xfe\xff")
-                    else data.decode("utf-8-sig", errors="replace"))
-            rx = lens.read_prescription(db, up.name, text=text)
+            rx = lens.read_prescription(db, up.name, data=up.getvalue())
         else:
             st.caption(f"No file uploaded - showing the example in "
                        f"docs/examples/{EXAMPLE.name}.")
@@ -162,6 +159,9 @@ def render(ctx):
 
     st.subheader("Rank replacements")
     glasses = rx.glasses()
+    if not glasses:
+        st.info("This design has no glass to replace.")
+        return
     obsolete = [g for g in glasses if status.get(g) == "obsolete"]
     old = st.selectbox("Glass to replace", obsolete + [g for g in glasses
                                                        if g not in obsolete],
@@ -196,11 +196,15 @@ def render(ctx):
                                list(range(len(rx.surfaces))),
                                format_func=lambda i: f"surface {i + 1}",
                                key="rx_res")
-    base, df = lens.replacement_candidates(
-        db, rx, old, tol_nd=tol_nd, tol_vd=tol_vd, resolve_surface=resolve,
-        t_c=t_c, mount_cte=mount, max_results=25,
-        allow_cte_extrapolation=allow_x, include_mirrors=ctx.include_mirrors,
-        mode=mode, band=tri, tol_v_pct=tol_v_pct)
+    try:
+        base, df = lens.replacement_candidates(
+            db, rx, old, tol_nd=tol_nd, tol_vd=tol_vd, resolve_surface=resolve,
+            t_c=t_c, mount_cte=mount, max_results=25,
+            allow_cte_extrapolation=allow_x, include_mirrors=ctx.include_mirrors,
+            mode=mode, band=tri, tol_v_pct=tol_v_pct)
+    except lens.PrescriptionError as e:
+        st.warning(f"Cannot rank replacements: {e}")
+        return
     if df.empty:
         st.info("No available glass within these windows"
                 + ("" if mode == "efl" else " keeps the EFL within 1 %")

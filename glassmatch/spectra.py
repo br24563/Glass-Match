@@ -444,25 +444,27 @@ def band_stats_nk(nkdf, lo_um: float, hi_um: float, mode: str = "Average",
     if nkdf is None or len(nkdf) == 0 or hi_um <= lo_um:
         return None
     if "measurement_form" in nkdf.columns:
-        if (nkdf["measurement_form"].astype(str) == "model").all():
+        form = nkdf["measurement_form"].to_numpy(dtype=object).tolist()
+        if all(f == "model" for f in form):
             return {"value_pct": None, "reason": "model-k",
                     "n_points": 0, "coverage": 0.0,
                     "label": ("the source's table is computed from a "
                               "dispersion model, not measured - its k is not "
                               "an absorption measurement, so no transmission "
                               "is calculated from it")}
-        nkdf = nkdf[nkdf["measurement_form"].astype(str) != "model"]
-        forms = set(nkdf["measurement_form"].dropna().astype(str))
-        if forms == {"film"} or (forms and forms <= {"film", "unknown"} and "film" in forms):
+        forms = {str(f) for f in form if not pd.isna(f)} - {"model"}
+        if "film" in forms and forms <= {"film", "unknown"}:
             return {"value_pct": None, "reason": "film-measurement",
                     "n_points": 0, "coverage": 0.0,
                     "label": ("source measured a deposited thin film, not bulk "
                               "material - not usable for a blank")}
-        nkdf = nkdf[nkdf["measurement_form"].astype(str) != "film"]
-        if len(nkdf) == 0:
-            return {"value_pct": None, "reason": "film-measurement",
-                    "n_points": 0, "coverage": 0.0,
-                    "label": "every tabulated sample is a thin-film measurement"}
+        bulk = [f not in ("model", "film") for f in form]
+        if not all(bulk):
+            nkdf = nkdf[bulk]
+    if nkdf["wavelength_um"].duplicated().any():
+        # A page may publish n and k as two tables, stored as separate rows at
+        # shared wavelengths: one sample each, first value of each column.
+        nkdf = nkdf.groupby("wavelength_um", as_index=False)[["n", "k"]].first()
     wl = nkdf["wavelength_um"].to_numpy(dtype=float)
     nv = nkdf["n"].to_numpy(dtype=float)
     kv = nkdf["k"].to_numpy(dtype=float)

@@ -1,5 +1,6 @@
 """GlassMatch: open-source optical glass selection & material database."""
 from __future__ import annotations
+import numpy as np
 import pandas as pd
 import streamlit as st
 
@@ -415,8 +416,8 @@ def _band_all(_key: str, lo_um: float, hi_um: float, mode: str,
                 db, g, lo_um, hi_um, mode, t_groups=t_groups,
                 nk_groups=nk_groups, thickness_mm=thickness_mm, basis=t_basis)
         return {"v": vals, "b": basis}
-    got = _disk_obj(f"band_{lo_um:g}_{hi_um:g}_{mode.replace(' ', '')}_"
-                    f"{thickness_mm:g}_{t_basis}", build)
+    got = _disk_obj(f"band_{lo_um!r}_{hi_um!r}_{mode.replace(' ', '')}_"
+                    f"{thickness_mm!r}_{t_basis}", build)
     out_v, out_b = got["v"], got["b"]
     return out_v, out_b
 
@@ -449,12 +450,13 @@ def _nd_override_build():
     return out
 
 
-nd_override = _disk_obj(f"nd_override_{float(n_ref_nm):g}", _nd_override_build)
+nd_override = _disk_obj(f"nd_override_{float(n_ref_nm)!r}", _nd_override_build)
 
 results = match_glasses(summary, requirements, w_in, transmissions=trans,
                         require_data=require_data, nd_override=nd_override)
 _n_before, _attrs = len(results), dict(results.attrs)
-results = results[results["status"].isin(availability)].reset_index(drop=True)     if availability else results.iloc[0:0]
+results = results[results["status"].isin(availability)].reset_index(drop=True) \
+    if availability else results.iloc[0:0]
 n_unavailable = _n_before - len(results)
 _n_before = len(results)
 if not include_mirrors:
@@ -462,7 +464,7 @@ if not include_mirrors:
 n_mirror_hidden = _n_before - len(results)
 _n_before = len(results)
 if not include_all_temps:
-    results = results[results["glass"].map(gm_band.at_room_temperature)
+    results = results[gm_band.room_temperature_mask(results["glass"])
                       ].reset_index(drop=True)
 n_temp_hidden = _n_before - len(results)
 _n_before = len(results)
@@ -474,10 +476,10 @@ results.attrs.update(_attrs)
 n_band_data_removed = 0
 if bands_required:
     _need = [band_results[_band_labels.index(lab)][0] for lab in bands_required]
-    _keep = results["glass_id"].map(
-        lambda g: all(v.get(g) is not None for v in _need))
+    _keep = np.array([all(v.get(g) is not None for v in _need)
+                      for g in results["glass_id"]], dtype=bool)
     n_band_data_removed = int((~_keep).sum())
-    results = results[_keep.to_numpy()].reset_index(drop=True)
+    results = results[_keep].reset_index(drop=True)
     results.attrs.update(_attrs)
 
 
@@ -502,7 +504,7 @@ def _candidates_for(_key: str, gid: str):
 
 @st.cache_data(show_spinner=False)
 def _candidate_pairs(_key: str, tol_nd: float, tol_vd: float, tol_rho: float):
-    return _disk_frame(f"pairs_{tol_nd:g}_{tol_vd:g}_{tol_rho:g}",
+    return _disk_frame(f"pairs_{tol_nd!r}_{tol_vd!r}_{tol_rho!r}",
                        lambda: candidate_pairs(summary, EquivalencyCriteria(
                            tolerance_overrides={"nd": tol_nd, "vd": tol_vd,
                                                 "density": tol_rho})))
@@ -511,7 +513,7 @@ def _candidate_pairs(_key: str, tol_nd: float, tol_vd: float, tol_rho: float):
 @st.cache_data(show_spinner="Computing derived properties…")
 def _column_table(_key: str, thickness_mm: float, wavelength_nm: float):
     return _disk_frame(
-        f"columns_{thickness_mm:g}_{wavelength_nm:g}",
+        f"columns_{thickness_mm!r}_{wavelength_nm!r}",
         lambda: gm_columns.columns(db, summary, t_groups, thickness_mm,
                                    wavelength_nm).reset_index()
     ).set_index("glass_id")
@@ -526,8 +528,9 @@ if where:
         col_table.reindex(results["glass_id"]), where,
         keep_missing=not require_data,
         makers=results["manufacturer_id"].to_numpy())
+    _mask = _mask.to_numpy(dtype=bool)
     n_range_filtered = int((~_mask).sum())
-    results = results[_mask.to_numpy()].reset_index(drop=True)
+    results = results[_mask].reset_index(drop=True)
     results.attrs.update(_attrs)
 
 @st.cache_data(show_spinner=False)

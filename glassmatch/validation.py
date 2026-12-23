@@ -132,10 +132,12 @@ def validate_glass_frame(glasses: pd.DataFrame) -> list:
         return issues
     for gid in glasses[glasses.duplicated("glass_id", keep=False)]["glass_id"].tolist():
         issues.append({"glass_id": gid, "issue": "duplicate glass_id"})
-    for i, r in glasses.iterrows():
-        if not str(r.get("manufacturer_id", "")):
-            issues.append({"row": i, "glass_id": r.get("glass_id"),
-                           "issue": "missing manufacturer_id"})
+    maker = (glasses["manufacturer_id"] if "manufacturer_id" in glasses.columns
+             else pd.Series("", index=glasses.index))
+    missing = maker.isna() | (maker.astype(str).str.strip() == "")
+    for i, gid in glasses.loc[missing, "glass_id"].items():
+        issues.append({"row": i, "glass_id": gid,
+                       "issue": "missing manufacturer_id"})
     return issues
 
 
@@ -264,7 +266,9 @@ def validate_transmission_frame(t: pd.DataFrame) -> list:
         issues.append({"row": i, "glass_id": t.at[i, "glass_id"],
                        "issue": "missing source_id",
                        "value": t.at[i, "transmission"]})
-    dup = t.index[t.duplicated(subset=["glass_id", "wavelength_um"], keep=False)]
+    # Two thicknesses at one wavelength are two measurements, not a duplicate.
+    key = [c for c in TRANSMISSION_KEY if c in t.columns]
+    dup = t.index[t.duplicated(subset=key, keep=False)]
     for i in dup:
         issues.append({"row": i, "glass_id": t.at[i, "glass_id"],
                        "issue": "duplicate glass_id + wavelength sample",
@@ -326,20 +330,18 @@ def validate_spectral_nk_frame(nk: pd.DataFrame) -> list:
         # Only keys that occur more than once can be duplicates; grouping all
         # ~135k (glass, wavelength) keys took ~65 s of every cold start.
         held = held[held.duplicated(keys, keep=False)]
-        for (gid, wl), grp in held.groupby(keys, sort=False):
-            if len(grp) < 2:
-                continue
-            distinct = grp[col].astype(float).round(12).unique()
-            conflict = len(distinct) > 1
-            for i in grp.index:
-                if conflict:
-                    issue = (f"conflicting {col} at {wl} um - {len(distinct)} "
-                             f"values, only the first row is served")
-                else:
-                    issue = f"duplicate {col} at {wl} um"
-                issues.append({"row": i, "glass_id": gid, "issue": issue,
-                               "column": col, "wavelength_um": wl,
-                               "value": float(grp.at[i, col])})
+        groups: dict = {}
+        for i, gid, wl, v in zip(held.index, held["glass_id"].tolist(),
+                                 held["wavelength_um"].tolist(),
+                                 vals[held.index].tolist()):
+            groups.setdefault((gid, wl), []).append((i, v))
+        for (gid, wl), samples in groups.items():
+            distinct = len({round(v, 12) for _, v in samples})
+            issue = (f"conflicting {col} at {wl} um - {distinct} values, only "
+                     "the first row is served" if distinct > 1
+                     else f"duplicate {col} at {wl} um")
+            issues += [{"row": i, "glass_id": gid, "issue": issue, "column": col,
+                        "wavelength_um": wl, "value": v} for i, v in samples]
     return issues
 
 

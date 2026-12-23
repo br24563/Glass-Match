@@ -6,6 +6,55 @@ the patch version, schema/format changes bump the minor version.
 
 ## [Unreleased]
 
+### Fixed - December 2026 bug audit
+Each has a regression test in `tests/test_bug_audit.py`.
+- **Substitution candidates had the wrong sign on their differences.**
+  924 of the 1,638 candidate pairs showed n_d, V_d, density and CTE
+  differences reversed (N-BK7 -> S-BSL7 read +0.00047 for -0.00047). Which
+  glasses are candidates, and their confidence, were right and are unchanged.
+- `EquivalencyCriteria(max_dnd=..., max_dvd=..., max_ddensity=..., max_dcte=...)`
+  were reported but not used; they are now the limits applied.
+- **`glassmatch search --where` ignored a filter on a column already shown**
+  (`nd`, `vd`, `density`, `cte`, `dn_dt`) and listed glasses outside it. A
+  range that is not `LO:HI` is now an error instead of being ignored or
+  read as "at least"; no match prints a message instead of failing;
+  `replace --use` without `-o` says what is missing.
+- App: an empty result list (e.g. no Availability class chosen), an
+  unreadable CSV upload, and a lens with no glass no longer crash the page.
+  The dispersion plot covers the requirement band - for LWIR it ran from 8 um
+  down to 2.5 um - and names the basis of tabulated curves.
+- **UTF-16 .agf uploads** (OHARA's format) imported as 0 glasses.
+- Glass family labels: LASF, LAFK, BASF and KZFS glasses were labelled "Dense
+  flint" or "Fluor crown". **165 labels in `glasses.csv` corrected** (data
+  version 2026.12.23); no optical or physical value changed.
+- .agf import: three wavelength / transmittance pairs on one `IT` line were
+  read as two triples; a third and fourth glass of one name shared an id. The
+  shipped catalogs contain neither (re-parsed: identical).
+- User CSV import: a blank name became a glass called "nan", a blank maker
+  "NAN"; the `source` column was dropped. Skipped rows and values are listed.
+- Melt lots: two lots whose names differ only in punctuation ("12-3", "123")
+  shared one glass id, now refused; a lot measured away from the d line no
+  longer crashes the report; JSON certificates keep the printed digits, so
+  1.51680 is judged to 5 decimals; a lot given twice in JSON is an error.
+- Lenses: a rewritten .zmx keeps its line endings, and an uploaded one its
+  encoding; `STO S3` in a .seq is read; a plane window can have its glass
+  replaced; ranking replacements in an afocal design is refused, not NaN.
+- A page that publishes n and k as two tables is used with both when
+  transmission includes reflection (it said "no measured k").
+- Validation flags a missing maker, and no longer calls one wavelength at two
+  thicknesses a duplicate.
+- The local cache is written atomically, and directories unused for 14 days
+  are removed (each data or code change left ~6 MB behind for good).
+
+### Changed - speed
+Same results, checked value by value against the previous code.
+- An interaction in the app takes about half as long; a substitution lookup
+  for one glass ~0.05 s (was ~1.5 s); `glassmatch search` computes bands only
+  for glasses it can list.
+
+### Removed
+- `glassmatch/sources.py`: an unused second CSV importer, and four unused names.
+
 ### Added - melt data (Phase 2)
 - **The glass of the lot you bought, from its melt certificate**
   (`glassmatch/melt.py`, `glassmatch melt CERT...`, app: *Lens Glass
