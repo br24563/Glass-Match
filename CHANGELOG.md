@@ -6,6 +6,34 @@ the patch version, schema/format changes bump the minor version.
 
 ## [Unreleased]
 
+### Added
+- **Find alternatives to any material** (`glassmatch/alternatives.py`,
+  `glassmatch alternatives GLASS`, app: *Find Alternatives* tab):
+  - **Obsolete glasses can be the original.** The substitution finder drops
+    obsolete glasses before it searches, so 1,199 of 1,202 had no
+    suggestion; 1,189 now have at least one current material inside the
+    limits. The maker's own successor is included (BK7 -> N-BK7).
+  - **IR materials and crystals**, compared on n and V of a band's triad
+    (SCHOTT IRG 24 -> CDGM HWS5 in the LWIR). The band is chosen from the
+    material and stated, or set with `--band`. One row per crystal; pages of
+    one ray, or measured away from room temperature, are not offered.
+  - **Transmission, partial dispersion and dn/dT are compared** beside n, V,
+    density, CTE and T_g, with supply flags and relative cost. Only n and V
+    decide what is listed; the rest is flagged in `differs`, so lead-free
+    N-SF6 is shown for SF6 with its density difference. Lower transmission
+    counts against a material, higher does not. A property either material
+    lacks is named, never scored.
+  - A list shorter than five is topped up with the nearest materials outside
+    the limits, marked so.
+  - A crystal page without k takes its transmission from the material's other
+    published measurements, naming them; none when they disagree by more than
+    10 points.
+
+### Changed
+- *Glass Detail* shows these alternatives in place of the computed
+  cross-manufacturer candidates. `candidate_pairs` / `candidates_for` and the
+  catalog-wide table of pairs are unchanged.
+
 ## [0.10.0] - 2026-12-23 (data version 2026.12.23)
 
 ### Fixed - December 2026 bug audit

@@ -32,7 +32,6 @@ def with_other_measurements(db, ids, all_temperatures=False):
 
 
 def render(ctx):
-    _candidates_for = ctx._candidates_for
     _data_key = ctx._data_key
     db = ctx.db
     results = ctx.results
@@ -135,27 +134,17 @@ def render(ctx):
             st.plotly_chart(score_breakdown_figure(
                 {k: (None if pd.isna(r0[f"score_{k}"]) else float(r0[f"score_{k}"]) / 100)
                  for k in WEIGHT_KEYS}), width="stretch")
-    st.subheader("Cross-manufacturer substitutions")
+    st.subheader("Alternatives")
     cur = curated_equivalents(db.equivalents, gid)
-    cand = _candidates_for(_data_key(), gid)
     if not cur.empty:
-        st.markdown("**Curated** - from manufacturer cross-reference / maintainer review")
+        st.markdown("**Listed as similar** by a manufacturer cross-reference / "
+                    "maintainer review")
         st.dataframe(cur, width="stretch", hide_index=True)
-    if not cand.empty:
-        st.markdown("**Computed candidates** - nearest glasses on shared properties, "
-                    "**not** verified equivalences")
-        show = cand[["glass", "manufacturer", "confidence", "relation_suggestion",
-                     "shared_props", "d_nd", "d_vd", "d_density", "d_cte"]]
-        st.dataframe(show, width="stretch", hide_index=True)
-        st.download_button("Download these candidates (CSV)", cand.to_csv(index=False),
-                           file_name=f"{gid}_equivalency_candidates.csv",
-                           mime="text/csv", key="dl_equiv_glass")
-    st.caption(
-        "Candidates are computed from n_d, V_d, density, CTE and T_g where both "
-        "glasses have a value (deltas are candidate minus this glass). They are "
-        "starting points for review, **not** manufacturer-stated equivalences: "
-        "check melt data, thermal history and coating/availability with the "
-        "manufacturer before substituting.")
+    st.markdown("**Closest materials** (more options on the *Find Alternatives* tab)")
+    from glassmatch_app.pages.alternatives import show
+    show(ctx, ctx._alternatives(_data_key(), gid,
+                                thickness_mm=float(ctx.sample_thickness_mm)),
+         "detail")
 
 
 LINES_NM = (("i", 365.01), ("h", 404.66), ("g", 435.83), ("F", 486.13),

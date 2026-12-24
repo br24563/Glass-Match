@@ -8,6 +8,8 @@
     glassmatch search --nd 1.6:1.8 --band 0.4:0.7 --tmin 99 --thickness 10
     glassmatch search --vd 55:75 --where athermal_gamma_air=-1:1 --sort athermal_gamma_air
     glassmatch search --nd 1.5:1.6 --columns gvd,group_index --wavelength 800
+    glassmatch alternatives SCHOTT-SF6       # what to use instead, and how it differs
+    glassmatch alternatives IRG24 --band LWIR
     glassmatch columns                       # every sortable column
     glassmatch n2 --material CaF2            # nonlinear index measurements
     glassmatch export-agf SCHOTT-N-BK7 OHARA-S-BSL7 -o shortlist.agf
@@ -319,6 +321,66 @@ def cmd_search(args) -> int:
     return 0
 
 
+def cmd_alternatives(args) -> int:
+    from glassmatch import alternatives as alt
+    db = _db()
+    gid = _resolve(db, args.glass, args.maker)
+    band = ("auto" if args.band.lower() == "auto"
+            else _triad(args.band, "--band"))
+    limits = {k: v for k, v in (("n", args.tol_n), ("v", args.tol_v))
+              if v is not None}
+    r = alt.find_alternatives(
+        db, gid, band, limits, include_mirrors=args.include_mirrors,
+        include_obsolete=args.include_obsolete,
+        same_maker=not args.other_makers, thickness_mm=args.thickness)
+    row = db.get_glass_row(gid)
+    print(f"Alternatives to {gid} ({row['glass_name']}, {row['manufacturer_id']}, "
+          f"status: {row.get('status', 'standard')}) - compared over {r.band_label}")
+    if r.original:
+        print("  original: " + ", ".join(
+            f"{label} {r.original[p]:.5g}" for p, (label, _w) in alt.PROPERTIES.items()
+            if r.original[p] == r.original[p]))
+        print(f"  limits: index {r.limits['n']:g}, V {r.limits['v']:.3g}; "
+              f"transmission is internal, at {r.thickness_mm:g} mm")
+    if r.reason:
+        print(f"  {r.reason}")
+    for name, text in (("mirror", "known only from third-party mirrors "
+                                  "(--include-mirrors)"),
+                       ("obsolete", "obsolete (--include-obsolete)")):
+        if r.hidden.get(name):
+            print(f"  not listed, inside the limits: {r.hidden[name]} {text}")
+    if r.table.empty:
+        return 1
+    t = r.table.head(args.top)
+    if args.csv:
+        r.table.to_csv(args.csv, index=False)
+        print(f"wrote {len(r.table)} rows to {args.csv}")
+        return 0
+    show = pd.DataFrame({
+        "glass_id": t["glass_id"], "status": t["status"], "closeness": t["score"],
+        "limits": t["within_limits"].map({True: "inside", False: "OUTSIDE"}),
+        "of": t["n_compared"].astype(str) + f"/{len(alt.PROPERTIES)}",
+        "d_n": t["d_n"].map("{:+.5f}".format), "d_V": t["d_v"].map("{:+.2f}".format),
+        "d_P": t["d_p"].map("{:+.4f}".format),
+        "d_T%": t["d_transmission"].map("{:+.1f}".format),
+        "d_density": t["d_density"].map("{:+.2f}".format),
+        "d_CTE": t["d_cte"].map("{:+.1f}".format),
+        "d_dn/dT": t["d_dn_dt"].map("{:+.1f}".format),
+        "differs in": t["differs"], "supply": t["supply"],
+    }).replace("+nan", "-").replace("nan", "-")
+    if (t["cross_reference"] != "").any():
+        show.insert(2, "listed by", t["cross_reference"])
+    with pd.option_context("display.width", 250, "display.max_columns", 20,
+                           "display.max_colwidth", 60):
+        print(show.to_string(index=False))
+    if len(r.table) > args.top:
+        print(f"... {len(r.table) - args.top} more (--top, or --csv for all)")
+    print("Differences are alternative - original. 'of': how many properties both "
+          "have a value for;\nthe others are not scored. Candidates to review, not "
+          "equivalences: check the datasheet and melt data.")
+    return 0
+
+
 def cmd_columns(args) -> int:
     from glassmatch import columns as gm_columns
     from glassmatch.database import MAKER_SCALE_COLUMNS
@@ -363,16 +425,20 @@ def _design_band(args):
     """(short, mid, long) nm from --design-band (a preset name such as LWIR,
     or SHORT:MID:LONG in nm), or None for the visible F / d / C / g lines."""
     v = getattr(args, "design_band", None)
-    if not v:
-        return None
+    return _triad(v, "--design-band") if v else None
+
+
+def _triad(v: str, option: str):
+    """A band preset's name or SHORT:MID:LONG as a triad in nm; None for the
+    visible."""
     from glassmatch import band
     if ":" in v:
         try:
             t = tuple(float(x) for x in v.split(":"))
         except ValueError:
-            raise SystemExit("--design-band SHORT:MID:LONG takes numbers in nm")
+            raise SystemExit(f"{option} SHORT:MID:LONG takes numbers in nm") from None
         if len(t) != 3 or not (t[0] < t[1] < t[2]):
-            raise SystemExit("--design-band needs SHORT < MID < LONG (nm)")
+            raise SystemExit(f"{option} needs SHORT < MID < LONG (nm)")
         return t
     key = next((k for k in band.PRESETS if k.upper().startswith(v.upper())), None)
     if key is None:
@@ -835,6 +901,30 @@ def build_parser() -> argparse.ArgumentParser:
                    help="wavelength (nm) for n_at, dn_dlambda, group_index, gvd")
     p.add_argument("--csv", help="write the results to this CSV file")
     p.set_defaults(func=cmd_search)
+    p = sub.add_parser("alternatives", help="what to use instead of a glass, "
+                       "crystal or IR material, and how each differs")
+    p.add_argument("glass", help="id, name, glass code or crystal; obsolete "
+                                 "ones too")
+    p.add_argument("--maker", help="maker of the original, if the name is shared")
+    p.add_argument("--band", default="auto",
+                   help="where index and dispersion are compared: Visible (n_d, "
+                        "V_d), NIR, SWIR, MWIR, LWIR or SHORT:MID:LONG in nm; "
+                        "default: chosen from the material, and stated")
+    p.add_argument("--tol-n", type=float, help="index limit (default 0.01; "
+                                               "0.05 past 2.5 um)")
+    p.add_argument("--tol-v", type=float, help="V limit (default 3 for V_d, 5 %% "
+                                               "of V in other bands, 25 %% past 2.5 um)")
+    p.add_argument("--thickness", type=float, default=10.0,
+                   help="sample thickness for transmission (mm)")
+    p.add_argument("--other-makers", action="store_true",
+                   help="leave out the original's own maker")
+    p.add_argument("--include-mirrors", action="store_true",
+                   help="also materials known only from third-party mirrors of "
+                        "unknown date")
+    p.add_argument("--include-obsolete", action="store_true")
+    p.add_argument("--top", type=int, default=15)
+    p.add_argument("--csv", help="write every alternative, every column")
+    p.set_defaults(func=cmd_alternatives)
     sub.add_parser("columns", help="every sortable column, with its meaning"
                    ).set_defaults(func=cmd_columns)
     p = sub.add_parser("n2", help="nonlinear index n2 measurements (crystals)")

@@ -102,6 +102,11 @@ materials, polymers, and moldables.
   n_d + transmission band instead of penalizing the missing Abbe number.
 - Provenance-first database: every value carries source, license, and
   data_type (manufacturer / calculated / interpolated / user_imported).
+- **Find alternatives** to any glass, crystal or IR material - obsolete ones
+  too: what is close in index and dispersion (n_d and V_d, or n and V in an IR
+  band), and how each candidate differs in transmission, partial dispersion,
+  density, CTE, dn/dT, T_g, supply and cost. Differences are flagged, missing
+  data is named and never scored (`glassmatch alternatives SCHOTT-SF6`).
 - **Cross-manufacturer substitution finder**: computes candidate equivalents
   from n_d, V_d, density, CTE and T_g with adjustable tolerances. Candidates are
   flagged for review and never auto-merged; curated (source-backed) pairs are
@@ -187,6 +192,8 @@ glassmatch version                      # package + data version, counts
 glassmatch info N-BK7                   # every property with its source
 glassmatch find 517642                  # by glass code, name, or "fused silica"
 glassmatch n N-BK7 486.1 587.6 1064     # index; never extrapolated
+glassmatch alternatives SCHOTT-BK7      # what to use instead, and how it differs
+glassmatch alternatives IRG24 --band LWIR
 glassmatch search --nd 1.5:1.55 --vd 60:70 --preferred --top 10
 glassmatch search --nd 1.6:1.8 --band 0.4:0.7 --tmin 99 --thickness 10 --csv out.csv
 glassmatch search --band 0.4:0.7 --band 9:10 --tmin 80 --require-data   # both bands
