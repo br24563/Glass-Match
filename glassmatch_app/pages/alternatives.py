@@ -6,6 +6,7 @@ import streamlit as st
 
 from glassmatch.alternatives import PROPERTIES
 from glassmatch.band import PRESETS
+from glassmatch.goals import COST_NOTE, GOALS, LABELS
 
 AUTO = "Automatic (from the material)"
 _VISIBLE = next(iter(PRESETS))
@@ -30,6 +31,10 @@ def show(ctx, result, key: str):
               f"Transmission is internal, at {result.thickness_mm:g} mm.")
     if result.reason:
         st.info(result.reason[0].upper() + result.reason[1:] + ".")
+    n_goal = result.hidden.get("goal", 0)
+    if n_goal:
+        st.caption(f"{n_goal} inside the limits do not meet the goals and are "
+                   "not listed.")
     n_mirror = result.hidden.get("mirror", 0)
     if n_mirror:
         st.caption(f"{n_mirror} more inside the limits known only from "
@@ -42,6 +47,10 @@ def show(ctx, result, key: str):
     cols = ["glass", "manufacturer", "status", "closeness", "limits", "differs",
             "compared", *_DELTAS, "not_compared", "supply", "relative_cost",
             "cross_reference", "material_class", "n_basis", "transmission_basis"]
+    if result.goals:
+        t["gains"] = t["gains"].where(t["goals"] == "met", t["goals"])
+        t["best_trade_off"] = t["best_trade_off"].map({True: "★", False: ""})
+        cols = ["best_trade_off", "glass", "gains", "trade_offs", *cols[1:]]
     num = st.column_config.NumberColumn
     st.dataframe(
         t[cols], width="stretch", hide_index=True, key=f"alt_table_{key}",
@@ -53,12 +62,17 @@ def show(ctx, result, key: str):
             "limits": st.column_config.TextColumn(
                 "limits", help="Inside or outside the index and V limits."),
             "differs": "differs in", "not_compared": "not compared (no data)",
-            "relative_cost": num("relative cost", format="%.1f", help=(
-                "Relative to each maker's own reference glass; not "
-                "comparable across makers.")),
+            "best_trade_off": st.column_config.TextColumn("best", help=(
+                "★ best trade-off: nothing else listed gains as much and stays "
+                "as close to the original.")),
+            "trade_offs": st.column_config.TextColumn(
+                "trade-offs", help="What gets worse."),
+            "relative_cost": num("relative cost", format="%.1f", help=COST_NOTE),
             "cross_reference": "listed as similar by",
             "material_class": "class", "n_basis": "index basis",
             "transmission_basis": "transmission basis"})
+    if "cheaper" in result.goals:
+        st.caption(COST_NOTE)
     st.caption("Differences are alternative minus original. These are candidates "
                "to review, **not** equivalences: check the maker's datasheet and "
                "melt data before substituting.")
@@ -72,8 +86,8 @@ def render(ctx):
     st.header("Find alternatives")
     st.caption("What could replace a material - an obsolete glass, a crystal, an "
                "IR glass - and how each candidate differs. Index and dispersion "
-               "decide what is listed; everything else is shown and flagged, "
-               "never hidden.")
+               "decide what is listed, along with any goal you set; every other "
+               "difference is shown and flagged.")
     s = ctx.summary
     names = {g: f"{n} - {m} ({st_})" for g, n, m, st_ in
              zip(s["glass_id"], s["glass"], s["manufacturer"], s["status"])}
@@ -92,6 +106,19 @@ def render(ctx):
                               "and crystals a band they transmit in.")
     if gid is None:
         return
+    goals = st.multiselect(
+        "But it must be (optional)", list(GOALS), key="alt_goals",
+        format_func=LABELS.get, placeholder="e.g. lighter",
+        help="Lists only materials that improve on the original in all of "
+             "these, with what each one costs you elsewhere. Those with no data "
+             "for a goal are listed last, as unknown.")
+    amounts = {}
+    for col, name in zip(st.columns(max(4, len(goals))), goals):
+        g = GOALS[name]
+        amounts[name] = col.number_input(
+            f"{g.short} by at least", g.step / 100, 1000.0, g.step,
+            g.step, format=f"%.{max(g.decimals, 1)}f", key=f"alt_by_{name}",
+            help=f"The least improvement that counts, in {g.unit}.")
     c1, c2, c3, c4 = st.columns(4)
     tol_n = c1.number_input("Index limit ±", 0.0001, 5.0, None, 0.001,
                             format="%.4f", key="alt_tol_n", placeholder="automatic",
@@ -109,5 +136,6 @@ def render(ctx):
             else PRESETS[where])
     result = ctx._alternatives(ctx._data_key(), gid, band, tol_n, tol_v,
                                same_maker, mirrors,
-                               float(ctx.sample_thickness_mm))
+                               float(ctx.sample_thickness_mm),
+                               tuple(amounts.items()))
     show(ctx, result, "tab")

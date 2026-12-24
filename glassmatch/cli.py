@@ -9,6 +9,7 @@
     glassmatch search --vd 55:75 --where athermal_gamma_air=-1:1 --sort athermal_gamma_air
     glassmatch search --nd 1.5:1.6 --columns gvd,group_index --wavelength 800
     glassmatch alternatives SCHOTT-SF6       # what to use instead, and how it differs
+    glassmatch alternatives SCHOTT-N-SF6 --but lighter
     glassmatch alternatives IRG24 --band LWIR
     glassmatch columns                       # every sortable column
     glassmatch n2 --material CaF2            # nonlinear index measurements
@@ -321,8 +322,27 @@ def cmd_search(args) -> int:
     return 0
 
 
+def _goal_table(t):
+    """`alternatives --but`: what each result gains and pays."""
+    from glassmatch.alternatives import PROPERTIES
+    return pd.DataFrame({
+        "": t["best_trade_off"].map({True: "*", False: ""}),
+        "glass_id": t["glass_id"], "status": t["status"],
+        "gains": t["gains"].where(t["goals"] == "met", t["goals"]),
+        "trade-offs": t["trade_offs"], "closeness": t["score"],
+        "limits": t["within_limits"].map({True: "inside", False: "OUTSIDE"}),
+        "of": t["n_compared"].astype(str) + f"/{len(PROPERTIES)}",
+        "d_n": t["d_n"].map("{:+.5f}".format), "d_V": t["d_v"].map("{:+.2f}".format),
+        "supply": t["supply"]})
+
+
 def cmd_alternatives(args) -> int:
     from glassmatch import alternatives as alt
+    from glassmatch import goals as gm_goals
+    try:
+        goals = gm_goals.parse(args.but)
+    except ValueError as e:
+        raise SystemExit(f"--but: {e}") from None
     db = _db()
     gid = _resolve(db, args.glass, args.maker)
     band = ("auto" if args.band.lower() == "auto"
@@ -332,7 +352,8 @@ def cmd_alternatives(args) -> int:
     r = alt.find_alternatives(
         db, gid, band, limits, include_mirrors=args.include_mirrors,
         include_obsolete=args.include_obsolete,
-        same_maker=not args.other_makers, thickness_mm=args.thickness)
+        same_maker=not args.other_makers, thickness_mm=args.thickness,
+        goals=goals)
     row = db.get_glass_row(gid)
     print(f"Alternatives to {gid} ({row['glass_name']}, {row['manufacturer_id']}, "
           f"status: {row.get('status', 'standard')}) - compared over {r.band_label}")
@@ -342,9 +363,14 @@ def cmd_alternatives(args) -> int:
             if r.original[p] == r.original[p]))
         print(f"  limits: index {r.limits['n']:g}, V {r.limits['v']:.3g}; "
               f"transmission is internal, at {r.thickness_mm:g} mm")
+    if goals:
+        print("  must improve on: " + ", ".join(
+            f"{gm_goals.GOALS[n].label} by {step:g} {gm_goals.GOALS[n].unit}"
+            for n, step in goals.items()))
     if r.reason:
         print(f"  {r.reason}")
-    for name, text in (("mirror", "known only from third-party mirrors "
+    for name, text in (("goal", "that do not meet the goals"),
+                       ("mirror", "known only from third-party mirrors "
                                   "(--include-mirrors)"),
                        ("obsolete", "obsolete (--include-obsolete)")):
         if r.hidden.get(name):
@@ -356,7 +382,7 @@ def cmd_alternatives(args) -> int:
         r.table.to_csv(args.csv, index=False)
         print(f"wrote {len(r.table)} rows to {args.csv}")
         return 0
-    show = pd.DataFrame({
+    show = _goal_table(t) if goals else pd.DataFrame({
         "glass_id": t["glass_id"], "status": t["status"], "closeness": t["score"],
         "limits": t["within_limits"].map({True: "inside", False: "OUTSIDE"}),
         "of": t["n_compared"].astype(str) + f"/{len(alt.PROPERTIES)}",
@@ -375,6 +401,12 @@ def cmd_alternatives(args) -> int:
         print(show.to_string(index=False))
     if len(r.table) > args.top:
         print(f"... {len(r.table) - args.top} more (--top, or --csv for all)")
+    if goals:
+        print("* best trade-off: nothing else listed gains as much and stays as "
+              "close. trade-offs: what gets worse.")
+    if "cheaper" in goals or r.table.get("trade_offs", pd.Series(dtype=str)
+                                         ).str.contains("cost").any():
+        print(gm_goals.COST_NOTE)
     print("Differences are alternative - original. 'of': how many properties both "
           "have a value for;\nthe others are not scored. Candidates to review, not "
           "equivalences: check the datasheet and melt data.")
@@ -905,6 +937,11 @@ def build_parser() -> argparse.ArgumentParser:
                        "crystal or IR material, and how each differs")
     p.add_argument("glass", help="id, name, glass code or crystal; obsolete "
                                  "ones too")
+    p.add_argument("--but", nargs="+", metavar="GOAL", default=[],
+                   help="only what improves on the original: lighter, cheaper, "
+                        "clearer (transmission in the band), uv, low-cte, "
+                        "low-dndt, low-tg; several must all be met. GOAL=AMOUNT "
+                        "sets the least improvement, e.g. lighter=0.5 (g/cm3)")
     p.add_argument("--maker", help="maker of the original, if the name is shared")
     p.add_argument("--band", default="auto",
                    help="where index and dispersion are compared: Visible (n_d, "

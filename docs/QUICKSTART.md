@@ -49,6 +49,23 @@ is scored only on what both have, so read it with the *compared* count. Rows
 marked *outside* are the nearest materials beyond the index and V limits, added
 when few are inside. For a glass in an actual lens, see section 5.
 
+**Like this one, but better in something.** In the app, choose *But it must
+be*; on the command line, `--but`:
+
+```text
+glassmatch alternatives SCHOTT-N-SF6 --but lighter
+glassmatch alternatives SCHOTT-N-SF6 --but cheaper uv=5     # both; UV edge 5 nm lower
+glassmatch alternatives SCHOTT-N-SF6 --but lighter=0.15 --tol-v 8 --tol-n 0.03
+```
+
+The goals are `lighter`, `cheaper`, `clearer`, `uv`, `low-cte`, `low-dndt` and
+`low-tg`. *Gains* is the improvement and *trade-offs* what gets worse. A star
+marks the best trade-offs: nothing else listed gains as much and stays as
+close. If little is found, widen the index and V limits, as in the last line.
+Relative cost is each maker's figure against its own reference glass, and only
+SCHOTT, OHARA and CDGM publish one: other makers' glasses are listed as
+*unknown*.
+
 ## 2. Two wavelength bands at once (e.g. visible and LWIR)
 
 **App:** sidebar → *Additional wavelength bands (all must be met)* → add

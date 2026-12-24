@@ -29,6 +29,21 @@ the patch version, schema/format changes bump the minor version.
     published measurements, naming them; none when they disagree by more than
     10 points.
 
+- **Search by goal: "like N-SF6 but lighter"** (`glassmatch/goals.py`,
+  `glassmatch alternatives N-SF6 --but lighter`, app: *Find Alternatives* ->
+  *But it must be*). Lists only alternatives that improve on every goal:
+  `lighter`, `cheaper`, `clearer` (transmission in the band), `uv` (edge at
+  80 % internal transmittance), `low-cte`, `low-dndt`, `low-tg`; each has a
+  least improvement that counts, or set your own (`lighter=0.15`).
+  - Each result says what it gains and its **trade-offs**: every other of
+    these properties that gets worse by at least that step (a higher T_g is
+    not counted as worse).
+  - **Best trade-offs** are marked and come first: nothing else listed gains
+    as much and stays as close to the original. No weighting is involved.
+  - A material with no value for a goal is listed last as `unknown`, never as
+    met or failed. Only SCHOTT, OHARA and CDGM publish a relative cost, each
+    against its own reference glass; the output says so.
+
 ### Changed
 - *Glass Detail* shows these alternatives in place of the computed
   cross-manufacturer candidates. `candidate_pairs` / `candidates_for` and the

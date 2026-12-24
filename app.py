@@ -495,13 +495,14 @@ excluded_examples = results.attrs.get("excluded_examples", [])
 
 @st.cache_data(show_spinner=False)
 def _alternatives(_key: str, gid: str, band="auto", tol_n=None, tol_v=None,
-                  same_maker=True, include_mirrors=False, thickness_mm=10.0):
+                  same_maker=True, include_mirrors=False, thickness_mm=10.0,
+                  goals=()):
     from glassmatch.alternatives import find_alternatives
     return find_alternatives(
         db, gid, band, {k: v for k, v in (("n", tol_n), ("v", tol_v))
                         if v is not None},
         include_mirrors=include_mirrors, same_maker=same_maker,
-        thickness_mm=thickness_mm)
+        thickness_mm=thickness_mm, goals=dict(goals))
 
 
 @st.cache_data(show_spinner=False)
