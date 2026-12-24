@@ -1,6 +1,6 @@
 # GlassMatch quickstart
 
-Five common jobs, each in the web app and on the command line. Start the app
+Common jobs, each in the web app and on the command line. Start the app
 with `python -m streamlit run app.py` (or `start.bat` on Windows); the
 command line is `glassmatch` (or `python -m glassmatch`).
 
@@ -29,6 +29,25 @@ glassmatch info N-BK7 --maker SCHOTT          # every property with its source
 Glasses known only from a third-party mirror of unknown date (Corning, LZOS,
 RPO, several IR makers) are hidden by default: tick *Include unverified
 mirrors* or pass `--include-mirrors` to see them.
+
+## 1b. Find an alternative to a material
+
+**App:** *Find Alternatives* tab → pick the material to replace. Every material
+is in the list, obsolete ones included. **CLI:**
+
+```text
+glassmatch alternatives SCHOTT-SF6
+glassmatch alternatives SCHOTT-BK7 --other-makers  # not from SCHOTT
+glassmatch alternatives IRG24 --band LWIR          # n and V at 8/10/12 um
+glassmatch alternatives RII-CAF2-MALITSON --csv caf2.csv
+```
+
+Index and dispersion decide what is listed. The other properties are compared
+and shown as alternative minus original: *differs in* names those outside their
+limit, *not compared* those one of the two has no value for. *Closeness* (0-100)
+is scored only on what both have, so read it with the *compared* count. Rows
+marked *outside* are the nearest materials beyond the index and V limits, added
+when few are inside. For a glass in an actual lens, see section 5.
 
 ## 2. Two wavelength bands at once (e.g. visible and LWIR)
 

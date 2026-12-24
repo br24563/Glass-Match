@@ -18,6 +18,10 @@ Curated, human-reviewed pairs in ``data/normalized/equivalents.csv`` are
 surfaced alongside and tagged ``curated``, so a computed guess can never
 masquerade as a reviewed equivalence.
 
+To replace one particular material - obsolete, crystal or IR included - use
+``glassmatch.alternatives``; this module compares the current glasses of the
+whole catalog with each other.
+
 Default tolerances (n_d +/-0.01, V_d +/-3) describe the range within which a
 designer would say "worth checking", not the range within which they would say
 "equivalent".

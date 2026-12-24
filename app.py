@@ -18,8 +18,7 @@ from glassmatch.validation import (validate_property_frame, validate_glass_frame
                                    orphan_source_ids,
                                    orphan_glass_ids,
                                    find_transmission_conflicts)
-from glassmatch.equivalency import (EquivalencyCriteria, candidate_pairs,
-                                    candidates_for)
+from glassmatch.equivalency import EquivalencyCriteria, candidate_pairs
 
 st.set_page_config(page_title="GlassMatch", page_icon="🔭", layout="wide")
 
@@ -495,11 +494,14 @@ excluded_examples = results.attrs.get("excluded_examples", [])
 
 
 @st.cache_data(show_spinner=False)
-def _candidates_for(_key: str, gid: str):
-    import re as _re
-    return _disk_frame("cand_" + _re.sub(r"[^A-Za-z0-9_.-]", "_", gid),
-                       lambda: candidates_for(summary, gid, EquivalencyCriteria(),
-                                              max_results=8))
+def _alternatives(_key: str, gid: str, band="auto", tol_n=None, tol_v=None,
+                  same_maker=True, include_mirrors=False, thickness_mm=10.0):
+    from glassmatch.alternatives import find_alternatives
+    return find_alternatives(
+        db, gid, band, {k: v for k, v in (("n", tol_n), ("v", tol_v))
+                        if v is not None},
+        include_mirrors=include_mirrors, same_maker=same_maker,
+        thickness_mm=thickness_mm)
 
 
 @st.cache_data(show_spinner=False)
@@ -572,7 +574,7 @@ def agf_download(glass_ids, key):
                "left out are listed, with the reason, at the top of the file.")
 
 
-tabs = st.tabs(["Search & Compare", "Glass Map", "Pair Finder",
+tabs = st.tabs(["Search & Compare", "Find Alternatives", "Glass Map", "Pair Finder",
                 "Glass Detail", "Spectral Analysis", "Lens Glass Replacement",
                 "Data Sources", "Import / Export"])
 
@@ -582,7 +584,8 @@ tabs = st.tabs(["Search & Compare", "Glass Map", "Pair Finder",
 # them when they were inline here.
 import types as _types  # noqa: E402
 from glassmatch_app import pages as _pages  # noqa: E402
-from glassmatch_app.pages import (data_sources, glass_detail,  # noqa: E402,F401
+from glassmatch_app.pages import (alternatives, data_sources,  # noqa: E402,F401
+                                  glass_detail,
                                   glass_map, import_export, lens_replace,
                                   pair_finder, search, spectral)
 _ctx = _types.SimpleNamespace(**{k: v for k, v in globals().items()
@@ -591,16 +594,18 @@ _ctx = _types.SimpleNamespace(**{k: v for k, v in globals().items()
 with tabs[0]:
     _ctx.__dict__.update(_pages.search.render(_ctx))
 with tabs[1]:
-    _pages.glass_map.render(_ctx)
+    _pages.alternatives.render(_ctx)
 with tabs[2]:
-    _pages.pair_finder.render(_ctx)
+    _pages.glass_map.render(_ctx)
 with tabs[3]:
-    _pages.glass_detail.render(_ctx)
+    _pages.pair_finder.render(_ctx)
 with tabs[4]:
-    _pages.spectral.render(_ctx)
+    _pages.glass_detail.render(_ctx)
 with tabs[5]:
-    _pages.lens_replace.render(_ctx)
+    _pages.spectral.render(_ctx)
 with tabs[6]:
-    _pages.data_sources.render(_ctx)
+    _pages.lens_replace.render(_ctx)
 with tabs[7]:
+    _pages.data_sources.render(_ctx)
+with tabs[8]:
     _pages.import_export.render(_ctx)
