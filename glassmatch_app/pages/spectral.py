@@ -25,7 +25,8 @@ def render(ctx):
     pool = scoped["glass_id"].tolist() if len(scoped) else results["glass_id"].tolist()
     sel = st.multiselect("Glasses on plot (max 8 for readability)", pool,
                          default=pool[:3], max_selections=8)
-    wls = np.linspace(max(wl_min_um, 0.30), min(max(wl_max_um, 0.31), 2.5), 60)
+    # The requirement band; a fit is only drawn inside its own stated range.
+    wls = np.linspace(*sorted((wl_min_um, wl_max_um)), 60)
     dcurves, tcurves = {}, {}
     non_sell, t_manufacturer, t_calculated, t_missing = [], [], [], []
     tabulated, t_partial = [], []
@@ -65,7 +66,8 @@ def render(ctx):
             # themselves rather than a fit, and label them as such.
             npts = tab.dropna(subset=["n"]).copy()
             dcurves[g] = pd.DataFrame({
-                "wavelength_um": npts["wavelength_um"], "n": npts["n"]})
+                "wavelength_um": npts["wavelength_um"], "n": npts["n"],
+                "data_type": npts["data_type"]})
             if g in t_missing:
                 tcurves[g] = pd.DataFrame({
                     "wavelength_um": npts["wavelength_um"],

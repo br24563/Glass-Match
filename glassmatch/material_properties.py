@@ -156,8 +156,8 @@ def attach(db, table: pd.DataFrame | None = None) -> int:
     new = rows_for(db.glasses, table)
     if new.empty:
         return 0
-    have = set(zip(db.properties["glass_id"].astype(str),
-                   db.properties["property"].astype(str)))
+    old = db.properties[db.properties["glass_id"].isin(new["glass_id"])]
+    have = set(zip(old["glass_id"].astype(str), old["property"].astype(str)))
     new = new[[(g, p) not in have for g, p in zip(new["glass_id"], new["property"])]]
     if new.empty:
         return 0

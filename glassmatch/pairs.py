@@ -27,7 +27,6 @@ import pandas as pd
 # Fraunhofer lines (um).
 LINE_G = 0.4358343
 LINE_F = 0.4861327
-LINE_D = 0.5875618
 LINE_C = 0.6562725
 
 # SCHOTT's normal line through K7 and F2: P_g,F = 0.6438 - 0.001682 V_d.

@@ -5,8 +5,7 @@ import pandas as pd
 import pytest
 
 from glassmatch.equivalency import (COMPARED_PROPERTIES, EquivalencyCriteria,
-                                    _normalize_orientation, candidate_pairs,
-                                    candidates_for, curated_equivalents,
+                                    candidate_pairs, candidates_for, curated_equivalents,
                                     equivalence_report)
 
 
@@ -209,21 +208,3 @@ def test_tolerance_overrides_respected_by_criteria():
     assert c.tolerance("density") == 0.5
     assert c.tolerance("nd") == COMPARED_PROPERTIES["nd"][0]
     assert c.as_dict()["max_dvd"] == 3.0
-
-
-
-def test_normalize_orientation_flips_both_sides_and_delta_sign():
-    df = pd.DataFrame([{
-        "glass_id_a": "Z-1", "glass_id_b": "A-1", "glass_a": "Zed", "glass_b": "Ay",
-        "manufacturer_a": "ZZ", "manufacturer_b": "AA",
-        "nd_a": 1.60, "nd_b": 1.50, "vd_a": 60.0, "vd_b": 64.0,
-        "d_nd": -0.10, "d_vd": 4.0, "d_density": math.nan, "d_cte": 1.0,
-    }])
-    out = _normalize_orientation(df).iloc[0]
-    assert out["glass_id_a"] == "A-1" and out["glass_id_b"] == "Z-1"
-    assert out["glass_a"] == "Ay" and out["glass_b"] == "Zed"
-    assert out["nd_a"] == 1.50 and out["vd_b"] == 60.0
-    # deltas stay (b - a): -0.10 becomes +0.10 once the sides swap
-    assert out["d_nd"] == pytest.approx(0.10)
-    assert out["d_vd"] == pytest.approx(-4.0)
-    assert out["d_cte"] == pytest.approx(-1.0)

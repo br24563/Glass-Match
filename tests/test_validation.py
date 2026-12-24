@@ -157,7 +157,7 @@ def test_shipped_spectral_nk_reports_only_the_known_conflicts():
 
     If this fails, either a re-import introduced a new conflict or someone
     resolved one of these in the data - in which case the merge in
-    GlassDatabase._spectral_nk_index no longer needs a reported fallback.
+    GlassDatabase._nk_points no longer needs a reported fallback.
     """
     from glassmatch.database import GlassDatabase
     db = GlassDatabase.load()

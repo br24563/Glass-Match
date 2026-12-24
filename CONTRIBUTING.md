@@ -161,7 +161,7 @@ archives what fails.
   Streamlit — keep it that way. UI code belongs in `app.py`.
 - New properties should flow through the existing schema; do not special-case a
   manufacturer in matching or plotting.
-- Add a test for anything you change. `tests/` has 45 tests; keep them green.
+- Add a test for anything you change. Keep `tests/` green.
 - Match the existing style: module docstrings, `from __future__ import annotations`,
   type hints on public functions, comments explaining *why*.
 

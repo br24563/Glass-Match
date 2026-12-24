@@ -136,7 +136,8 @@ def read_certificates(path=None, text: str | None = None,
     src = str(path or "")
     certs = {}
     if fmt == "json":
-        doc = json.loads(text)
+        # Numbers stay as printed: 1.51680 states a finer precision than 1.5168.
+        doc = json.loads(text, parse_float=str, parse_int=str)
         items = doc.get("melts", doc) if isinstance(doc, dict) else doc
         for m in (items if isinstance(items, list) else [items]):
             idx = {}
@@ -147,6 +148,8 @@ def read_certificates(path=None, text: str | None = None,
                                 _float_or_none(m.get("accuracy")),
                                 _float_or_none(m.get("temperature_c")),
                                 m.get("maker"), src)
+            if (c.glass, c.lot, c.maker) in certs:
+                raise MeltError(f"{c.glass} lot {c.lot}: given twice")
             certs[(c.glass, c.lot, c.maker)] = c
     elif fmt == "csv":
         rows = list(csv.DictReader(io.StringIO(text)))
@@ -393,7 +396,8 @@ _CACHES = ("_prop_idx", "_prop_cols", "_sm_rows", "_data_tiers", "_nref_idx",
 
 def register(db, fit: MeltFit) -> str:
     """Add the lot to db (in memory) as glass MELT-<catalog id>-<lot> and
-    return its id. MeltError when the fit is not a usable glass."""
+    return its id. MeltError when the fit is not a usable glass, or when its
+    id is already taken (the id keeps only a lot's letters and digits)."""
     import pandas as pd
     if not fit.usable:
         raise MeltError(f"lot {fit.lot}: {fit.notes[-1]}")
@@ -402,6 +406,12 @@ def register(db, fit: MeltFit) -> str:
         raise MeltError(f"lot {fit.lot}: no Zemax formula 1 fit reproduces the "
                         f"melt index within {REFIT_TOL:g} (best {err:.1e})")
     gid = melt_glass_id(fit.base_id, fit.lot)
+    if (db.glasses["glass_id"] == gid).any():
+        other = db.__dict__.get("_melt_fits", {}).get(gid)
+        raise MeltError(f"{gid} is already registered"
+                        + (f" (lot {other.lot})" if other else "")
+                        + "; give this lot a name that differs in its letters "
+                          "or digits")
     base = db.get_glass_row(fit.base_id)
     sid = f"MELT-CERT-{gid[5:]}"
     lot_note = f"melt lot {fit.lot} of {fit.base_id}"
@@ -435,8 +445,9 @@ def register(db, fit: MeltFit) -> str:
                       "data_type": dtype, "source_id": sid, "notes": note})
     near_d = [w for w in fit.measured if abs(w - D_NM) <= LINE_TOL_NM]
     nd = fit.n(D_NM)
-    add("refractive_index_nd", nd, "",
-        MEASURED_TYPE if near_d and fit.kind != "lines" else DATA_TYPE, lot_note)
+    if nd is not None:          # None: the measured span does not reach d
+        add("refractive_index_nd", nd, "",
+            MEASURED_TYPE if near_d and fit.kind != "lines" else DATA_TYPE, lot_note)
     if fit.covers(F_NM) and fit.covers(C_NM):
         add("abbe_number_vd", (nd - 1.0) / (fit.n(F_NM) - fit.n(C_NM)), "",
             DATA_TYPE, lot_note)

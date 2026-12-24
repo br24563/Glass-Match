@@ -25,7 +25,6 @@ designer would say "worth checking", not the range within which they would say
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-import math
 
 import numpy as np
 import pandas as pd
@@ -71,53 +70,23 @@ class EquivalencyCriteria:
     tolerance_overrides: dict = field(default_factory=dict)
 
     def tolerance(self, prop: str) -> float:
-        """Effective tolerance for ``prop`` (UI sliders override the default)."""
+        """Effective tolerance for ``prop``: an override (the UI sliders), else
+        this object's own limit, else the module default."""
         if prop in self.tolerance_overrides:
             return float(self.tolerance_overrides[prop])
-        return COMPARED_PROPERTIES.get(prop, (0.0, 0.0))[0]
+        own = {"nd": self.max_dnd, "vd": self.max_dvd,
+               "density": self.max_ddensity, "cte": self.max_dcte}
+        return float(own.get(prop, COMPARED_PROPERTIES.get(prop, (0.0, 0.0))[0]))
 
     def as_dict(self) -> dict:
         return {
-            "max_dnd": self.max_dnd, "max_dvd": self.max_dvd,
-            "max_ddensity": self.max_ddensity, "max_dcte": self.max_dcte,
+            "max_dnd": self.tolerance("nd"), "max_dvd": self.tolerance("vd"),
+            "max_ddensity": self.tolerance("density"),
+            "max_dcte": self.tolerance("cte"),
             "min_shared_props": self.min_shared_props,
             "require_cross_manufacturer": self.require_cross_manufacturer,
             "require_same_material_class": self.require_same_material_class,
         }
-
-
-def _num(v) -> float:
-    """Coerce to float; None / NaN / non-numeric / inf all become NaN."""
-    if v is None:
-        return math.nan
-    try:
-        f = float(v)
-    except (TypeError, ValueError):
-        return math.nan
-    return f if math.isfinite(f) else math.nan
-
-
-def _confidence(deltas: dict[str, float], criteria: EquivalencyCriteria):
-    """Weighted closeness over the properties both glasses actually have.
-
-    Returns (confidence 0..1, compared-property count, worst normalized
-    deviation). A property missing on either side is skipped and does not
-    penalize - but skipping too many is what ``min_shared_props`` guards.
-    """
-    total_w, acc, worst, shared = 0.0, 0.0, 0.0, 0
-    for prop, (_default_tol, w) in COMPARED_PROPERTIES.items():
-        tol = criteria.tolerance(prop)
-        d = deltas.get(prop)
-        if d is None or not math.isfinite(d) or tol <= 0:
-            continue
-        nd_dev = abs(d) / tol
-        worst = max(worst, nd_dev)
-        acc += w * max(0.0, 1.0 - nd_dev)
-        total_w += w
-        shared += 1
-    if total_w <= 0:
-        return 0.0, 0, math.inf
-    return acc / total_w, shared, worst
 
 
 def _relation_label(conf: float, shared: int) -> str:
@@ -128,122 +97,25 @@ def _relation_label(conf: float, shared: int) -> str:
     return "possible - review before use"
 
 
-def _pair_row(a: dict, b: dict, criteria: EquivalencyCriteria):
-    """Build one candidate row, or None if the pair fails a hard gate."""
-    if criteria.require_cross_manufacturer and \
-            a.get("manufacturer_id") == b.get("manufacturer_id"):
-        return None
-    if criteria.require_same_material_class and \
-            a.get("material_class") != b.get("material_class"):
-        return None
-    deltas, gate_ok = {}, True
-    for prop in COMPARED_PROPERTIES:
-        va, vb = _num(a.get(prop)), _num(b.get(prop))
-        if math.isfinite(va) and math.isfinite(vb):
-            d = vb - va
-            deltas[prop] = d
-            if prop in GATE_PROPERTIES and abs(d) > criteria.tolerance(prop):
-                gate_ok = False
-    if not gate_ok:
-        return None
-    conf, shared, worst = _confidence(deltas, criteria)
-    if shared < criteria.min_shared_props:
-        return None
-    if not math.isfinite(worst) or worst > 1.0:
-        return None
-    if conf < criteria.min_confidence:
-        return None
-    return {
-        "glass_id_a": a["glass_id"], "glass_a": a.get("glass", a["glass_id"]),
-        "manufacturer_a": a.get("manufacturer", ""),
-        "glass_id_b": b["glass_id"], "glass_b": b.get("glass", b["glass_id"]),
-        "manufacturer_b": b.get("manufacturer", ""),
-        "confidence": round(conf, 4),
-        "relation_suggestion": _relation_label(conf, shared),
-        "shared_props": shared,
-        "d_nd": round(deltas.get("nd", math.nan), 6),
-        "d_vd": round(deltas.get("vd", math.nan), 4),
-        "d_density": round(deltas.get("density", math.nan), 4),
-        "d_cte": round(deltas.get("cte", math.nan), 4),
-        "nd_a": _num(a.get("nd")), "nd_b": _num(b.get("nd")),
-        "vd_a": _num(a.get("vd")), "vd_b": _num(b.get("vd")),
-        "material_class": a.get("material_class", ""),
-        "status": "candidate",
-        "verification": UNVERIFIED,
-        "source_id": "",
-    }
+def _numbers(frame: pd.DataFrame, col: str) -> np.ndarray:
+    """A column as floats; missing, non-numeric and infinite become NaN."""
+    if col not in frame.columns:
+        return np.full(len(frame), np.nan)
+    v = pd.to_numeric(frame[col], errors="coerce").to_numpy(dtype=float,
+                                                            na_value=np.nan)
+    return np.where(np.isfinite(v), v, np.nan)
 
 
 def _eligible(summary: pd.DataFrame, criteria: EquivalencyCriteria) -> pd.DataFrame:
     """Rows eligible to take part: not excluded by status, nd and vd present."""
-    if summary is None or summary.empty:
-        return summary
+    if summary is None or summary.empty or "nd" not in summary.columns:
+        return pd.DataFrame()
     view = summary
     if criteria.exclude_status and "status" in view.columns:
         view = view[~view["status"].isin(criteria.exclude_status)]
     for prop in GATE_PROPERTIES:
-        if prop in view.columns:
-            view = view[view[prop].map(_num).map(lambda x: math.isfinite(x))]
+        view = view[np.isfinite(_numbers(view, prop))]
     return view
-
-
-def _neighbor_pairs(view: pd.DataFrame, criteria: EquivalencyCriteria):
-    """Yield (i, j) index pairs passing the nd/vd gate.
-
-    A k-d tree on gate-scaled coordinates keeps the search local as the catalog
-    grows; the numpy fallback is exact too, just O(n^2). Both apply the same
-    gate, so results do not depend on scipy being installed.
-    """
-    n = len(view)
-    if n < 2:
-        return []
-    xs = view["nd"].map(_num).to_numpy(dtype=float) / max(criteria.tolerance("nd"), 1e-12)
-    ys = view["vd"].map(_num).to_numpy(dtype=float) / max(criteria.tolerance("vd"), 1e-12)
-    try:
-        from scipy.spatial import cKDTree
-        tree = cKDTree(np.column_stack([xs, ys]))
-        pairs = []
-        for i, neigh in enumerate(tree.query_ball_point(np.column_stack([xs, ys]), r=1.0)):
-            pairs.extend((i, j) for j in neigh if j > i)
-        return pairs
-    except ImportError:  # pragma: no cover - scipy is a hard dependency
-        pairs = []
-        for i in range(n):
-            gate = (np.abs(xs[i + 1:] - xs[i]) <= 1.0) & (np.abs(ys[i + 1:] - ys[i]) <= 1.0)
-            pairs.extend((i, j) for j in np.nonzero(gate)[0] + i + 1)
-        return pairs
-
-
-_SWAP_PAIRS = [("glass_id_a", "glass_id_b"), ("glass_a", "glass_b"),
-               ("manufacturer_a", "manufacturer_b"),
-               ("nd_a", "nd_b"), ("vd_a", "vd_b")]
-
-
-def _normalize_orientation(df: pd.DataFrame) -> pd.DataFrame:
-    """Put every pair in canonical (smaller glass_id first) order.
-
-    De-duplicating a symmetric pair requires *normalizing* which side is "a",
-    not filtering on it. Filtering on ``glass_id_a < glass_id_b`` silently
-    discards every pair whose row order disagrees with alphabetical order -
-    which depends on catalog ordering, not on the data.
-    """
-    if df.empty:
-        return df
-    out = df.copy()
-    flip = (out["glass_id_a"].astype(str) > out["glass_id_b"].astype(str)).to_numpy()
-    for col_a, col_b in _SWAP_PAIRS:
-        if col_a in out.columns and col_b in out.columns:
-            keep = out[col_a].to_numpy(copy=True)
-            out[col_a] = out[col_b].to_numpy()
-            out[col_b] = keep
-    # Deltas flip sign with the swap so they stay (b - a).
-    for col in ("d_nd", "d_vd", "d_density", "d_cte"):
-        if col in out.columns:
-            vals = pd.to_numeric(out[col], errors="coerce").to_numpy(dtype=float,
-                                                                     copy=True)
-            vals[flip] = -vals[flip]
-            out[col] = vals
-    return out
 
 
 def _cap_per_glass(df: pd.DataFrame, max_per_glass: int) -> pd.DataFrame:
@@ -252,35 +124,21 @@ def _cap_per_glass(df: pd.DataFrame, max_per_glass: int) -> pd.DataFrame:
     Counting slots while walking a globally sorted list is order-dependent: a
     popular glass (N-BK7 has dozens of near-identical counterparts) consumes
     every slot before quieter glasses are reached, and can end up with none at
-    all. Ranking each glass's own partners instead makes the cap independent of
-    iteration order.
-
-    Each glass's single best partner is kept unconditionally, so a glass always
-    shows at least one substitution candidate when one exists.
+    all. Ranking each glass's own partners instead (best first, ties by
+    glass_id) makes the cap independent of iteration order, and a pair stays
+    when either side ranks it - so every glass keeps its best partner.
     """
     if df.empty or not max_per_glass or max_per_glass <= 0:
         return df
-    partners: dict = {}
-    for _, r in df.iterrows():
-        a, b = r["glass_id_a"], r["glass_id_b"]
-        partners.setdefault(a, []).append((float(r["confidence"]), b))
-        partners.setdefault(b, []).append((float(r["confidence"]), a))
-    # Rank each glass's partners: best first, ties broken by glass_id so the
-    # result is deterministic across runs.
-    rank = {g: {p: i for i, (_, p) in
-                enumerate(sorted(v, key=lambda t: (-t[0], t[1])))}
-            for g, v in partners.items()}
-    best_partner = {g: min(v, key=lambda t: (-t[0], t[1]))[1] for g, v in partners.items()}
-
-    keep = []
-    for _, r in df.iterrows():
-        a, b = r["glass_id_a"], r["glass_id_b"]
-        seeded = best_partner.get(a) == b or best_partner.get(b) == a
-        ranked = (rank.get(a, {}).get(b, 10 ** 6) < max_per_glass or
-                  rank.get(b, {}).get(a, 10 ** 6) < max_per_glass)
-        if seeded or ranked:
-            keep.append(r)
-    return pd.DataFrame(keep) if keep else df.iloc[0:0]
+    n = len(df)
+    sides = pd.DataFrame({
+        "glass": np.concatenate([df["glass_id_a"], df["glass_id_b"]]),
+        "partner": np.concatenate([df["glass_id_b"], df["glass_id_a"]]),
+        "confidence": np.tile(df["confidence"].to_numpy(), 2)})
+    sides = sides.sort_values(["glass", "confidence", "partner"],
+                              ascending=[True, False, True])
+    ranked = (sides.groupby("glass").cumcount() < max_per_glass).sort_index().to_numpy()
+    return df[ranked[:n] | ranked[n:]]
 
 
 def candidate_pairs(summary: pd.DataFrame,
@@ -288,27 +146,83 @@ def candidate_pairs(summary: pd.DataFrame,
     """All cross-maker candidate pairs in ``summary``, best first.
 
     ``summary`` is :meth:`GlassDatabase.summary_frame`. Each unordered pair
-    appears once, ordered by confidence, then capped per glass.
+    appears once with the smaller glass_id as side "a" and every delta as
+    (b - a), ordered by confidence, then capped per glass.
+
+    Confidence is the weighted closeness over the properties both glasses
+    have. A property missing on either side is skipped and does not penalize -
+    but skipping too many is what ``min_shared_props`` guards.
     """
     crit = criteria or EquivalencyCriteria()
+    empty = pd.DataFrame(columns=PAIR_COLUMNS)
     view = _eligible(summary, crit)
-    if view is None or view.empty or "nd" not in view.columns:
-        return pd.DataFrame(columns=PAIR_COLUMNS)
-    records = view.to_dict("records")
-    rows = [row for row in
-            (_pair_row(records[i], records[j], crit)
-             for i, j in _neighbor_pairs(view, crit))
-            if row is not None]
-    if not rows:
-        return pd.DataFrame(columns=PAIR_COLUMNS)
-    df = pd.DataFrame(rows)
-    df = _normalize_orientation(df)  # canonical (min_id, max_id) ordering
-    df = df.drop_duplicates(subset=["glass_id_a", "glass_id_b"])  # symmetric de-dup
-    if df.empty:
-        return pd.DataFrame(columns=PAIR_COLUMNS)
-    df = df.sort_values(["confidence", "shared_props"], ascending=False)
-    df = _cap_per_glass(df, crit.max_per_glass)
-    return df[PAIR_COLUMNS].reset_index(drop=True)
+    if len(view) < 2:
+        return empty
+    from scipy.spatial import cKDTree
+    values = {p: _numbers(view, p) for p in COMPARED_PROPERTIES}
+    # A k-d tree on gate-scaled coordinates keeps the search local as the
+    # catalog grows; p=inf makes the gate the box the tolerances describe.
+    # The exact limit is applied to the differences below.
+    scaled = np.column_stack([values[p] / max(crit.tolerance(p), 1e-12)
+                              for p in GATE_PROPERTIES])
+    pairs = cKDTree(scaled).query_pairs(1.0 + 1e-6, p=np.inf, output_type="ndarray")
+    ids = view["glass_id"].astype(str).to_numpy(dtype=object)
+
+    def text(col, default=""):
+        return (view[col].to_numpy(dtype=object) if col in view.columns
+                else np.full(len(view), default, dtype=object))
+    makers, classes = text("manufacturer_id"), text("material_class")
+    i, j = pairs[:, 0], pairs[:, 1]
+    # Orient each pair before anything is computed from it, so no value or
+    # sign ever has to be swapped afterwards.
+    flip = np.array(ids[i] > ids[j], dtype=bool)
+    i, j = np.where(flip, j, i), np.where(flip, i, j)
+    ok = np.ones(len(i), dtype=bool)
+    if crit.require_cross_manufacturer:
+        ok &= np.array(makers[i] != makers[j], dtype=bool)
+    if crit.require_same_material_class:
+        ok &= np.array(classes[i] == classes[j], dtype=bool)
+    i, j = i[ok], j[ok]
+
+    deltas = {p: v[j] - v[i] for p, v in values.items()}
+    total, score, worst = (np.zeros(len(i)) for _ in range(3))
+    shared = np.zeros(len(i), dtype=int)
+    for prop, (_tol, weight) in COMPARED_PROPERTIES.items():
+        tol = crit.tolerance(prop)
+        if tol <= 0:
+            continue
+        dev = np.abs(deltas[prop]) / tol
+        has = np.isfinite(dev)
+        dev = np.where(has, dev, 0.0)
+        worst = np.maximum(worst, dev)
+        score += np.where(has, weight * np.maximum(0.0, 1.0 - dev), 0.0)
+        total += np.where(has, weight, 0.0)
+        shared += has
+    conf = score / np.where(total > 0, total, 1.0)
+    ok = ((total > 0) & (shared >= crit.min_shared_props) & (worst <= 1.0)
+          & (conf >= crit.min_confidence))
+    for prop in GATE_PROPERTIES:
+        ok &= np.abs(deltas[prop]) <= crit.tolerance(prop)
+    if not ok.any():
+        return empty
+    i, j, conf, shared = i[ok], j[ok], conf[ok], shared[ok]
+    names, companies = text("glass"), text("manufacturer")
+    df = pd.DataFrame({
+        "glass_id_a": ids[i], "glass_a": names[i], "manufacturer_a": companies[i],
+        "glass_id_b": ids[j], "glass_b": names[j], "manufacturer_b": companies[j],
+        "confidence": conf.round(4),
+        "relation_suggestion": [_relation_label(c, n) for c, n in zip(conf, shared)],
+        "shared_props": shared,
+        **{f"d_{p}": deltas[p][ok].round(6 if p == "nd" else 4)
+           for p in ("nd", "vd", "density", "cte")},
+        "nd_a": values["nd"][i], "nd_b": values["nd"][j],
+        "vd_a": values["vd"][i], "vd_b": values["vd"][j],
+        "material_class": classes[i], "status": "candidate",
+        "verification": UNVERIFIED, "source_id": ""})
+    df = df.sort_values(["confidence", "shared_props", "glass_id_a", "glass_id_b"],
+                        ascending=[False, False, True, True])
+    df = df.drop_duplicates(["glass_id_a", "glass_id_b"]).reset_index(drop=True)
+    return _cap_per_glass(df, crit.max_per_glass)[PAIR_COLUMNS].reset_index(drop=True)
 
 
 def candidates_for(summary: pd.DataFrame, glass_id: str,
@@ -317,31 +231,30 @@ def candidates_for(summary: pd.DataFrame, glass_id: str,
     """Candidate substitutions for one glass, from that glass's point of view
     (deltas keep their sign: candidate minus the glass of interest)."""
     crit = criteria or EquivalencyCriteria()
-    pairs = candidate_pairs(summary, crit)
-    if pairs.empty:
+    view = _eligible(summary, crit)
+    if view.empty or not (view["glass_id"] == glass_id).any():
         return pd.DataFrame()
-    hit = pairs[(pairs["glass_id_a"] == glass_id) | (pairs["glass_id_b"] == glass_id)]
-    rows = []
-    for _, r in hit.iterrows():
-        forward = r["glass_id_a"] == glass_id
-        other = r["glass_id_b"] if forward else r["glass_id_a"]
-        rows.append({
-            "glass_id": other,
-            "glass": r["glass_b"] if forward else r["glass_a"],
-            "manufacturer": r["manufacturer_b"] if forward else r["manufacturer_a"],
-            "confidence": r["confidence"],
-            "relation_suggestion": r["relation_suggestion"],
-            "shared_props": r["shared_props"],
-            "d_nd": r["d_nd"] if forward else -r["d_nd"],
-            "d_vd": r["d_vd"] if forward else -r["d_vd"],
-            "d_density": r["d_density"] if forward else -r["d_density"],
-            "d_cte": r["d_cte"] if forward else -r["d_cte"],
-            "status": "candidate",
-            "verification": UNVERIFIED,
-        })
-    if not rows:
+    # The answer depends only on this glass's partners and, through the
+    # per-glass cap, on theirs: everything within twice the gate.
+    near = np.ones(len(view), dtype=bool)
+    at = int(np.argmax((view["glass_id"] == glass_id).to_numpy()))
+    for prop in GATE_PROPERTIES:
+        v = _numbers(view, prop)
+        near &= np.abs(v - v[at]) <= 2.0 * crit.tolerance(prop) * (1 + 1e-6)
+    pairs = candidate_pairs(view[near], crit)
+    first = pairs["glass_id_a"] == glass_id
+    hit = pairs[first | (pairs["glass_id_b"] == glass_id)]
+    if hit.empty:
         return pd.DataFrame()
-    out = pd.DataFrame(rows).sort_values("confidence", ascending=False)
+    first = first[hit.index]
+    out = pd.DataFrame({
+        "glass_id": hit["glass_id_b"].where(first, hit["glass_id_a"]),
+        "glass": hit["glass_b"].where(first, hit["glass_a"]),
+        "manufacturer": hit["manufacturer_b"].where(first, hit["manufacturer_a"]),
+        **{c: hit[c] for c in ("confidence", "relation_suggestion", "shared_props")},
+        **{c: hit[c].where(first, -hit[c])
+           for c in ("d_nd", "d_vd", "d_density", "d_cte")},
+        "status": "candidate", "verification": UNVERIFIED})
     return out.head(max_results).reset_index(drop=True)
 
 
@@ -367,6 +280,6 @@ def equivalence_report(summary: pd.DataFrame, equivalents: pd.DataFrame | None =
         "pairs": pairs,
         "n_candidate_pairs": len(pairs),
         "n_curated_pairs": curated,
-        "n_glasses_with_candidates": int(pairs["glass_id_a"].nunique()) if not pairs.empty else 0,
+        "n_glasses_with_candidates": len(set(pairs["glass_id_a"]) | set(pairs["glass_id_b"])),
         "criteria": (criteria or EquivalencyCriteria()).as_dict(),
     }

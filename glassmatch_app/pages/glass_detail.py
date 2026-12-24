@@ -49,15 +49,20 @@ def render(ctx):
                        help="A crystal folded to one row in the results is "
                             "followed here by its other published "
                             "measurements, so each can be opened.")
+    if gid is None:
+        st.info("No glass to show: none meets the current filters.")
+        return
     row = db.get_glass_row(gid)
     mfr = db.get_manufacturer_row(str(row["manufacturer_id"]))
     c1, c2, c3 = st.columns(3)
-    c1.metric("n_d", f"{db.property_value(gid, 'refractive_index_nd')}")
-    c2.metric("V_d", f"{db.property_value(gid, 'abbe_number_vd')}")
+    for col, label, prop in ((c1, "n_d", "refractive_index_nd"),
+                             (c2, "V_d", "abbe_number_vd")):
+        v = db.property_value(gid, prop)
+        col.metric(label, "not given" if v is None else f"{v}")
     c3.metric("Manufacturer", str(mfr["name"]) if mfr is not None else "?")
     _t = trans.get(gid)
     st.caption(f"Transmission for the current requirement ({t_mode}): "
-               f"{'missing' if _t is None else f'{_t:.1f}'}%"
+               f"{'missing' if _t is None else f'{_t:.1f}%'}"
                f" — {trans_basis.get(gid, 'missing')}")
     st.write(f"**Family:** {row['glass_family']} - {row['description']}")
     from glassmatch.supply import supply_flags

@@ -13,11 +13,15 @@ def render(ctx):
                 "thermal_conductivity, source`.")
     up = st.file_uploader("Upload user glass CSV", type=["csv"])
     if up is not None:
-        st.write(pd.read_csv(up).head())
         try:
+            st.write(pd.read_csv(io.BytesIO(up.getvalue())).head())
             g_new, p_new = import_csv(io.BytesIO(up.getvalue()))
             st.success(f"Parsed {len(g_new)} glass(es), {len(p_new)} properties as user_imported.")
             st.dataframe(g_new, width="stretch", hide_index=True)
+            _bad = g_new.attrs.get("issues", [])
+            if _bad:
+                st.warning(f"{len(_bad)} cell(s) or row(s) not used:")
+                st.dataframe(pd.DataFrame(_bad), width="stretch", hide_index=True)
             import json as _json2
             st.download_button("Download normalized user data (JSON)",
                                _json2.dumps({"glasses": g_new.to_dict(orient="records"),
@@ -37,11 +41,11 @@ def render(ctx):
                f"| License: {CATALOGS[cat]['license']}")
     agf = st.file_uploader("Upload .agf file", type=["agf"])
     if agf is not None:
-        from glassmatch.importers.agf import parse_agf_text
+        from glassmatch.importers.agf import decode_agf, parse_agf_text
         sid = st.text_input("Source ID for these rows", f"{cat}-AGF-USER")
         try:
             g2, p2, s2, t2, iss = parse_agf_text(
-                agf.getvalue().decode("utf-8", errors="replace"),
+                decode_agf(agf.getvalue()),
                 cat, sid, CATALOGS[cat]["material_class"])
             st.success(f"Parsed {len(g2)} glass(es), {len(p2)} properties, "
                        f"{len(s2)} Sellmeier rows, {len(t2)} transmission rows.")

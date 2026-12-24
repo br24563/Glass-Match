@@ -47,11 +47,11 @@ AVAILABLE_STATUSES = ("preferred", "standard", "special", "melt", "inquiry")
 
 
 def guess_family(name: str) -> str:
+    """Family from the longest matching key: "LASF" and "KZFS" also contain
+    "SF" and "ZF", which are other families."""
     u = str(name).upper()
-    for key, fam in FAMILY_GUESS:
-        if key in u:
-            return fam
-    return "Optical glass"
+    hits = [(key, fam) for key, fam in FAMILY_GUESS if key in u]
+    return max(hits, key=lambda h: len(h[0]))[1] if hits else "Optical glass"
 
 
 def _floats(tokens: list) -> list:
@@ -142,7 +142,7 @@ def parse_agf_text(text: str, manufacturer: str, source_id: str,
     """Parse .agf text -> (glasses, properties, sellmeier, transmission, issues)."""
     glasses, props, sell, trans, issues = [], [], [], [], []
     cur = None
-    parse_agf_text._seen = {}
+    used_ids: set = set()
 
     def flush():
         if cur is not None and cur.get("glass_name"):
@@ -224,7 +224,6 @@ def parse_agf_text(text: str, manufacturer: str, source_id: str,
             formula_id, nd, vd, nm_status = _nm_positional(parts)
             if formula_id is None:
                 nd, vd = _nm_heuristic(rest_tokens, nums_all, code_idx)
-            density = None  # ED record may supply it (see _ed_block)
             if not name:
                 issues.append({"line": lineno, "issue": "NM without name"})
                 cur = None
@@ -239,22 +238,22 @@ def parse_agf_text(text: str, manufacturer: str, source_id: str,
             # Duplicate NM names in one catalog are real (HOYA mold variants
             # "E-FL6 ... 0 0 4" vs "... 0 0 0", Nikon E-series repeats): same
             # name, slightly different vd/coefficients. Disambiguate with the
-            # trailing status flag when the name repeats, else -B/-C suffixes,
+            # trailing status flag when the name repeats, else a -B<n> suffix,
             # so glass_ids stay unique and traceable instead of colliding.
             gid_base = f"{manufacturer}-{name}".upper().replace(" ", "_")
             status_flag = rest_tokens[-1] if rest_tokens else ""
-            _seen = parse_agf_text._seen if hasattr(parse_agf_text, "_seen") else None
             gid = gid_base
-            if _seen is not None and gid_base in _seen:
-                n_prev = _seen[gid_base]
-                suffix = f"-MOLD{status_flag}" if status_flag not in ("", "1") else f"-B{n_prev}"
-                gid = f"{gid_base}{suffix}"
+            if gid in used_ids:
+                n_prev = 1
+                if status_flag not in ("", "1"):
+                    gid = f"{gid_base}-MOLD{status_flag}"
+                while gid in used_ids or gid == gid_base:
+                    gid = f"{gid_base}-B{n_prev}"
+                    n_prev += 1
                 issues.append({"line": lineno, "glass": name,
-                               "issue": f"duplicate NM name #{n_prev + 1} -> glass_id {gid} "
+                               "issue": f"duplicate NM name -> glass_id {gid} "
                                         f"(status flag {status_flag!r}; vd={vd})"})
-                _seen[gid_base] += 1
-            elif _seen is not None:
-                _seen[gid_base] = 1
+            used_ids.add(gid)
             grows = {"glass_id": gid, "manufacturer_id": manufacturer,
                      "glass_name": name, "manufacturer_code": name,
                      "glass_family": guess_family(name),
@@ -269,9 +268,6 @@ def parse_agf_text(text: str, manufacturer: str, source_id: str,
             if vd is not None:
                 prows.append(_prop(gid, "abbe_number_vd", vd, "",
                                    587.6, source_id, "Vd from .agf NM record."))
-            if density is not None:
-                prows.append(_prop(gid, "density", density, "g/cm3",
-                                   "", source_id, "density from .agf NM record."))
             if code:
                 prows.append(_prop(gid, "glass_code", code, "",
                                    "", source_id, "glass code from .agf."))
@@ -743,13 +739,19 @@ def _it_block(cur: dict, nums: list, source_id: str,
     Thickness is preserved verbatim; nothing is rescaled or assumed.
     """
     gid = cur["glass_row"]["glass_id"]
-    # Total-count heuristic: pairs (even, not mult of 3) vs triples.
-    # "IT 0.40 0.998 0.50 0.999 0.70 0.999" (6 nums) is 3 PAIRS, not 2 triples.
-    if len(nums) >= 2 and len(nums) % 2 == 0 and len(nums) % 3 != 0:
-        step = 2
-    elif len(nums) >= 3 and len(nums) % 3 == 0:
+    # The count decides, except for a multiple of 6: "0.40 0.998 0.50 0.999
+    # 0.70 0.999" is 3 pairs, "0.70 0.999 25 0.80 0.990 25" is 2 triples.
+    # There it is pairs only when that reading is sound (every T in 0..1, the
+    # wavelengths rising) and the triples would not share one thickness.
+    if nums and len(nums) % 6 == 0:
+        waves, thick3 = nums[0::2], nums[2::3]
+        pairs = (all(0.0 <= t <= 1.0 for t in nums[1::2])
+                 and all(a < b for a, b in zip(waves, waves[1:]))
+                 and len(set(thick3)) > 1)
+        step = 2 if pairs else 3
+    elif nums and len(nums) % 3 == 0:
         step = 3
-    elif len(nums) >= 2 and len(nums) % 2 == 0:
+    elif nums and len(nums) % 2 == 0:
         step = 2
     else:
         issues.append({"line": lineno, "glass": cur["glass_name"],
@@ -774,14 +776,18 @@ def _it_block(cur: dict, nums: list, source_id: str,
 
 
 def read_agf_file(path) -> str:
-    """Read an .agf with encoding fallback (UTF-8 -> UTF-16/LE).
+    """The decoded text of an .agf file (see decode_agf)."""
+    from pathlib import Path
+    return decode_agf(Path(path).read_bytes())
+
+
+def decode_agf(raw: bytes) -> str:
+    """Decode .agf bytes with encoding fallback (UTF-8 -> UTF-16/LE).
 
     Real-world catalogs (notably OHARA exports) ship as UTF-16; a naive
     UTF-8 read yields null-interleaved garbage. Sniff for null bytes and
-    retry as UTF-16 variants. Returns decoded text.
+    retry as UTF-16 variants.
     """
-    from pathlib import Path
-    raw = Path(path).read_bytes()
     if b"\x00" in raw[:400]:
         for enc in ("utf-16", "utf-16-le", "utf-16-be"):
             try:

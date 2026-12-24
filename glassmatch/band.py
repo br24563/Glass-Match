@@ -51,10 +51,9 @@ def _table_step(db, glass_id: str) -> float:
     """Smallest step a material's tabulated n resolves (10^-decimals)."""
     cache = db.__dict__.setdefault("_n_table_step", {})
     if glass_id not in cache:
-        df = db.spectral_nk_for(glass_id)
+        vals = [n for _, n in db._n_table(glass_id)]
         step = 1.0
-        if df is not None:
-            vals = [float(v) for v in df["n"].dropna()]
+        if vals:
             for d in range(0, 10):
                 if all(abs(round(v, d) - v) < 1e-12 for v in vals):
                     step = 10.0 ** -d
@@ -125,7 +124,7 @@ def band_table(db, triad, ids=None) -> pd.DataFrame:
     if ids is not None:
         return build()
     cdir = db.cache_dir() if hasattr(db, "cache_dir") else None
-    name = "band_" + "_".join(f"{w:g}" for w in triad)
+    name = "band_" + "_".join(f"{w!r}" for w in triad)
     return cache.frame(cdir, name, build)
 
 
@@ -189,6 +188,14 @@ def material_keys(db) -> dict:
             for gid, mid, fam in zip(g["glass_id"].astype(str),
                                      g["manufacturer_id"].astype(str),
                                      g["glass_family"].astype(str))}
+
+
+def room_temperature_mask(names):
+    """at_room_temperature for a column, as a boolean array - also when it is
+    empty, where Series.map gives an object column that pandas would read as
+    a list of column names."""
+    import numpy as np
+    return np.array([at_room_temperature(n) for n in names], dtype=bool)
 
 
 def at_room_temperature(name: str) -> bool:

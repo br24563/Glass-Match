@@ -67,7 +67,3 @@ CATALOGS = {
         "material_class": "oxide_glass",
     },
 }
-
-
-def catalog_ids() -> list:
-    return sorted(CATALOGS)
