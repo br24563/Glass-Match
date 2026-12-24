@@ -6,6 +6,8 @@ the patch version, schema/format changes bump the minor version.
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-23 (data version 2026.12.23)
+
 ### Fixed - December 2026 bug audit
 Each has a regression test in `tests/test_bug_audit.py`.
 - **Substitution candidates had the wrong sign on their differences.**

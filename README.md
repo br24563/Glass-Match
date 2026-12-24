@@ -487,9 +487,9 @@ keeps merges idempotent); validation flags out-of-range values.
 Done: bulk `.agf` import, non-Sellmeier gating, IR mode, dedup suffixes,
 equivalency candidates, transmission conflict quarantine, Zemax `.agf` export,
 glass map and pair finder, dn/dT and cost data, availability classes,
-datasheet validation, pip package and CLI, versioned data.
-Future: melt-data (tolerance-grade) import, CODE V export, Sellmeier fitting
-of user measurements.
+datasheet validation, pip package and CLI, versioned data, CODE V export,
+melt-certificate import, crystal lookup.
+Future: Sellmeier fitting of user measurements.
 
 ## Expansion history
 
