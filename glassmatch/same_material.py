@@ -25,6 +25,8 @@ Not linked, on purpose:
   moulded from: moulding changes the index, so it is another form.
 * Two makers' glasses with one name (BAF8 is another glass at CDGM than at
   SCHOTT) or one set of coefficients (LIGHTPATH D-ZK3M, ARCHER L-BAL35M).
+* INFRARED AMTIR3 with LIGHTPATH BD2, which have one set of coefficients: two
+  makers' glasses, which LightPath calls equivalent.
 * Grades with their own names: N-BK7 and N-BK7HT, H-K9L and H-K9L*.
 """
 from __future__ import annotations
@@ -60,6 +62,10 @@ MIRROR_ENTRIES = {
     "INFRARED-ZNSE": ("RII:Zinc selenide", _COMPOUND),
     "INFRARED-CLRTR_OLD": ("INFRARED-CLEARTRAN",
                            "Cleartran, from an older data sheet"),
+    "INFRARED-AMTIR1": ("AMI-AMTIR-1", "the maker's own glass name; the index "
+                                       "agrees within the tolerance AMI states"),
+    "LIGHTPATH-BD2": ("LIGHTPATH-BD-2", "the maker's own glass name without its "
+                                        "hyphen; the index agrees to 0.0002"),
     "LIGHTPATH-PBH71": ("OHARA-PBH71", _COEFFICIENTS),
     "RPO-VC78": ("SUMITA-VC78", _COEFFICIENTS),
     "RPO-D-LAK70": ("CDGM-D-LAK70", "the maker's own glass name, not moulded"),

@@ -854,9 +854,11 @@ entries state and never on a close index:
    is now apart from fused silica;
 2. one maker's entries under exactly one glass name (four obsolete HIKARI
    glasses are listed twice in the 2019 file);
-3. 28 third-party mirror entries linked by hand, each with its evidence: 21 to
+3. 30 third-party mirror entries linked by hand, each with its evidence: 21 to
    a crystal's literature pages, 2 to OHARA's and SUMITA's own glass (same name,
-   same dispersion coefficients), 1 to CDGM's by name, 4 to another mirror entry.
+   same dispersion coefficients), 1 to CDGM's by name, 4 to another mirror entry, and
+   AMTIR1 and BD2 to their makers' own entries (§17), which came later than the
+   figures below.
 
 Originals that were offered their own material, of 273 with another entry of it:
 
@@ -867,7 +869,7 @@ Originals that were offered their own material, of 273 with another entry of it:
 | with mirrors | 113 | 4 | 0 |
 | with mirrors and obsolete | 113 | 17 | 0 |
 
-No chalcogenide glass was affected: none is in the database twice. With mirrors,
+No chalcogenide glass was affected: none was in the database twice then. With mirrors,
 284 of the 2,959 lists showed one material twice; now none does. No other list
 changed, except those for the four quartz pages: the same materials, but
 transmission is no longer compared, as it had been fused silica's.
@@ -940,8 +942,8 @@ page image they would be typed in from one source, which CONTRIBUTING.md forbids
 Materials and LightPath state no terms of reuse; SCHOTT's disclaimer forbids
 copying for commercial purposes without permission. Each is quoted in
 `sources.csv`. The mirror entries of these makers are unchanged and stay hidden. Two of them,
-`INFRARED-AMTIR1` and `LIGHTPATH-BD2`, now repeat a maker's entry by name and are not
-linked to it in `same_material.py` (§16), so with mirrors shown both are listed.
+`INFRARED-AMTIR1` and `LIGHTPATH-BD2`, repeat a maker's entry and are linked to it in
+`same_material.py` (§16), so neither is offered as an alternative to the other.
 
 ## Not validated
 

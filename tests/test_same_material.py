@@ -49,12 +49,17 @@ def _mirrors(db):
     ("LIGHTPATH-C0550", "CORNING-C0550"),
     ("CORNING-C05-50", "CORNING-C0550"),
     ("HIKARI-E-BAK1", "HIKARI-E-BAK1-MOLD4"),
+    ("INFRARED-AMTIR1", "AMI-AMTIR-1"),
+    ("LIGHTPATH-BD2", "LIGHTPATH-BD-2"),
 ])
 def test_one_material_under_two_entries_has_one_key(keys, a, b):
     assert keys[a] == keys[b]
 
 
 @pytest.mark.parametrize("a, b", [
+    # one set of coefficients in the mirror, but two makers' glasses
+    ("INFRARED-AMTIR3", "LIGHTPATH-BD2"),
+    ("INFRARED-IRG100", "SCHOTT-IRG25"),
     # forms of one compound
     ("INFRARED-F_SILICA", "RII-SIO2-GHOSH-O"),
     ("RII-SIO2-MALITSON", "RII-SIO2-GHOSH-O"),
