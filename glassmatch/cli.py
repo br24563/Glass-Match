@@ -11,6 +11,7 @@
     glassmatch alternatives SCHOTT-SF6       # what to use instead, and how it differs
     glassmatch alternatives SCHOTT-N-SF6 --but lighter
     glassmatch alternatives IRG24 --band LWIR
+    glassmatch alternatives parts.csv --csv answer.csv    # a whole list
     glassmatch columns                       # every sortable column
     glassmatch n2 --material CaF2            # nonlinear index measurements
     glassmatch export-agf SCHOTT-N-BK7 OHARA-S-BSL7 -o shortlist.agf
@@ -24,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import sys
+from pathlib import Path
 
 import pandas as pd
 
@@ -353,6 +355,54 @@ def _relax_option(s) -> str:
     return " ".join(f"--tol-{k} {s.settings['limits'][k]:g}" for k in s.kind.split("+"))
 
 
+def _is_list_file(name: str) -> bool:
+    from glassmatch.material_list import FILE_TYPES
+    return Path(name).suffix.lstrip(".").lower() in FILE_TYPES
+
+
+def _alternatives_for_list(args, **settings) -> int:
+    """`alternatives` for several names, or the names in files."""
+    from glassmatch import material_list as ml
+    entries = []
+    for name in args.glass:
+        if not _is_list_file(name):
+            entries.append(ml.Entry(name))
+            continue
+        try:
+            entries += ml.read_file(name, Path(name).read_bytes())
+        except OSError as e:
+            raise SystemExit(f"{name} cannot be read: {e.strerror}") from None
+        except ml.ListError as e:
+            raise SystemExit(f"{name}: {e}") from None
+    answer = ml.find_for_list(_db(), entries, args.maker, **settings)
+    print(f"Alternatives to {len(answer.found)} material(s)\n  {answer.settings}")
+    for p in answer.problems:
+        print(f"  NOT ANSWERED  {p.asked}: {ml.explain(p)}")
+    with pd.option_context("display.width", 250, "display.max_columns", 20,
+                           "display.max_colwidth", 60, "display.max_rows", None):
+        if answer.found:
+            s = ml.summary(answer)
+            print("\n" + s.drop(columns=["makers' cross-references", "if none"])
+                  .fillna("-").to_string(index=False))
+            for gid, why in zip(s["glass_id"], s["if none"]):
+                if why:
+                    print(f"  {gid}: none inside the limits. {why}")
+        top = ml.listing(answer, 3 if args.top is None else args.top)
+        if len(top):
+            top = top.rename(columns={"Δn": "d_n", "ΔV": "d_V"}).assign(
+                original=top["original"].mask(top["original"].duplicated(), ""))
+            for c, fmt in (("d_n", "{:+.5f}"), ("d_V", "{:+.2f}")):
+                top[c] = top[c].map(fmt.format)
+            blank = [c for c in top if (top[c] == "").all()]
+            print("\n" + top.drop(columns=blank).to_string(index=False))
+    if args.csv:
+        Path(args.csv).write_bytes(ml.to_csv(answer))
+        print(f"wrote everything to {args.csv}")
+    print("Differences are alternative - original. Candidates to review, not "
+          "equivalences: check the datasheet and melt data.")
+    return int(bool(answer.problems) or any(f.result.table.empty for f in answer.found))
+
+
 def cmd_alternatives(args) -> int:
     from glassmatch import alternatives as alt
     from glassmatch import goals as gm_goals
@@ -360,17 +410,19 @@ def cmd_alternatives(args) -> int:
         goals = gm_goals.parse(args.but)
     except ValueError as e:
         raise SystemExit(f"--but: {e}") from None
-    db = _db()
-    gid = _resolve(db, args.glass, args.maker)
     band = ("auto" if args.band.lower() == "auto"
             else _triad(args.band, "--band"))
     limits = {k: v for k, v in (("n", args.tol_n), ("v", args.tol_v))
               if v is not None}
-    r = alt.find_alternatives(
-        db, gid, band, limits, include_mirrors=args.include_mirrors,
-        include_obsolete=args.include_obsolete,
-        same_maker=not args.other_makers, thickness_mm=args.thickness,
-        goals=goals)
+    settings = dict(band=band, limits=limits, goals=goals,
+                    include_mirrors=args.include_mirrors,
+                    include_obsolete=args.include_obsolete,
+                    same_maker=not args.other_makers, thickness_mm=args.thickness)
+    if len(args.glass) > 1 or _is_list_file(args.glass[0]):
+        return _alternatives_for_list(args, **settings)
+    db = _db()
+    gid = _resolve(db, args.glass[0], args.maker)
+    r = alt.find_alternatives(db, gid, **settings)
     row = db.get_glass_row(gid)
     print(f"Alternatives to {gid} ({row['glass_name']}, {row['manufacturer_id']}, "
           f"status: {row.get('status', 'standard')}) - compared over {r.band_label}")
@@ -398,7 +450,8 @@ def cmd_alternatives(args) -> int:
             print(f"    {_relax_option(s)}\n        {s.text}")
     if r.table.empty:
         return 1
-    t = r.table.head(args.top)
+    top = 15 if args.top is None else args.top
+    t = r.table.head(top)
     if args.csv:
         r.table.to_csv(args.csv, index=False)
         print(f"wrote {len(r.table)} rows to {args.csv}")
@@ -420,8 +473,8 @@ def cmd_alternatives(args) -> int:
     with pd.option_context("display.width", 250, "display.max_columns", 20,
                            "display.max_colwidth", 120):
         print(show.to_string(index=False))
-    if len(r.table) > args.top:
-        print(f"... {len(r.table) - args.top} more (--top, or --csv for all)")
+    if len(r.table) > top:
+        print(f"... {len(r.table) - top} more (--top, or --csv for all)")
     if goals:
         print("* best trade-off: nothing else listed gains as much and stays as "
               "close. trade-offs: what gets worse.")
@@ -956,14 +1009,17 @@ def build_parser() -> argparse.ArgumentParser:
     p.set_defaults(func=cmd_search)
     p = sub.add_parser("alternatives", help="what to use instead of a glass, "
                        "crystal or IR material, and how each differs")
-    p.add_argument("glass", help="id, name, glass code or crystal; obsolete "
-                                 "ones too")
+    p.add_argument("glass", nargs="+",
+                   help="id, name, glass code or crystal; obsolete ones too. "
+                        "Several, or a file (.txt, .csv, .zmx, .seq, .json) that "
+                        "names them, are answered as one list")
     p.add_argument("--but", nargs="+", metavar="GOAL", default=[],
                    help="only what improves on the original: lighter, cheaper, "
                         "clearer (transmission in the band), uv, low-cte, "
                         "low-dndt, low-tg; several must all be met. GOAL=AMOUNT "
                         "sets the least improvement, e.g. lighter=0.5 (g/cm3)")
-    p.add_argument("--maker", help="maker of the original, if the name is shared")
+    p.add_argument("--maker", help="maker of the original, if the name is shared; "
+                                  "for a list, of the names several makers share")
     p.add_argument("--band", default="auto",
                    help="where index and dispersion are compared: Visible (n_d, "
                         "V_d), NIR, SWIR, MWIR, LWIR or SHORT:MID:LONG in nm; "
@@ -980,7 +1036,8 @@ def build_parser() -> argparse.ArgumentParser:
                    help="also materials known only from third-party mirrors of "
                         "unknown date")
     p.add_argument("--include-obsolete", action="store_true")
-    p.add_argument("--top", type=int, default=15)
+    p.add_argument("--top", type=int,
+                   help="alternatives to print (default 15; 3 each for a list)")
     p.add_argument("--csv", help="write every alternative, every column")
     p.set_defaults(func=cmd_alternatives)
     sub.add_parser("columns", help="every sortable column, with its meaning"

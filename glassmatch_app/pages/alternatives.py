@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import streamlit as st
 
+from glassmatch import material_list as ml
 from glassmatch.alternatives import PROPERTIES
 from glassmatch.band import PRESETS
 from glassmatch.goals import COST_NOTE, GOALS, LABELS
@@ -120,6 +121,78 @@ def show(ctx, result, key: str, apply: bool = False):
                        mime="text/csv", key=f"dl_alt_{key}")
 
 
+def _read_list(where):
+    """The entries of a pasted or uploaded list; None when there is none yet
+    or it cannot be read (then said)."""
+    left, right = where.columns(2)
+    text = left.text_area(
+        "Materials to replace", key="alt_list", height=170,
+        placeholder="N-BK7\nSCHOTT-SF6\nIRG24",
+        help="One name per line, or cells copied from a spreadsheet with their "
+             "headings (glass or material, and maker if there is one). Ids, "
+             "names, glass codes and crystals all work.")
+    up = right.file_uploader(
+        "... or a file", type=list(ml.FILE_TYPES), key="alt_list_file",
+        help="A text or CSV list, or a lens file (.zmx, .seq, .json), whose "
+             "glasses are taken. A file is used instead of the pasted list.")
+    if up is None and not text.strip():
+        st.info("Paste a list of materials, or choose a file.")
+        return None
+    try:
+        return tuple(ml.read_text(text) if up is None
+                     else ml.read_file(up.name, up.getvalue()))
+    except ml.ListError as e:
+        st.error(str(e)[0].upper() + str(e)[1:] + ".")
+        return None
+
+
+def _md(text: str) -> str:
+    """Typed text, shown as typed."""
+    return "".join("\\" + c if c in "\\`*_{}[]()#+!~<>|$:" else c for c in text)
+
+
+def show_list(answer):
+    """The answer for a list of materials."""
+    for p in answer.problems:
+        st.warning(f"**{_md(p.asked)}** was not answered: {_md(ml.explain(p))}.")
+    if answer.found:
+        num = st.column_config.NumberColumn
+        st.subheader("Summary")
+        s = ml.summary(answer)
+        st.dataframe(
+            s, width="stretch", hide_index=True,
+            key="alt_list_summary",
+            column_config={
+                "closeness": num("closeness", format="%.1f", help=(
+                    "0-100, over the properties both materials have a value for.")),
+                "inside limits": num("inside limits", help=(
+                    "How many are inside the index and V limits and meet the goals.")),
+                "makers' cross-references": st.column_config.TextColumn(help=(
+                    "What makers state about the material. A glass code match says "
+                    "only that n(d) and V_d are close.")),
+                "if none": st.column_config.TextColumn("if none: what would help")})
+        none = s[s["if none"] != ""]
+        if len(none):
+            st.info("**Nothing inside the limits for:**\n\n" + "\n".join(
+                f"- {_md(g)}. {_md(why)}." for g, why in
+                zip(none["glass_id"], none["if none"])))
+        st.subheader("Alternatives to each")
+        top = st.number_input("Show at most, for each material", 1, 50, 3,
+                              key="alt_list_top")
+        st.dataframe(
+            ml.listing(answer, int(top)), width="stretch", hide_index=True,
+            key="alt_list_all",
+            column_config={"closeness": num(format="%.1f"),
+                           "Δn": num(format="%+.5f"), "ΔV": num(format="%+.2f")})
+    st.caption(answer.settings[0].upper() + answer.settings[1:] + ". Differences "
+               "are alternative minus original. These are candidates to review, "
+               "**not** equivalences: check the maker's datasheet and melt data "
+               "before substituting.")
+    st.download_button("Download everything (CSV)", ml.to_csv(answer),
+                       file_name="alternatives.csv", mime="text/csv",
+                       key="dl_alt_list")
+
+
 def render(ctx):
     st.header("Find alternatives")
     st.caption("What could replace a material - an obsolete glass, a crystal, an "
@@ -130,19 +203,29 @@ def render(ctx):
     names = {g: f"{n} - {m} ({st_})" for g, n, m, st_ in
              zip(s["glass_id"], s["glass"], s["manufacturer"], s["status"])}
     ids = list(names)
-    start = "SCHOTT-BK7"
-    c1, c2 = st.columns([2, 1])
-    gid = c1.selectbox("Material to replace", ids, key="alt_glass",
-                       index=ids.index(start) if start in names else 0,
-                       format_func=names.get,
-                       help="Every material in the database, whatever the sidebar "
-                            "filters. Type to search.")
+    state = st.session_state
+    if ids:
+        state.setdefault("alt_glass", "SCHOTT-BK7" if "SCHOTT-BK7" in names else ids[0])
+    state.setdefault("alt_list", "")
+    # Only one of them is on the page, and Streamlit forgets the other's value
+    # unless it is set again.
+    for kept in ("alt_glass", "alt_list"):
+        if kept in state:
+            state[kept] = state[kept]
+    several = st.radio("Look for alternatives to", ["One material", "A list"],
+                       key="alt_mode", horizontal=True) == "A list"
+    list_area = st.container()
+    c1, c2 = (None, st.container()) if several else st.columns([2, 1])
+    gid = None if several else c1.selectbox(
+        "Material to replace", ids, key="alt_glass", format_func=names.get,
+        help="Every material in the database, whatever the sidebar filters. "
+             "Type to search.")
     where = c2.selectbox("Compare over", [AUTO, *PRESETS], key="alt_band",
                          help="Visible compares n_d and V_d; another band "
                               "compares n and V there. Automatic takes the "
                               "visible for optical glasses, and for IR materials "
                               "and crystals a band they transmit in.")
-    if gid is None:
+    if gid is None and not several:
         return
     goals = st.multiselect(
         "But it must be (optional)", list(GOALS), key="alt_goals",
@@ -177,6 +260,16 @@ def render(ctx):
                            help="Materials that are no longer made.")
     band = ("auto" if where == AUTO else None if where == _VISIBLE
             else PRESETS[where])
+    if several:
+        entries = _read_list(list_area)
+        if entries:
+            show_list(ctx._alternatives_for_list(
+                ctx._data_key(), entries, band,
+                tuple((k, v) for k, v in (("n", tol_n), ("v", tol_v)) if v is not None),
+                tuple(amounts.items()), same_maker=same_maker,
+                include_mirrors=mirrors, include_obsolete=obsolete,
+                thickness_mm=float(ctx.sample_thickness_mm)))
+        return
     result = ctx._alternatives(ctx._data_key(), gid, band, tol_n, tol_v,
                                same_maker, mirrors,
                                float(ctx.sample_thickness_mm),
