@@ -22,6 +22,7 @@ import numpy as np
 import pandas as pd
 
 from glassmatch import alternatives as alt
+from glassmatch import crossref
 
 FORWARD, REVERSE = "as stated", "reverse"
 TUNING, HELD_BACK = "tuning", "held back"
@@ -44,6 +45,40 @@ def part(glass_id: str) -> str:
     and whatever other pairs are added."""
     h = int(hashlib.sha256(str(glass_id).encode("utf-8")).hexdigest()[:8], 16)
     return TUNING if h / 2 ** 32 < TUNING_SHARE else HELD_BACK
+
+
+# The pairs limits and weights were first compared on (PR 10), split by the
+# stating glass. A group holding one of their tuning glasses stays in tuning.
+FIRST_SOURCES = {"HIKARI-XLSX-2025-06-01", "CDGM-CAT", "HOYA-CAT", "OHARA-CAT"}
+
+
+def groups(pairs: pd.DataFrame) -> pd.Series:
+    """For each pair, a name for the glasses connected to it through any
+    pairs: the first id among them."""
+    parent = {}
+
+    def root(g):
+        parent.setdefault(g, g)
+        while parent[g] != g:
+            parent[g] = parent[parent[g]]
+            g = parent[g]
+        return g
+    a, b = (pairs[c].astype(str) for c in ("glass_id_a", "glass_id_b"))
+    for x, y in zip(a, b):
+        lo, hi = sorted((root(x), root(y)))
+        parent[hi] = lo
+    return a.map(root)
+
+
+def parts(pairs: pd.DataFrame) -> pd.Series:
+    """TUNING or HELD_BACK for each pair, the same for all connected glasses,
+    so that no glass, and no pair stated twice, is in both. Decided by the
+    first-used stating glasses in the group, else by the group's first id."""
+    group = groups(pairs)
+    first = pairs["source_id"].isin(FIRST_SOURCES)
+    seen = pairs["glass_id_a"][first].astype(str).groupby(group[first]).agg(
+        lambda ids: TUNING if any(part(g) == TUNING for g in ids) else HELD_BACK)
+    return group.map(lambda g: seen[g] if g in seen.index else part(g))
 
 
 def _cause(partner, summary, index, n_over, v_over) -> str:
@@ -78,15 +113,22 @@ def evaluate(db, pairs: pd.DataFrame | None = None, *, limits: dict | None = Non
     pairs = db.equivalents if pairs is None else pairs
     summary = db.summary_frame().set_index("glass_id", drop=False)
     makers = summary["manufacturer_id"].to_dict()
+    which = pairs["part"] if "part" in pairs.columns else parts(pairs)
     wanted = {}                         # original -> [(pair number, partner)]
     rows = []
-    for a, b, source in zip(pairs["glass_id_a"].astype(str),
-                            pairs["glass_id_b"].astype(str), pairs["source_id"]):
+    for number, a, b, source, relation, half in zip(
+            pairs.index, pairs["glass_id_a"].astype(str),
+            pairs["glass_id_b"].astype(str), pairs["source_id"],
+            pairs["relation"], which):
         for direction, orig, partner in ((FORWARD, a, b), (REVERSE, b, a)):
             wanted.setdefault(orig, []).append((len(rows), partner))
             rows.append({
-                "original": orig, "partner": partner, "direction": direction,
-                "part": part(a), "stated_by": makers.get(a, ""),
+                "pair": number, "original": orig, "partner": partner,
+                "direction": direction, "part": half,
+                "states": ("near-equivalent, reviewed"
+                           if crossref.kind(relation) == crossref.REVIEWED
+                           else crossref.describe(relation, source)),
+                "stated_by": makers.get(a, ""),
                 "other_maker": makers.get(b, ""),
                 "partner_maker": makers.get(partner, ""), "source_id": source,
                 "listed": False, "within_limits": False, "rank": np.nan,
@@ -140,6 +182,11 @@ def figures(rows: pd.DataFrame, rank: str = "rank") -> dict:
                             if len(r) else float("nan"))}
 
 
+def distinct(rows: pd.DataFrame) -> pd.DataFrame:
+    """Each search and partner once, however many makers state the pair."""
+    return rows.drop_duplicates(["original", "partner"])
+
+
 def ceiling(rows: pd.DataFrame) -> int:
     """Pairs that can be first among their maker's glasses at most: when one
     glass has two stated equivalents from a maker, only one can be first."""
@@ -147,10 +194,19 @@ def ceiling(rows: pd.DataFrame) -> int:
 
 
 def chunks(pairs: pd.DataFrame, n: int) -> list:
-    """`pairs` in at most n parts, in order: evaluate() over them, joined, is
-    evaluate() over all."""
-    cuts = np.linspace(0, len(pairs), min(n, len(pairs)) + 1).astype(int)
-    return [pairs.iloc[i:j] for i, j in zip(cuts[:-1], cuts[1:])]
+    """`pairs` in at most n parts of like size, connected glasses together so
+    that each is searched in one part only. evaluate() over them, joined and
+    sorted by `pair`, is evaluate() over all."""
+    group = groups(pairs)
+    size = group.value_counts()
+    n = min(n, len(size))
+    load, where = [0] * n, {}
+    for g, k in size.items():           # the largest group first
+        i = load.index(min(load))
+        load[i] += k
+        where[g] = i
+    at = group.map(where)
+    return [pairs[at == i] for i in range(n)]
 
 
 # Limits and weights to try, each a change from the defaults.
@@ -225,7 +281,7 @@ def setting_row(name: str, rows: pd.DataFrame) -> dict:
     """figures() of one setting over the pairs that can be found, with the
     length of the lists: a wider limit finds more pairs by listing more of
     everything."""
-    can = rows[rows["findable"]]
+    can = distinct(rows[rows["findable"]])
     maker = figures(can, "rank_in_maker")
     lists = rows.drop_duplicates("original")["n_inside"]
     return {"setting": name, **figures(can),
@@ -241,6 +297,25 @@ def best_setting(table: pd.DataFrame) -> str:
     order = table.sort_values(["top1_in_maker", "top3_in_maker", "list_mean"],
                               ascending=[False, False, True], kind="stable")
     return str(order["setting"].iloc[0])
+
+
+def compare(found: dict, base: str, other: str) -> pd.DataFrame:
+    """What `other` costs and saves against `base` (names in try_settings'
+    result), per part and per statement: findable pairs no longer inside the
+    limits, partners first among their maker's, and the mean list."""
+    before, after = found[base], found[other]
+    out = []
+    for (half, states), b in before[before["findable"]].groupby(["part", "states"]):
+        a = after.loc[b.index]
+        out.append({
+            "part": half, "states": states, "pairs": len(b),
+            "lost": int((b["within_limits"] & ~a["within_limits"]).sum()),
+            "top1_before": int((b["rank_in_maker"] == 1).sum()),
+            "top1_after": int((a["rank_in_maker"] == 1).sum()),
+            **{f"list_{k}": round(float(
+                r.drop_duplicates("original")["n_inside"].mean()), 1)
+               for k, r in (("before", b), ("after", a))}})
+    return pd.DataFrame(out)
 
 
 # --- the report -------------------------------------------------------------
@@ -283,38 +358,56 @@ def _causes(rows: pd.DataFrame) -> list:
     return [*out, ""]
 
 
+def _by_statement(rows: pd.DataFrame) -> list:
+    """[(statement and direction, rows)], the larger sources first."""
+    order = rows["states"].value_counts().index
+    return [(f"{x}, {d}", rows[(rows["states"] == x) & (rows["direction"] == d)])
+            for x in order for d in (FORWARD, REVERSE)]
+
+
 def markdown(rows: pd.DataFrame) -> str:
     """The figures of docs/VALIDATION.md, from evaluate()'s rows."""
-    ways = [(d, rows[rows["direction"] == d]) for d in (FORWARD, REVERSE)]
-    can = [(d, r[r["findable"]]) for d, r in ways]
-    scopes = ([(f"All, {d}", r) for d, r in ways]
-              + [(f"Findable, {d}", r) for d, r in can])
-    makers = sorted(set(rows["other_maker"]) - {""})
-    out = [f"{len(rows) // 2} stated pairs, each searched both ways with the "
-           "default settings.", "",
-           "**Rank among all alternatives listed**", "", *_table(scopes, "rank"),
+    can = rows[rows["findable"]]
+    once = distinct(can)
+    n = len(distinct(rows)) // 2
+    out = [f"{len(rows) // 2} statements about {n} different pair"
+           f"{'' if n == 1 else 's'}, each searched both ways with the default "
+           "settings. All tables but the causes count the pairs that can be "
+           "found; the total counts a pair once however many makers state it.", "",
            "**Rank among the listed glasses of the partner's own maker**", "",
-           *_table(scopes, "rank_in_maker"),
-           "At most " + " and ".join(
-               f"{_share(ceiling(r), len(r))} ({d})" for d, r in can)
-           + " of the findable pairs could be first here: where one glass has "
-           "several stated equivalents from a maker, only one can be. Of the "
-           f"{int((rows['rank_in_maker'] > 1).sum())} listed pairs that are not "
-           f"first, {int(rows['variants_only'].sum())} are behind only glasses "
-           "of the same six-digit code as the partner (variants of one glass, "
-           "such as H-K9L and H-K9LGT).", "",
-           "**By maker of the named glass** (all pairs, rank among the "
-           "partner's maker)", "",
-           *_table([(f"{m}, {d}", r[r["other_maker"] == m])
-                    for d, r in ways for m in makers], "rank_in_maker"),
-           "**Pairs not inside the limits** (n and V distances in multiples "
-           "of the limit)", "", *_causes(rows),
-           "**The two parts** (findable pairs, rank among the partner's "
-           "maker)", "",
-           *_table([(f"{p}, {d}", r[r["part"] == p])
-                    for p in (TUNING, HELD_BACK) for d, r in can],
-                   "rank_in_maker")]
+           *_table([*_by_statement(can), ("total, both ways", once)], "rank_in_maker"),
+           f"At most {_share(ceiling(once), len(once))} of the total could be "
+           "first here: where one glass has several stated partners from a "
+           "maker, only one can be. Of the "
+           f"{int((once['rank_in_maker'] > 1).sum())} listed that are not first, "
+           f"{int(once['variants_only'].sum())} are behind only glasses of the "
+           "same six-digit code as the partner (variants of one glass, such as "
+           "H-K9L and H-K9LGT).", "",
+           "**Rank among all alternatives listed**", "",
+           *_table([*_by_statement(can), ("total, both ways", once)], "rank"),
+           "**Not inside the limits** (n and V distances in multiples of the "
+           "limit)", ""]
+    for states in rows["states"].value_counts().index:
+        r = rows[rows["states"] == states]
+        if (r["cause"] != "").any():
+            out += [f"{states}, {len(r) // 2} pairs:", "", *_causes(r)]
+    out += ["**The two parts** (rank among the partner's maker)", "",
+            *_table([(f"{p}, {x}", can[(can["part"] == p) & (can["states"] == x)])
+                     for p in (TUNING, HELD_BACK)
+                     for x in can["states"].value_counts().index], "rank_in_maker")]
     return "\n".join(out)
+
+
+def compare_markdown(table: pd.DataFrame) -> str:
+    out = ["| Part | Stated by | Searches | No longer inside | First in maker, "
+           "before | after | Mean list, before | after |", "|---" * 8 + "|"]
+    for r in table.to_dict("records"):
+        out.append(f"| {r['part']} | {r['states']} | {r['pairs']} | "
+                   f"{_share(r['lost'], r['pairs'])} | "
+                   f"{_share(r['top1_before'], r['pairs'])} | "
+                   f"{_share(r['top1_after'], r['pairs'])} | "
+                   f"{r['list_before']:g} | {r['list_after']:g} |")
+    return "\n".join([*out, ""])
 
 
 def settings_markdown(table: pd.DataFrame) -> str:

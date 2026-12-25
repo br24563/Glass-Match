@@ -62,12 +62,23 @@ the patch version, schema/format changes bump the minor version.
 
 - **How well Find Alternatives recovers the makers' stated equivalents**
   (`scripts/evaluate_cross_references.py`, `glassmatch/crossref_eval.py`,
-  `docs/VALIDATION.md` section 14). All 365 stated pairs, searched both ways:
-  724 of 730 are inside the default limits, 603 are first among their maker's
-  glasses. Of the six others, four name an obsolete glass and two are one pair
-  outside the index limit. Other limits and weights were compared on 70 % of
-  the glasses and checked on the rest; none was clearly better, so the
-  defaults are unchanged.
+  `docs/VALIDATION.md` section 14). 1,130 pairs, searched both ways: of the
+  2,056 searches whose partner can be found, 2,042 are inside the default
+  limits and 1,601 have it first among its maker's glasses. The rest of the
+  searches name an obsolete glass. Other limits and weights were compared on
+  about 70 % of the pairs and checked on the rest, with connected glasses kept
+  together; none was clearly better, so the defaults are unchanged. A V limit
+  of 2 loses no held-back pair, but would double the glasses with nothing
+  inside the limits.
+- **OHARA's and CDGM's cross-reference tables** (`scripts/merge_cross_references.py`):
+  `equivalents.csv` grows from 365 to 1,130 different pairs. HOYA's index is
+  not used: its site's terms require permission.
+  - `relation` keeps what each maker states: a similar glass, a row in a
+    comparative table, or only a similar glass code; and whether the name is in
+    brackets.
+  - *Find Alternatives*, *Glass Detail*, the explorer and the command line show
+    that statement with its source. **A match of glass codes is not shown as a
+    stated equivalent**, and a pair two makers state names both.
 
 ### Changed
 - Find Alternatives is about 15 % faster, with identical results.

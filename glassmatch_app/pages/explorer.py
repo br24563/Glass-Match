@@ -6,6 +6,8 @@ from __future__ import annotations
 import pandas as pd
 import streamlit as st
 
+from glassmatch.crossref import distinct_pairs
+
 
 def render(ctx):
     _COL_LABELS = ctx._COL_LABELS
@@ -90,11 +92,11 @@ def render_extras(ctx):
                                  float(tol_rho))
     m1, m2, m3 = st.columns(3)
     m1.metric("Candidate pairs", f"{len(pairs):,}")
-    m2.metric("Curated pairs", f"{len(db.equivalents):,}")
+    m2.metric("Pairs makers list", f"{distinct_pairs(db.equivalents):,}")
     m3.metric("Glasses covered",
               f"{pairs[['glass_id_a', 'glass_id_b']].stack().nunique():,}" if not pairs.empty else "0")
     if not pairs.empty:
-        only_curated = st.checkbox("Show only pairs already curated in equivalents.csv")
+        only_curated = st.checkbox("Show only pairs a maker lists (equivalents.csv)")
         view_pairs = pairs
         if only_curated and not db.equivalents.empty:
             known = {frozenset((r["glass_id_a"], r["glass_id_b"]))
@@ -110,7 +112,9 @@ def render_extras(ctx):
                            file_name="equivalency_candidates.csv", mime="text/csv",
                            key="dl_equiv_pairs")
     if not db.equivalents.empty:
-        with st.expander("Curated equivalencies (reviewed, source-backed)"):
+        with st.expander("Pairs makers list, and what each maker states"):
             st.dataframe(db.equivalents, width="stretch", hide_index=True)
-            st.caption("Reviewed pairs carry a source_id. Add manufacturer "
-                       "cross-reference charts via PR - see CONTRIBUTING.md.")
+            st.caption("`relation` is what the source states: a similar glass, "
+                       "a row in its comparative table, or only a similar glass "
+                       "code. Add manufacturer cross-reference charts via PR - "
+                       "see CONTRIBUTING.md.")

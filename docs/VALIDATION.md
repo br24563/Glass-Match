@@ -459,102 +459,189 @@ form above is read. *Pinned by* `tests/test_melt.py`.
 
 ## 14. Find Alternatives against the makers' own cross-references
 
-`data/normalized/equivalents.csv` holds 365 pairs that a maker lists as
-similar, 362 of them HIKARI's. Each is searched from both glasses with the
-default settings: is the stated equivalent listed, how high, and if it is not
-inside the limits, why. A maker's "similar glass" is its own opinion, not
-proof of the nearest glass, and nearly all of these are one maker's opinion.
-The figures compare settings with each other; they are not an accuracy.
+`data/normalized/equivalents.csv` holds what makers publish about each other's
+glasses. The makers do not claim the same thing, and `relation` keeps the
+difference (`glassmatch/crossref.py`):
 
-- **What is missed.** Every pair that can be found is inside the limits except
-  one, J-KZFH10 / NBFD29, 0.018 apart in n_d (limit 0.01). Four more, in one
-  direction only, name a glass now obsolete (S-TIM1, S-BSM4, H-ZLAF75B twice),
-  which the search hides by default; "findable" leaves those out. This was the
-  easy part: 344 of the 365 pairs are within 0.001 in n_d and 0.3 in V_d, so
-  the figures say little about materials with no near twin. The rules for
-  the causes are in `glassmatch.crossref_eval`, first match first.
-- **Rank.** One original often has stated equivalents from four makers, and
-  only one can be first overall, so the rank among the partner's own maker is
-  the fairer figure. A missed pair counts as ranked last.
-- **The two parts.** A pair belongs to the part of the glass that states it
-  (`glass_id_a`), by a hash of its id: about 70 % tuning, 30 % held back. No
-  stating glass is in both; 13 of the glasses they name are.
+| Source | Pairs | In brackets | What the maker states |
+|---|---|---|---|
+| HIKARI workbook, 2025-06 | 362 | - | "Similar glass type" |
+| OHARA Corporation sheet, 2026-01 | 87 | - | A guide "between similar glass types" |
+| OHARA web page, read 2026-12-24 | 302 | 53 | Types and codes side by side; basis not stated |
+| CDGM data book, 2026-09 | 498 | 19 | A similar glass **code**; composition differs |
+| Maintainer's | 3 | - | Reviewed near-equivalents |
+
+That is 1,130 different pairs: 122 statements repeat a pair another source
+gives. No maker says what its brackets mean. HOYA publishes an index too; it is
+not used, because its site's terms require written permission.
+
+**Import check** (`scripts/merge_cross_references.py`). Names are matched
+exactly. 33 of 920 named glasses are not in the database, nearly all
+discontinued types: [`crossref_unmatched.csv`](validation/crossref_unmatched.csv).
+A second pass compared 79 pairs with the pages themselves, 27 of them in
+brackets: no errors. Of 883 printed glass codes, 875 agree with the matched
+glass's n_d to 0.001 and V_d to 0.2; the other eight, as printed, differ by a
+little more.
+
+Each pair is searched from both glasses with the default settings: is the
+partner listed, how high, and if it is not inside the limits, why. These are
+makers' opinions or matching codes, not proof of the nearest glass, so the
+figures compare settings with each other; they are not an accuracy.
+
+- **Easy cases.** Most pairs are near twins (within 0.001 in n_d and 0.3 in
+  V_d), CDGM's by construction: 462 of its 479 without brackets, 341 of
+  HIKARI's 362. High figures there say little. The names in brackets are the
+  harder test: 9 of OHARA's 53 are near twins.
+- **What is missed.** Most often a glass now obsolete, which the search hides
+  by default: 204 searches, 179 of them from CDGM's index, which still lists
+  old types. The tables leave those out. Seven pairs are outside the limits,
+  six of them in brackets. The furthest are OHARA's S-NBH51 with FF8 and
+  N-LAK33A, 10 and 17 apart in V_d, which is how its page prints them. The
+  rules for the causes are in `glassmatch.crossref_eval`, first match first.
+- **Rank.** One glass often has stated partners from several makers, and only
+  one can be first overall, so the rank among the partner's own maker is the
+  fairer figure. A missed pair counts as ranked last.
+- **The two parts.** Glasses connected through any pair share a part, so no
+  glass, and no pair stated twice, is in both: 205 groups, the largest with 29
+  statements. The part comes from a hash of an id, about 70 / 30. A group with
+  a HIKARI glass that was tuned on when only HIKARI's pairs were here stays in
+  the tuning part.
 
 <!-- crossref:begin -->
 
-365 stated pairs, each searched both ways with the default settings.
-
-**Rank among all alternatives listed**
-
-| Searches | Pairs | Listed | Inside limits | Top 1 | Top 3 | Top 5 | Top 10 | Median rank |
-|---|---|---|---|---|---|---|---|---|
-| All, as stated | 365 | 360 (98.6%) | 360 (98.6%) | 73 (20.0%) | 211 (57.8%) | 288 (78.9%) | 345 (94.5%) | 3 |
-| All, reverse | 365 | 364 (99.7%) | 364 (99.7%) | 77 (21.1%) | 228 (62.5%) | 294 (80.5%) | 354 (97.0%) | 3 |
-| Findable, as stated | 361 | 360 (99.7%) | 360 (99.7%) | 73 (20.2%) | 211 (58.4%) | 288 (79.8%) | 345 (95.6%) | 3 |
-| Findable, reverse | 365 | 364 (99.7%) | 364 (99.7%) | 77 (21.1%) | 228 (62.5%) | 294 (80.5%) | 354 (97.0%) | 3 |
+1252 statements about 1130 different pairs, each searched both ways with the default settings. All tables but the causes count the pairs that can be found; the total counts a pair once however many makers state it.
 
 **Rank among the listed glasses of the partner's own maker**
 
 | Searches | Pairs | Listed | Inside limits | Top 1 | Top 3 | Top 5 | Top 10 | Median rank |
 |---|---|---|---|---|---|---|---|---|
-| All, as stated | 365 | 360 (98.6%) | 360 (98.6%) | 283 (77.5%) | 352 (96.4%) | 360 (98.6%) | 360 (98.6%) | 1 |
-| All, reverse | 365 | 364 (99.7%) | 364 (99.7%) | 320 (87.7%) | 364 (99.7%) | 364 (99.7%) | 364 (99.7%) | 1 |
-| Findable, as stated | 361 | 360 (99.7%) | 360 (99.7%) | 283 (78.4%) | 352 (97.5%) | 360 (99.7%) | 360 (99.7%) | 1 |
-| Findable, reverse | 365 | 364 (99.7%) | 364 (99.7%) | 320 (87.7%) | 364 (99.7%) | 364 (99.7%) | 364 (99.7%) | 1 |
+| glass code match only (CDGM-PDF-2026-09), as stated | 371 | 371 (100.0%) | 371 (100.0%) | 302 (81.4%) | 363 (97.8%) | 371 (100.0%) | 371 (100.0%) | 1 |
+| glass code match only (CDGM-PDF-2026-09), reverse | 408 | 408 (100.0%) | 408 (100.0%) | 299 (73.3%) | 393 (96.3%) | 406 (99.5%) | 408 (100.0%) | 1 |
+| similar glass (HIKARI-XLSX-2025-06-01), as stated | 358 | 357 (99.7%) | 357 (99.7%) | 282 (78.8%) | 350 (97.8%) | 357 (99.7%) | 357 (99.7%) | 1 |
+| similar glass (HIKARI-XLSX-2025-06-01), reverse | 362 | 361 (99.7%) | 361 (99.7%) | 319 (88.1%) | 361 (99.7%) | 361 (99.7%) | 361 (99.7%) | 1 |
+| in comparative table (OHARA-XREF-WEB-2026-12-24), as stated | 243 | 243 (100.0%) | 243 (100.0%) | 195 (80.2%) | 236 (97.1%) | 241 (99.2%) | 243 (100.0%) | 1 |
+| in comparative table (OHARA-XREF-WEB-2026-12-24), reverse | 249 | 249 (100.0%) | 249 (100.0%) | 197 (79.1%) | 248 (99.6%) | 249 (100.0%) | 249 (100.0%) | 1 |
+| similar glass (OHARA-XREF-SHEET-2026-01), as stated | 74 | 74 (100.0%) | 74 (100.0%) | 60 (81.1%) | 70 (94.6%) | 74 (100.0%) | 74 (100.0%) | 1 |
+| similar glass (OHARA-XREF-SHEET-2026-01), reverse | 87 | 87 (100.0%) | 87 (100.0%) | 75 (86.2%) | 87 (100.0%) | 87 (100.0%) | 87 (100.0%) | 1 |
+| in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24), as stated | 51 | 46 (90.2%) | 46 (90.2%) | 26 (51.0%) | 43 (84.3%) | 46 (90.2%) | 46 (90.2%) | 1 |
+| in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24), reverse | 53 | 48 (90.6%) | 48 (90.6%) | 34 (64.2%) | 48 (90.6%) | 48 (90.6%) | 48 (90.6%) | 1 |
+| glass code match only, in brackets (CDGM-PDF-2026-09), as stated | 19 | 18 (94.7%) | 18 (94.7%) | 12 (63.2%) | 16 (84.2%) | 18 (94.7%) | 18 (94.7%) | 1 |
+| glass code match only, in brackets (CDGM-PDF-2026-09), reverse | 19 | 19 (100.0%) | 18 (94.7%) | 7 (36.8%) | 17 (89.5%) | 17 (89.5%) | 19 (100.0%) | 2 |
+| near-equivalent, reviewed, as stated | 3 | 3 (100.0%) | 3 (100.0%) | 1 (33.3%) | 2 (66.7%) | 3 (100.0%) | 3 (100.0%) | 2 |
+| near-equivalent, reviewed, reverse | 3 | 3 (100.0%) | 3 (100.0%) | 1 (33.3%) | 3 (100.0%) | 3 (100.0%) | 3 (100.0%) | 2 |
+| total, both ways | 2056 | 2043 (99.4%) | 2042 (99.3%) | 1601 (77.9%) | 1996 (97.1%) | 2037 (99.1%) | 2043 (99.4%) | 1 |
 
-At most 353 (97.8%) (as stated) and 339 (92.9%) (reverse) of the findable pairs could be first here: where one glass has several stated equivalents from a maker, only one can be. Of the 121 listed pairs that are not first, 89 are behind only glasses of the same six-digit code as the partner (variants of one glass, such as H-K9L and H-K9LGT).
+At most 1899 (92.4%) of the total could be first here: where one glass has several stated partners from a maker, only one can be. Of the 442 listed that are not first, 244 are behind only glasses of the same six-digit code as the partner (variants of one glass, such as H-K9L and H-K9LGT).
 
-**By maker of the named glass** (all pairs, rank among the partner's maker)
+**Rank among all alternatives listed**
 
 | Searches | Pairs | Listed | Inside limits | Top 1 | Top 3 | Top 5 | Top 10 | Median rank |
 |---|---|---|---|---|---|---|---|---|
-| CDGM, as stated | 103 | 101 (98.1%) | 101 (98.1%) | 74 (71.8%) | 97 (94.2%) | 101 (98.1%) | 101 (98.1%) | 1 |
-| HOYA, as stated | 99 | 98 (99.0%) | 98 (99.0%) | 79 (79.8%) | 95 (96.0%) | 98 (99.0%) | 98 (99.0%) | 1 |
-| OHARA, as stated | 100 | 98 (98.0%) | 98 (98.0%) | 82 (82.0%) | 98 (98.0%) | 98 (98.0%) | 98 (98.0%) | 1 |
-| SCHOTT, as stated | 63 | 63 (100.0%) | 63 (100.0%) | 48 (76.2%) | 62 (98.4%) | 63 (100.0%) | 63 (100.0%) | 1 |
-| CDGM, reverse | 103 | 103 (100.0%) | 103 (100.0%) | 90 (87.4%) | 103 (100.0%) | 103 (100.0%) | 103 (100.0%) | 1 |
-| HOYA, reverse | 99 | 98 (99.0%) | 98 (99.0%) | 86 (86.9%) | 98 (99.0%) | 98 (99.0%) | 98 (99.0%) | 1 |
-| OHARA, reverse | 100 | 100 (100.0%) | 100 (100.0%) | 88 (88.0%) | 100 (100.0%) | 100 (100.0%) | 100 (100.0%) | 1 |
-| SCHOTT, reverse | 63 | 63 (100.0%) | 63 (100.0%) | 56 (88.9%) | 63 (100.0%) | 63 (100.0%) | 63 (100.0%) | 1 |
+| glass code match only (CDGM-PDF-2026-09), as stated | 371 | 371 (100.0%) | 371 (100.0%) | 73 (19.7%) | 210 (56.6%) | 298 (80.3%) | 354 (95.4%) | 3 |
+| glass code match only (CDGM-PDF-2026-09), reverse | 408 | 408 (100.0%) | 408 (100.0%) | 106 (26.0%) | 258 (63.2%) | 332 (81.4%) | 388 (95.1%) | 3 |
+| similar glass (HIKARI-XLSX-2025-06-01), as stated | 358 | 357 (99.7%) | 357 (99.7%) | 73 (20.4%) | 211 (58.9%) | 287 (80.2%) | 343 (95.8%) | 3 |
+| similar glass (HIKARI-XLSX-2025-06-01), reverse | 362 | 361 (99.7%) | 361 (99.7%) | 77 (21.3%) | 228 (63.0%) | 293 (80.9%) | 351 (97.0%) | 3 |
+| in comparative table (OHARA-XREF-WEB-2026-12-24), as stated | 243 | 243 (100.0%) | 243 (100.0%) | 41 (16.9%) | 123 (50.6%) | 172 (70.8%) | 227 (93.4%) | 3 |
+| in comparative table (OHARA-XREF-WEB-2026-12-24), reverse | 249 | 249 (100.0%) | 249 (100.0%) | 40 (16.1%) | 114 (45.8%) | 172 (69.1%) | 232 (93.2%) | 4 |
+| similar glass (OHARA-XREF-SHEET-2026-01), as stated | 74 | 74 (100.0%) | 74 (100.0%) | 7 (9.5%) | 29 (39.2%) | 45 (60.8%) | 69 (93.2%) | 5 |
+| similar glass (OHARA-XREF-SHEET-2026-01), reverse | 87 | 87 (100.0%) | 87 (100.0%) | 18 (20.7%) | 44 (50.6%) | 60 (69.0%) | 85 (97.7%) | 3 |
+| in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24), as stated | 51 | 46 (90.2%) | 46 (90.2%) | 2 (3.9%) | 13 (25.5%) | 25 (49.0%) | 40 (78.4%) | 6 |
+| in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24), reverse | 53 | 48 (90.6%) | 48 (90.6%) | 2 (3.8%) | 6 (11.3%) | 19 (35.8%) | 41 (77.4%) | 7 |
+| glass code match only, in brackets (CDGM-PDF-2026-09), as stated | 19 | 18 (94.7%) | 18 (94.7%) | 3 (15.8%) | 9 (47.4%) | 13 (68.4%) | 16 (84.2%) | 4 |
+| glass code match only, in brackets (CDGM-PDF-2026-09), reverse | 19 | 19 (100.0%) | 18 (94.7%) | 1 (5.3%) | 8 (42.1%) | 14 (73.7%) | 16 (84.2%) | 4 |
+| near-equivalent, reviewed, as stated | 3 | 3 (100.0%) | 3 (100.0%) | 0 (0.0%) | 0 (0.0%) | 1 (33.3%) | 2 (66.7%) | 9 |
+| near-equivalent, reviewed, reverse | 3 | 3 (100.0%) | 3 (100.0%) | 0 (0.0%) | 0 (0.0%) | 1 (33.3%) | 3 (100.0%) | 6 |
+| total, both ways | 2056 | 2043 (99.4%) | 2042 (99.3%) | 405 (19.7%) | 1129 (54.9%) | 1558 (75.8%) | 1931 (93.9%) | 3 |
 
-**Pairs not inside the limits** (n and V distances in multiples of the limit)
+**Not inside the limits** (n and V distances in multiples of the limit)
+
+glass code match only (CDGM-PDF-2026-09), 479 pairs:
+
+| Why not inside the limits | As stated | Reverse | Listed anyway (top-up) | Median n | Largest n | Median V | Largest V |
+|---|---|---|---|---|---|---|---|
+| obsolete | 108 | 71 | 0 | 0.00 | 0.34 | 0.01 | 0.14 |
+
+similar glass (HIKARI-XLSX-2025-06-01), 362 pairs:
 
 | Why not inside the limits | As stated | Reverse | Listed anyway (top-up) | Median n | Largest n | Median V | Largest V |
 |---|---|---|---|---|---|---|---|
 | obsolete | 4 | 0 | 0 | 0.00 | 0.00 | 0.05 | 0.06 |
 | outside the index limit | 1 | 1 | 0 | 1.83 | 1.83 | 0.44 | 0.44 |
 
-**The two parts** (findable pairs, rank among the partner's maker)
+in comparative table (OHARA-XREF-WEB-2026-12-24), 249 pairs:
+
+| Why not inside the limits | As stated | Reverse | Listed anyway (top-up) | Median n | Largest n | Median V | Largest V |
+|---|---|---|---|---|---|---|---|
+| obsolete | 6 | 0 | 0 | 0.00 | 0.02 | 0.03 | 0.06 |
+
+similar glass (OHARA-XREF-SHEET-2026-01), 87 pairs:
+
+| Why not inside the limits | As stated | Reverse | Listed anyway (top-up) | Median n | Largest n | Median V | Largest V |
+|---|---|---|---|---|---|---|---|
+| obsolete | 13 | 0 | 0 | 0.00 | 0.09 | 0.02 | 0.10 |
+
+in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24), 53 pairs:
+
+| Why not inside the limits | As stated | Reverse | Listed anyway (top-up) | Median n | Largest n | Median V | Largest V |
+|---|---|---|---|---|---|---|---|
+| obsolete | 2 | 0 | 0 | 0.32 | 0.37 | 0.13 | 0.23 |
+| outside the index limit | 3 | 3 | 0 | 2.02 | 2.10 | 0.02 | 0.04 |
+| outside the V limit | 2 | 2 | 0 | 0.35 | 0.44 | 4.54 | 5.65 |
+
+glass code match only, in brackets (CDGM-PDF-2026-09), 19 pairs:
+
+| Why not inside the limits | As stated | Reverse | Listed anyway (top-up) | Median n | Largest n | Median V | Largest V |
+|---|---|---|---|---|---|---|---|
+| outside the index limit | 1 | 1 | 1 | 1.25 | 1.25 | 0.17 | 0.17 |
+
+**The two parts** (rank among the partner's maker)
 
 | Searches | Pairs | Listed | Inside limits | Top 1 | Top 3 | Top 5 | Top 10 | Median rank |
 |---|---|---|---|---|---|---|---|---|
-| tuning, as stated | 256 | 256 (100.0%) | 256 (100.0%) | 196 (76.6%) | 249 (97.3%) | 256 (100.0%) | 256 (100.0%) | 1 |
-| tuning, reverse | 259 | 259 (100.0%) | 259 (100.0%) | 219 (84.6%) | 259 (100.0%) | 259 (100.0%) | 259 (100.0%) | 1 |
-| held back, as stated | 105 | 104 (99.0%) | 104 (99.0%) | 87 (82.9%) | 103 (98.1%) | 104 (99.0%) | 104 (99.0%) | 1 |
-| held back, reverse | 106 | 105 (99.1%) | 105 (99.1%) | 101 (95.3%) | 105 (99.1%) | 105 (99.1%) | 105 (99.1%) | 1 |
+| tuning, glass code match only (CDGM-PDF-2026-09) | 582 | 582 (100.0%) | 582 (100.0%) | 440 (75.6%) | 564 (96.9%) | 582 (100.0%) | 582 (100.0%) | 1 |
+| tuning, similar glass (HIKARI-XLSX-2025-06-01) | 548 | 548 (100.0%) | 548 (100.0%) | 441 (80.5%) | 541 (98.7%) | 548 (100.0%) | 548 (100.0%) | 1 |
+| tuning, in comparative table (OHARA-XREF-WEB-2026-12-24) | 382 | 382 (100.0%) | 382 (100.0%) | 298 (78.0%) | 377 (98.7%) | 381 (99.7%) | 382 (100.0%) | 1 |
+| tuning, similar glass (OHARA-XREF-SHEET-2026-01) | 129 | 129 (100.0%) | 129 (100.0%) | 105 (81.4%) | 125 (96.9%) | 129 (100.0%) | 129 (100.0%) | 1 |
+| tuning, in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24) | 79 | 69 (87.3%) | 69 (87.3%) | 40 (50.6%) | 67 (84.8%) | 69 (87.3%) | 69 (87.3%) | 1 |
+| tuning, glass code match only, in brackets (CDGM-PDF-2026-09) | 26 | 26 (100.0%) | 26 (100.0%) | 13 (50.0%) | 23 (88.5%) | 24 (92.3%) | 26 (100.0%) | 1 |
+| tuning, near-equivalent, reviewed | 6 | 6 (100.0%) | 6 (100.0%) | 2 (33.3%) | 5 (83.3%) | 6 (100.0%) | 6 (100.0%) | 2 |
+| held back, glass code match only (CDGM-PDF-2026-09) | 197 | 197 (100.0%) | 197 (100.0%) | 161 (81.7%) | 192 (97.5%) | 195 (99.0%) | 197 (100.0%) | 1 |
+| held back, similar glass (HIKARI-XLSX-2025-06-01) | 172 | 170 (98.8%) | 170 (98.8%) | 160 (93.0%) | 170 (98.8%) | 170 (98.8%) | 170 (98.8%) | 1 |
+| held back, in comparative table (OHARA-XREF-WEB-2026-12-24) | 110 | 110 (100.0%) | 110 (100.0%) | 94 (85.5%) | 107 (97.3%) | 109 (99.1%) | 110 (100.0%) | 1 |
+| held back, similar glass (OHARA-XREF-SHEET-2026-01) | 32 | 32 (100.0%) | 32 (100.0%) | 30 (93.8%) | 32 (100.0%) | 32 (100.0%) | 32 (100.0%) | 1 |
+| held back, in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24) | 25 | 25 (100.0%) | 25 (100.0%) | 20 (80.0%) | 24 (96.0%) | 25 (100.0%) | 25 (100.0%) | 1 |
+| held back, glass code match only, in brackets (CDGM-PDF-2026-09) | 12 | 11 (91.7%) | 10 (83.3%) | 6 (50.0%) | 10 (83.3%) | 11 (91.7%) | 11 (91.7%) | 1 |
+| held back, near-equivalent, reviewed | 0 | - | - | - | - | - | - | - |
 
 <!-- crossref:end -->
 
 ### Would other limits or weights do better?
 
 **Decision: the default limits and weights stay.** Settings were compared on
-the tuning part, over the pairs that can be found, both directions together.
-The best was chosen by a rule fixed beforehand (most partners first among
-their maker's glasses, then most in the top 3, then the shorter lists) and
-only that one was looked at on the held-back part.
+the tuning part, each pair once, both directions together. The best was chosen
+by a rule fixed beforehand (most partners first among their maker's glasses,
+then most in the top 3, then the shorter lists), and only that one was looked
+at on the held-back part.
 
-- No setting puts more than 6 of 515 further pairs first among their maker's
-  glasses (80.6 % to 81.7 %).
-- The best by the rule, leaving transmission out, holds there (89.1 % to
-  92.9 % held back) but loses overall rank in both parts (top 3: 58.1 % to
-  55.7 % tuning, 66.4 % to 64.5 % held back). It would also stop counting a
-  loss of transmission, which matters to a designer whatever HIKARI lists.
-- Wider limits find nothing more on the tuning part and make the lists longer:
-  18 materials on average becomes 30 at n_d 0.02. An index limit of 0.005
-  shortens them to 13 and loses 10 pairs. The held-back miss would need 0.0184.
-- A V limit of 2 shortens the lists from 18 to 15 and loses no tuning pair.
-  It was not chosen by the rule, so it was not checked on the held-back part;
-  worth another look when other makers' pairs are in.
+- The best by the rule, doubling the weights of index and V, puts 20 more of
+  1,570 partners first among their maker's (75.7 % to 76.9 %). On the held-back
+  part it is 3 of 486 (84.8 % to 85.4 %), with one fewer in the overall top 3:
+  no clear gain. On HIKARI's pairs alone the best was another setting, leaving
+  transmission out.
+- Wider limits find two more searches of 1,570 and lengthen the lists: 18
+  materials on average becomes 24 at n_d 0.015 and 30 at 0.02.
+
+**A V limit of 2 instead of 3** was the open question from HIKARI's pairs. It
+holds on held-back pairs from every maker: none is lost in 548 searches, and
+the lists are 14-20 % shorter. On the tuning part one pair is lost
+(S-BAM12 / N-KZFS11, 2.5 apart). It is still not adopted:
+
+- Hardly any partner moves up (one or none per source on the held-back part).
+  The lists are sorted, so what goes is the tail.
+- These pairs are near twins and cannot show the cost, which falls on glasses
+  without one. Over all 2,405 catalog glasses with n_d and V_d, those with
+  nothing inside the limits rise from 30 to 62, and those with fewer than five
+  materials inside from 306 to 480 (obsolete originals: 170 to 263).
 
 <!-- crossref-settings:begin -->
 
@@ -562,33 +649,51 @@ only that one was looked at on the held-back part.
 
 | Setting | Pairs | Inside limits | Top 1 | Top 3 | Top 1 in maker | Top 3 in maker | List: median | mean | longest |
 |---|---|---|---|---|---|---|---|---|---|
-| default | 515 | 515 (100.0%) | 109 (21.2%) | 299 (58.1%) | 415 (80.6%) | 508 (98.6%) | 14 | 18.1 | 54 |
-| index limit 0.005 | 515 | 505 (98.1%) | 111 (21.6%) | 296 (57.5%) | 410 (79.6%) | 500 (97.1%) | 10 | 12.6 | 39 |
-| index limit 0.015 | 515 | 515 (100.0%) | 109 (21.2%) | 293 (56.9%) | 416 (80.8%) | 507 (98.4%) | 21 | 23.4 | 60 |
-| index limit 0.02 | 515 | 515 (100.0%) | 107 (20.8%) | 290 (56.3%) | 416 (80.8%) | 508 (98.6%) | 26 | 30.2 | 98 |
-| V limit 2 | 515 | 515 (100.0%) | 111 (21.6%) | 298 (57.9%) | 420 (81.6%) | 508 (98.6%) | 11 | 14.7 | 52 |
-| V limit 4 | 515 | 515 (100.0%) | 108 (21.0%) | 297 (57.7%) | 414 (80.4%) | 508 (98.6%) | 17 | 20.4 | 54 |
-| V limit 5 | 515 | 515 (100.0%) | 109 (21.2%) | 296 (57.5%) | 412 (80.0%) | 508 (98.6%) | 18 | 23 | 60 |
-| index weight 6 | 515 | 515 (100.0%) | 112 (21.7%) | 301 (58.4%) | 418 (81.2%) | 509 (98.8%) | 14 | 18.1 | 54 |
-| V weight 4 | 515 | 515 (100.0%) | 111 (21.6%) | 298 (57.9%) | 421 (81.7%) | 509 (98.8%) | 14 | 18.1 | 54 |
-| index and V weights doubled | 515 | 515 (100.0%) | 110 (21.4%) | 302 (58.6%) | 420 (81.6%) | 509 (98.8%) | 14 | 18.1 | 54 |
-| partial dispersion weight 3 | 515 | 515 (100.0%) | 112 (21.7%) | 302 (58.6%) | 417 (81.0%) | 508 (98.6%) | 14 | 18.1 | 54 |
-| without partial dispersion | 515 | 515 (100.0%) | 104 (20.2%) | 297 (57.7%) | 417 (81.0%) | 508 (98.6%) | 14 | 18.1 | 54 |
-| without transmission | 515 | 515 (100.0%) | 101 (19.6%) | 287 (55.7%) | 421 (81.7%) | 511 (99.2%) | 14 | 18.1 | 54 |
-| without density | 515 | 515 (100.0%) | 107 (20.8%) | 288 (55.9%) | 410 (79.6%) | 509 (98.8%) | 14 | 18.1 | 54 |
-| without CTE | 515 | 515 (100.0%) | 126 (24.5%) | 324 (62.9%) | 417 (81.0%) | 510 (99.0%) | 14 | 18.1 | 54 |
-| without dn/dT | 515 | 515 (100.0%) | 112 (21.7%) | 296 (57.5%) | 421 (81.7%) | 511 (99.2%) | 14 | 18.1 | 54 |
-| without T_g | 515 | 515 (100.0%) | 109 (21.2%) | 301 (58.4%) | 412 (80.0%) | 509 (98.8%) | 14 | 18.1 | 54 |
-| index and V only | 515 | 515 (100.0%) | 73 (14.2%) | 257 (49.9%) | 415 (80.6%) | 505 (98.1%) | 14 | 18.1 | 54 |
+| default | 1570 | 1560 (99.4%) | 306 (19.5%) | 833 (53.1%) | 1188 (75.7%) | 1523 (97.0%) | 15 | 18.3 | 56 |
+| index limit 0.005 | 1570 | 1544 (98.3%) | 309 (19.7%) | 833 (53.1%) | 1190 (75.8%) | 1513 (96.4%) | 10 | 13 | 52 |
+| index limit 0.015 | 1570 | 1562 (99.5%) | 303 (19.3%) | 821 (52.3%) | 1183 (75.4%) | 1517 (96.6%) | 21 | 23.7 | 61 |
+| index limit 0.02 | 1570 | 1562 (99.5%) | 302 (19.2%) | 811 (51.7%) | 1173 (74.7%) | 1511 (96.2%) | 27 | 29.9 | 98 |
+| V limit 2 | 1570 | 1558 (99.2%) | 305 (19.4%) | 838 (53.4%) | 1196 (76.2%) | 1520 (96.8%) | 12 | 15.3 | 54 |
+| V limit 4 | 1570 | 1560 (99.4%) | 304 (19.4%) | 825 (52.5%) | 1184 (75.4%) | 1523 (97.0%) | 18 | 20.9 | 59 |
+| V limit 5 | 1570 | 1560 (99.4%) | 305 (19.4%) | 821 (52.3%) | 1177 (75.0%) | 1522 (96.9%) | 19 | 23.4 | 65 |
+| index weight 6 | 1570 | 1560 (99.4%) | 312 (19.9%) | 840 (53.5%) | 1202 (76.6%) | 1528 (97.3%) | 15 | 18.3 | 56 |
+| V weight 4 | 1570 | 1560 (99.4%) | 309 (19.7%) | 841 (53.6%) | 1203 (76.6%) | 1524 (97.1%) | 15 | 18.3 | 56 |
+| index and V weights doubled | 1570 | 1560 (99.4%) | 310 (19.7%) | 849 (54.1%) | 1208 (76.9%) | 1526 (97.2%) | 15 | 18.3 | 56 |
+| partial dispersion weight 3 | 1570 | 1560 (99.4%) | 309 (19.7%) | 836 (53.2%) | 1192 (75.9%) | 1517 (96.6%) | 15 | 18.3 | 56 |
+| without partial dispersion | 1570 | 1560 (99.4%) | 301 (19.2%) | 821 (52.3%) | 1172 (74.6%) | 1523 (97.0%) | 15 | 18.3 | 56 |
+| without transmission | 1570 | 1560 (99.4%) | 299 (19.0%) | 813 (51.8%) | 1196 (76.2%) | 1530 (97.5%) | 15 | 18.3 | 56 |
+| without density | 1570 | 1560 (99.4%) | 294 (18.7%) | 800 (51.0%) | 1173 (74.7%) | 1519 (96.8%) | 15 | 18.3 | 56 |
+| without CTE | 1570 | 1560 (99.4%) | 309 (19.7%) | 845 (53.8%) | 1201 (76.5%) | 1521 (96.9%) | 15 | 18.3 | 56 |
+| without dn/dT | 1570 | 1560 (99.4%) | 312 (19.9%) | 857 (54.6%) | 1200 (76.4%) | 1528 (97.3%) | 15 | 18.3 | 56 |
+| without T_g | 1570 | 1560 (99.4%) | 315 (20.1%) | 849 (54.1%) | 1188 (75.7%) | 1520 (96.8%) | 15 | 18.3 | 56 |
+| index and V only | 1570 | 1560 (99.4%) | 296 (18.9%) | 782 (49.8%) | 1153 (73.4%) | 1504 (95.8%) | 15 | 18.3 | 56 |
 
-Best on the tuning part: without transmission.
+Best on the tuning part: index and V weights doubled.
 
 **Held-back part**
 
 | Setting | Pairs | Inside limits | Top 1 | Top 3 | Top 1 in maker | Top 3 in maker | List: median | mean | longest |
 |---|---|---|---|---|---|---|---|---|---|
-| default | 211 | 209 (99.1%) | 41 (19.4%) | 140 (66.4%) | 188 (89.1%) | 208 (98.6%) | 11 | 13.8 | 42 |
-| without transmission | 211 | 209 (99.1%) | 37 (17.5%) | 136 (64.5%) | 196 (92.9%) | 209 (99.1%) | 11 | 13.8 | 42 |
+| default | 486 | 482 (99.2%) | 99 (20.4%) | 296 (60.9%) | 412 (84.8%) | 472 (97.1%) | 12 | 16.7 | 43 |
+| index and V weights doubled | 486 | 482 (99.2%) | 105 (21.6%) | 295 (60.7%) | 415 (85.4%) | 474 (97.5%) | 12 | 16.7 | 43 |
+
+**V limit 2 against the default**
+
+| Part | Stated by | Searches | No longer inside | First in maker, before | after | Mean list, before | after |
+|---|---|---|---|---|---|---|---|
+| held back | glass code match only (CDGM-PDF-2026-09) | 197 | 0 (0.0%) | 161 (81.7%) | 162 (82.2%) | 15.8 | 12.6 |
+| held back | glass code match only, in brackets (CDGM-PDF-2026-09) | 12 | 0 (0.0%) | 5 (41.7%) | 5 (41.7%) | 20.3 | 16.9 |
+| held back | in comparative table (OHARA-XREF-WEB-2026-12-24) | 110 | 0 (0.0%) | 94 (85.5%) | 94 (85.5%) | 17.3 | 14.5 |
+| held back | in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24) | 25 | 0 (0.0%) | 20 (80.0%) | 20 (80.0%) | 21.6 | 17.8 |
+| held back | similar glass (HIKARI-XLSX-2025-06-01) | 172 | 0 (0.0%) | 160 (93.0%) | 160 (93.0%) | 13.3 | 10.9 |
+| held back | similar glass (OHARA-XREF-SHEET-2026-01) | 32 | 0 (0.0%) | 30 (93.8%) | 31 (96.9%) | 13.9 | 11.9 |
+| tuning | glass code match only (CDGM-PDF-2026-09) | 582 | 0 (0.0%) | 440 (75.6%) | 445 (76.5%) | 18.6 | 15.5 |
+| tuning | glass code match only, in brackets (CDGM-PDF-2026-09) | 26 | 0 (0.0%) | 13 (50.0%) | 13 (50.0%) | 21.5 | 17.3 |
+| tuning | in comparative table (OHARA-XREF-WEB-2026-12-24) | 382 | 0 (0.0%) | 298 (78.0%) | 300 (78.5%) | 19.4 | 16.3 |
+| tuning | in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24) | 79 | 0 (0.0%) | 40 (50.6%) | 40 (50.6%) | 20.6 | 18.7 |
+| tuning | near-equivalent, reviewed | 6 | 0 (0.0%) | 2 (33.3%) | 2 (33.3%) | 23.4 | 22.4 |
+| tuning | similar glass (HIKARI-XLSX-2025-06-01) | 548 | 0 (0.0%) | 441 (80.5%) | 446 (81.4%) | 18 | 14.7 |
+| tuning | similar glass (OHARA-XREF-SHEET-2026-01) | 129 | 2 (1.6%) | 105 (81.4%) | 102 (79.1%) | 18 | 15.3 |
 
 <!-- crossref-settings:end -->
 
