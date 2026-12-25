@@ -227,6 +227,20 @@ def test_cli_melt(tmp_path):
     assert out.returncode == 1 and "NOT USED" in out.stdout
 
 
+def test_audit_reads_past_a_table_that_is_not_utf8(tmp_path, capsys):
+    """Excel writes CSV in the Windows code page, or UTF-16 as Unicode text:
+    one such file stopped the whole folder."""
+    from glassmatch.cli import main
+    (tmp_path / "a.csv").write_bytes("Teil,Stück\n1,2\n".encode("cp1252"))
+    (tmp_path / "b.csv").write_bytes(
+        "radius,thickness,glass\n50,5,N-BK7\n-50,5,\n".encode("utf-16"))
+    (tmp_path / "c.csv").write_bytes("radius,thickness".encode("utf-16")[:-1])
+    main(["audit", str(tmp_path)])
+    out = capsys.readouterr().out
+    assert "a.csv: skipped - not a lens" in out and "b.csv: 2 surfaces" in out
+    assert "c.csv" in out
+
+
 def test_audit_skips_tables_that_are_not_lenses(tmp_path):
     """A melt certificate (or audit's own CSV output) beside the designs is
     skipped, not reported as an unreadable lens."""

@@ -349,8 +349,11 @@ def glass_names(text: str, fmt: str) -> list:
         return [(str(s["glass"]), [m for m in (s.get("maker"), *d.get("makers", ()))
                                    if m])
                 for s in d["surfaces"] if s.get("glass")]
-    for line in text.splitlines():
-        tok = line.split("!")[0].replace(";", " ").split() if fmt == "seq" else line.split()
+    lines = text.splitlines()
+    if fmt == "seq":            # several commands may share a line
+        lines = [cmd for ln in lines for cmd in ln.split("!")[0].split(";")]
+    for line in lines:
+        tok = line.split()
         k = tok[0].upper() if tok else ""
         if fmt == "zmx":
             if k == "GCAT":
@@ -376,7 +379,11 @@ def read_prescription(db, path=None, text: str | None = None,
     encoding = "utf-8"
     if text is None:
         data = Path(path).read_bytes() if data is None else data
-        text, encoding = file_text(data)
+        try:
+            text, encoding = file_text(data)
+        except UnicodeDecodeError:
+            raise PrescriptionError("the file is damaged or cut short: it starts as "
+                                    "UTF-16 text but does not read as such") from None
     fmt = (fmt or Path(str(path)).suffix.lstrip(".")).lower()
     reader = {"json": read_json, "csv": read_csv, "zmx": read_zmx,
               "seq": read_seq}.get(fmt)

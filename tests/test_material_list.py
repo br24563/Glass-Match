@@ -92,6 +92,30 @@ def test_a_lens_file_with_a_mirror_or_an_unknown_glass_still_gives_the_rest(db):
     assert "model glass" in r.problems[0].reason
 
 
+def test_a_seq_file_with_several_commands_on_a_line_names_only_its_glasses():
+    seq = "RDM; DIM M\nS 50 5; STO\nS 20 3 NBK7_SCHOTT; CIR 10\nS1 50 5; CIR 9\n"
+    assert lens.glass_names(seq, "seq") == [("NBK7_SCHOTT", [])]
+
+
+def test_a_code_v_mirror_is_not_a_material(db):
+    seq = b"RDM\nS 50 5 NBK7_SCHOTT\nS -50 -5 REFL\nSI 0 0\n"
+    r = ml.find_for_list(db, ml.read_file("a.seq", seq))
+    assert [f.glass_id for f in r.found] == ["SCHOTT-N-BK7"] and not r.problems
+
+
+def test_a_file_that_is_no_list_is_refused_with_a_reason():
+    with pytest.raises(ml.ListError, match="cannot be read as a list"):
+        ml.read_text("x" * 200_000)
+
+
+@pytest.mark.parametrize("extra", [{"makers": [["SCHOTT"]]}, {"makers": [3]}])
+def test_a_json_lens_with_odd_makers_still_gives_its_glasses(db, extra):
+    import json
+    data = json.dumps({**extra, "surfaces": [{"glass": "N-BK7"}]}).encode()
+    r = ml.find_for_list(db, ml.read_file("a.json", data))
+    assert [f.glass_id for f in r.found] == ["SCHOTT-N-BK7"]
+
+
 # --- names ------------------------------------------------------------------
 
 def test_unknown_and_ambiguous_names_are_reported_and_do_not_stop_the_rest(mixed):

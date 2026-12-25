@@ -118,9 +118,10 @@ def has_value(value) -> bool:
     return bool(value) if isinstance(value, dict) else math.isfinite(value)
 
 
-def ceiling(name: str, original) -> str:
-    """Why nothing can improve on this value, or "" when something can."""
-    if not GOALS[name].graded or not original or not grades.best(original):
+def ceiling(name: str, original, step: float = 1.0) -> str:
+    """Why nothing can improve on this value by `step`, or "" when something can."""
+    if (not GOALS[name].graded or not original or not grades.best(original)
+            or grades.within_class(original) >= step):
         return ""
     if GOALS[name].metric == "supply":
         return ("is still made, and its maker states nothing about supply that "

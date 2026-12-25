@@ -31,7 +31,7 @@ NAME_HEADINGS = ("glassid", "glass", "glassname", "glasstype", "material",
                  "materialname", "opticalmaterial", "name")
 MAKER_HEADINGS = ("maker", "manufacturer", "manufacturerid", "glassmaker",
                   "catalog", "catalogue")
-NO_MATERIAL = ("", "AIR", "MIRROR", "NONE")
+NO_MATERIAL = ("", "AIR", "MIRROR", "REFL", "NONE")      # REFL: CODE V's mirror
 
 
 class ListError(ValueError):
@@ -90,7 +90,10 @@ def read_text(text: str) -> list:
              if ln.strip() and not ln.lstrip().startswith("#")]
     if not lines:
         raise ListError("there are no names in the list")
-    tables = [list(csv.reader(lines, delimiter=d)) for d in (",", ";", "\t")]
+    try:
+        tables = [list(csv.reader(lines, delimiter=d)) for d in (",", ";", "\t")]
+    except csv.Error as e:
+        raise ListError(f"this cannot be read as a list ({e})") from None
     for rows in tables:
         heads = [_heading(c) for c in rows[0]]
         at = next((heads.index(h) for h in NAME_HEADINGS if h in heads), None)
@@ -123,7 +126,7 @@ def read_file(name: str, data: bytes) -> list:
         names = lens.glass_names(text, fmt)
     except (ValueError, KeyError, TypeError, AttributeError) as e:
         raise ListError(f"{name} is not a lens file that can be read ({e})") from None
-    return _entries([Entry(n.strip(), catalogs=tuple(makers), from_lens=True)
+    return _entries([Entry(n.strip(), catalogs=tuple(map(str, makers)), from_lens=True)
                      for n, makers in names])
 
 

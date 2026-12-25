@@ -6,6 +6,13 @@ the patch version, schema/format changes bump the minor version.
 
 ## [Unreleased]
 
+### Fixed (code review)
+- The absorption of a thin film no longer stands for the bulk crystal's: one ZnSe film made bulk ZnSe's visible transmission "missing" (now 76.3 %) and lowered the NIR one (87.9 to 96.4 %); one silicon film did the same in the SWIR (now 54.7 %). No list of alternatives changes.
+- A goal of less than one class (`acid-resistant=0.1`) works for a glass that is already in the best class, by the second digit.
+- "Inside the limits do not meet the goals" counts materials, not entries.
+- `.seq` files with several commands on one line, and CODE V's mirror `REFL`, no longer give a list names that are not materials; odd JSON makers and a file that is no list are handled or refused with a reason.
+- `glassmatch audit` no longer stops at a CSV that is not UTF-8. A lens file cut short, and a `--csv` file `alternatives` cannot write (open in Excel), are said in words.
+
 ### Chalcogenide glasses from the makers' own data
 - 19 current glasses from their makers' data sheets: Vitron IG2-IG6 and IG9, NHG IRG201-IRG209, Amorphous Materials AMTIR-1 and AMTIR-8, LightPath BD-2 and BD6 (`scripts/merge_chalcogenides.py`). The mirror entries of the same names are unchanged.
 - SCHOTT IRG 22-27: dn/dT at 22 °C, T_g, hardness, moduli and CTE with its stated range. IRG 26 and IRG 27 had no index in the program and now have one. CDGM HWS8, 9 and 27 get a CTE.
