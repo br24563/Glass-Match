@@ -6,6 +6,13 @@ the patch version, schema/format changes bump the minor version.
 
 ## [Unreleased]
 
+### T_g and supply for SUMITA
+- T_g of 124 SUMITA glasses from its November 2026 workbook (none before). It is read from the thermal expansion curve, as the other makers' is; 83 moulded or unlisted entries stay without one.
+- SUMITA's production frequency (A, B, C; 43 glasses) counts for *easier supply*, within SUMITA only, and "C" is a supply caution.
+- 545 of 2,983 lists of alternatives change order, 18 of them at the top; no material enters or leaves a list.
+- What OHARA and SCHOTT publish but the program does not store, and why, is in docs/VALIDATION.md section 19.
+- `merge_agf.py --only` can merge a single workbook without touching other rows.
+
 ### Optical polymers
 - Measured PMMA (two), polystyrene, polycarbonate and Zeonex E48R pages from refractiveindex.info, with dispersion (`scripts/merge_polymers.py`). The mirror's E48R is linked to the measured one.
 - No maker's polymer data is added: each maker's terms forbid reuse, are unclear or could not be read; see docs/VALIDATION.md section 18.

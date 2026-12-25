@@ -404,7 +404,7 @@ add a manufacturer without writing any Python. Release history is in
 | OHARA May-2026 `.agf` | 433 | Manufacturer, current |
 | HOYA July-2026 `.agf` (incl. obsolete) | 436 | Manufacturer, current; 1 mirror-only legacy glass kept as obsolete |
 | CDGM Sept-2026 `.agf` | 375 | Manufacturer, current; 23 mirror-only legacy glasses kept as obsolete |
-| SUMITA Aug-2026 `.agf` (incl. discontinued) | 433 | Manufacturer, current |
+| SUMITA Aug-2026 `.agf` (incl. discontinued) | 433 | Manufacturer, current; T_g of 124 glasses and production frequency of 43 from its Nov-2026 data workbook |
 | HIKARI June-2025 catalog workbook + Nikon 2019 `.agf` | 397 | 155 current HIKARI glasses (with thermal/mechanical data); 235 discontinued HIKARI and 7 Nikon NIFS/NICF from Nikon's 2019 Zemax data |
 | LZOS / Corning | 150 | nzhagen/zemaxglass mirror, vintage unknown (no public catalog found) — verify before design |
 | Vitron IG / NHG IRG2xx / Amorphous Materials AMTIR | 17 | Chalcogenide glasses, current, from the makers' own data sheets and NHG's workbook (2026-12-25) |
@@ -420,21 +420,22 @@ file distributes the same line, and the old mirror had most of them twice.
 Thermal and mechanical coverage (glasses with a value, from the makers' own
 Excel data workbooks):
 
-| Property | SCHOTT | OHARA | CDGM | HIKARI | HOYA |
-|---|---|---|---|---|---|
-| T_g | 156 | 161 | 347 | 155 | 238 |
-| Thermal conductivity | 147 | 161 | 157 | 155 | 238 |
-| Young's modulus | 155 | 161 | 336 | 155 | 224 |
-| Shear modulus | 0 | 161 | 335 | 155 | 224 |
-| Poisson's ratio | 155 | 161 | 327 | 155 | 224 |
-| Stress-optic coefficient | 154 | 161 | 296 | 155 | 201 |
-| Knoop hardness | 156 | 161 | 345 | 155 | 238 |
-| Specific heat | 147 | 0 | 157 | 155 | 238 |
-| Water / acid resistance, powder method | 33 / 32 | 161 / 161 | 347 / 347 | 155 / 155 | 238 / 0 |
+| Property | SCHOTT | OHARA | CDGM | HIKARI | HOYA | SUMITA |
+|---|---|---|---|---|---|---|
+| T_g | 156 | 161 | 347 | 155 | 238 | 124 |
+| Thermal conductivity | 147 | 161 | 157 | 155 | 238 | 0 |
+| Young's modulus | 155 | 161 | 336 | 155 | 224 | 0 |
+| Shear modulus | 0 | 161 | 335 | 155 | 224 | 0 |
+| Poisson's ratio | 155 | 161 | 327 | 155 | 224 | 0 |
+| Stress-optic coefficient | 154 | 161 | 296 | 155 | 201 | 0 |
+| Knoop hardness | 156 | 161 | 345 | 155 | 238 | 0 |
+| Specific heat | 147 | 0 | 157 | 155 | 238 | 0 |
+| Water / acid resistance, powder method | 33 / 32 | 161 / 161 | 347 / 347 | 155 / 155 | 238 / 0 | 0 |
 
 SCHOTT's workbook covers its 159 current preferred and inquiry glasses,
 OHARA's three workbooks (S, L and special-order) 161 glasses, CDGM's every
-glass in its current catalog, HOYA's 238 glasses. Units are confirmed from
+glass in its current catalog, HOYA's 238 glasses. Of SUMITA's workbook
+(124 glasses) only T_g and the production frequency are read. Units are confirmed from
 each workbook - its headers, SCHOTT's Description sheet, HOYA's data-sheet
 page, and E = 2G(1 + nu) on every CDGM, OHARA and HOYA row; CDGM's Knoop
 hardness is stored as printed, in 1e7 Pa. HOYA's site refused connections

@@ -84,8 +84,8 @@ glassmatch alternatives SCHOTT-BK7 --but easier-supply
 - Durability classes that get worse by a class or more are among the
   *trade-offs*, by kind of attack.
 - *Easier supply* is what the makers state, not stock or lead time: still made
-  against no longer made; CDGM's or HIKARI's melt frequency, each within that
-  maker; SCHOTT's or OHARA's glasses made on request against its preferred ones.
+  against no longer made; CDGM's, HIKARI's or SUMITA's melt frequency, each
+  within that maker; SCHOTT's or OHARA's glasses made on request against its preferred ones.
   For a glass that is still made, another maker's is therefore *unknown*.
 
 **When nothing is found.** If no material is inside the limits and known to meet
