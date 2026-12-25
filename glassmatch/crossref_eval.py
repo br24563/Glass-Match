@@ -266,12 +266,23 @@ def _finite(v) -> float:
     return float(v) if v is not None else float("nan")
 
 
+def wide_search(db, glass_id: str) -> alt.Alternatives:
+    """A search wide enough to score again with every setting, also for an
+    infrared material, whose own limits are wider than WIDE."""
+    wide = alt.find_alternatives(db, glass_id, limits=WIDE)
+    own = alt.default_limits(wide.triad, _finite(wide.original.get("v")))
+    need = {p: max(WIDE[p], own[p]) for p in alt.GATE if own[p] == own[p]}
+    if all(need[p] <= WIDE[p] for p in need):
+        return wide
+    return alt.find_alternatives(db, glass_id, limits=need)
+
+
 def try_settings(db, pairs: pd.DataFrame, settings: dict) -> dict:
     """{name: rows of evaluate()} for {name: {"limits": .., "weights": ..}},
     counting only what is inside the limits."""
     known = set(db.summary_frame()["glass_id"])
     ids = {*pairs["glass_id_a"].astype(str), *pairs["glass_id_b"].astype(str)}
-    wide = {g: alt.find_alternatives(db, g, limits=WIDE) for g in sorted(ids & known)}
+    wide = {g: wide_search(db, g) for g in sorted(ids & known)}
     return {name: evaluate(db, pairs, search=lambda g, s=s: rescore(
                 wide[g], s.get("limits", {}), s.get("weights", {})))
             for name, s in settings.items()}

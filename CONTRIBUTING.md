@@ -170,7 +170,8 @@ in this order: `python scripts/extract_schott_irg.py` (SCHOTT's IRG datasheet
 tables, only when those PDFs change; needs `pypdf`), `python scripts/merge_agf.py --all`, then
 `python scripts/merge_refractiveindex.py`, then `python scripts/merge_dndt.py`
 (the makers' measured dn/dT tables; check them with
-`python scripts/validate_dndt.py`). Each re-runs
+`python scripts/validate_dndt.py`), and last `python scripts/merge_chalcogenides.py`
+(data sheets of infrared glasses; needs `pypdf`). Each re-runs
 `scripts/verify_ir_dispersion.py`, which needs both the catalog rows and the
 refractiveindex.info reference pages. Both merges keep the CSVs sorted, so the
 diff shows only what actually changed.

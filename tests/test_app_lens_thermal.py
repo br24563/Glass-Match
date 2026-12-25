@@ -83,3 +83,17 @@ def test_lwir_band_mode():
         assert (mat(p["crown"]) != mat(p["flint"])).all()     # two materials
         assert not p["crown"].str.contains("-ray").any()
         assert not p["flint"].str.contains("-ray").any()
+
+
+def test_infrared_glass_shows_dn_dt_where_its_maker_states_it():
+    """No infrared glass has a value at a visible line, so Glass Detail
+    showed none at all."""
+    a = AppTest.from_file(APP_PATH, default_timeout=600)
+    a.run()
+    next(w for w in a.selectbox if w.label == "Glass").set_value("SCHOTT-IRG26").run()
+    assert not a.exception
+    df = next(d.value for d in a.dataframe
+              if "n(λ, T, p) (calculated)" in d.value.columns)
+    ten = df[df["λ (nm)"] == 10000.0].iloc[0]
+    assert ten["dn/dT abs +20/+40 °C (1e-6/K)"] == pytest.approx(32.1, abs=0.5)
+    assert "at 22 C" in ten["dn/dT from"]

@@ -104,11 +104,13 @@ def render(ctx):
                 "Nothing is extrapolated.")
     tab = db.spectral_nk_for(gid)
     if tab is not None and len(tab):
+        makers = tab["data_type"].astype(str).str.startswith("manufacturer").all()
         with st.expander(f"Tabulated optical constants ({len(tab)} samples, "
-                         "literature values)"):
+                         + ("the maker's values)" if makers else "literature values)")):
             st.dataframe(tab.head(400), width="stretch")
-            st.caption("Verbatim from the cited reference via refractiveindex.info "
-                       "(CC0 1.0). No smoothing or fitting applied.")
+            st.caption(("Verbatim from the maker's data sheet. " if makers else
+                        "Verbatim from the cited reference via refractiveindex.info "
+                        "(CC0 1.0). ") + "No smoothing or fitting applied.")
     if coef is not None:
         from glassmatch.importers.agf import is_dispersable_formula
         from glassmatch.spectra import describe_row
@@ -168,7 +170,12 @@ def _thermal_section(db, gid):
     extra = c4.number_input("Extra wavelength (nm)", 200.0, 20000.0, 1550.0,
                             key="th_wl")
     rows, reasons, notes = [], [], set()
-    for name, wl in LINES_NM + ((f"{extra:g} nm", extra),):
+    lines = LINES_NM + ((f"{extra:g} nm", extra),)
+    # Infrared glasses: the wavelengths at which the maker states a dn/dT.
+    lines += tuple((f"{w / 1000:g} µm", w)
+                   for w in thermal.stated_wavelengths_nm(db, gid, 1100.0)
+                   if abs(w - extra) > 0.5)
+    for name, wl in lines:
         r = thermal.index_at(db, gid, wl, t_c, p_pa, absolute=absolute)
         d = thermal.dn_dt(db, gid, wl, 20.0, 40.0, absolute=True)
         rows.append({"line": name, "λ (nm)": wl,
@@ -177,7 +184,8 @@ def _thermal_section(db, gid):
                      "Δn ×1e6": (None if r["n"] is None or r["n_catalog"] is None
                                  else (r["n"] - r["n_catalog"]) * 1e6),
                      "dn/dT abs +20/+40 °C (1e-6/K)": d["dn_dt"],
-                     "method": r["method"] or ""})
+                     "method": r["method"] or "",
+                     "dn/dT from": d["method"] or ""})
         if r["n"] is None and r["reason"]:
             reasons.append(f"{name}: {r['reason']}")
         notes.update(r["notes"] + d["notes"])
@@ -191,7 +199,8 @@ def _thermal_section(db, gid):
          "table) is shown. ")
         + "The SCHOTT dn/dT model is used only inside its stated validity "
           "(−100 … +140 °C, 365 … 1014 nm); elsewhere the maker's measured "
-          "dn/dT table, when it covers the span. Nothing is extrapolated - see "
+          "dn/dT table, when it covers the span, or its value stated at one "
+          "temperature, for spans inside −30 … +70 °C. Nothing is extrapolated - see "
           "docs/VALIDATION.md for how the model compares with the tables.")
     for n in sorted(notes):
         st.info(n)

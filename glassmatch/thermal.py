@@ -16,6 +16,9 @@ it in three steps, every one stated in the result:
         as constant inside each of the maker's temperature intervals and
         summed over them - only where the intervals cover T0 ... T without
         a gap, at a tabulated line or linearly between two.
+   dn/dT itself (dn_dt) is also taken from values a maker states at one
+   temperature (dn_dt_points.csv: SCHOTT IRG at 22 C, Vitron IG at 20 C),
+   inside -30 ... +70 C and named as such; n(T) is not built from them.
 3. n_rel(lambda, T, p) = n_abs(lambda, T) / n_air(lambda, T, p).
 
 Air: n_air(lambda, 15 C, p0) - 1 = 1e-8 [6432.8 + 2949810 l^2/(146 l^2 - 1)
@@ -276,17 +279,86 @@ def _material_dndt(db, glass_id: str, wavelength_nm: float, t1: float,
             f"{r['confirmed_by']}), {how}; point value at {r['temperature']}, "
             f"not a mean over {min(t1, t2):g} ... {max(t1, t2):g} C")
     if r["basis"] != basis:
-        n, _ = db.n_at(glass_id, wavelength_nm)
-        if n is None:
-            return None, (f"the value is {r['basis']} and there is no index at "
-                          f"{wavelength_nm:g} nm to convert it")
-        if basis == "relative":
-            v = relative_dndt(v, n, wl, t1, t2)
-        else:
-            a1, a2 = air_index(wl, t1, P0), air_index(wl, t2, P0)
-            v = ((n + v * 1e-6 * (t2 - t1)) * a2 - n * a1) / (t2 - t1) * 1e6
-        note += f"; calculated: converted to {basis} with the air model"
+        return _converted(db, glass_id, wavelength_nm, t1, t2, float(v), basis,
+                          note)
     return float(v), note
+
+
+def _converted(db, glass_id, wavelength_nm, t1, t2, v, basis, note):
+    """A dn/dT stated in the other basis, in `basis`: (value, note)."""
+    wl = wavelength_nm / 1000.0
+    n, _ = db.n_at(glass_id, wavelength_nm)
+    if n is None:
+        return None, (f"the value is not {basis} and there is no index at "
+                      f"{wavelength_nm:g} nm to convert it")
+    if basis == "relative":
+        v = relative_dndt(v, n, wl, t1, t2)
+    else:
+        a1, a2 = air_index(wl, t1, P0), air_index(wl, t2, P0)
+        v = ((n + v * 1e-6 * (t2 - t1)) * a2 - n * a1) / (t2 - t1) * 1e6
+    return float(v), note + f"; calculated: converted to {basis} with the air model"
+
+
+# ---------------------------------------------------------------------------
+# Values a maker states at one temperature (dn_dt_points.csv)
+
+def _points(db, glass_id: str):
+    """The glass's rows of dn_dt_points, by wavelength."""
+    p = db.dn_dt_points
+    if p is None or p.empty:
+        return []
+    return p[p["glass_id"] == str(glass_id)].sort_values(
+        "wavelength_um").to_dict("records")
+
+
+def _point_dndt(db, glass_id: str, wavelength_nm: float, t1: float, t2: float,
+                basis: str):
+    """(dn/dT, note) from values the maker states at one temperature: at
+    their wavelength, or linearly between two, and only for temperatures
+    inside -30 ... +70 C. (None, reason) otherwise."""
+    from glassmatch.material_properties import CTE_RANGE_C
+    rows = _points(db, glass_id)
+    if not rows:
+        return None, None
+    wl = wavelength_nm / 1000.0
+    use = [r for r in rows if r["basis"] != "not stated"
+           and r["temperature_c"] == r["temperature_c"]]
+    if not use:
+        near = min(rows, key=lambda r: abs(r["wavelength_um"] - wl))
+        return None, (f"the maker states {near['dn_dt']:g}e-6/K at "
+                      f"{near['wavelength_um']:g} um, but not whether it is absolute "
+                      "or relative, nor at which temperature: shown, not used")
+    lo, hi = CTE_RANGE_C
+    if not (lo <= min(t1, t2) and max(t1, t2) <= hi):
+        return None, (f"the maker's dn/dT is stated at {use[0]['temperature_c']:g} C "
+                      f"and only used inside {lo:g} ... {hi:g} C")
+    below = [r for r in use if r["wavelength_um"] <= wl + LINE_TOL_UM]
+    above = [r for r in use if r["wavelength_um"] >= wl - LINE_TOL_UM]
+    if not below or not above:
+        return None, (f"{wavelength_nm:g} nm is outside the maker's stated "
+                      f"{use[0]['wavelength_um']:g} ... {use[-1]['wavelength_um']:g} um")
+    a, b = below[-1], above[0]
+    if a is b or abs(a["wavelength_um"] - wl) <= LINE_TOL_UM:
+        v, how = a["dn_dt"], f"stated at {a['wavelength_um']:g} um"
+    else:
+        f = (wl - a["wavelength_um"]) / (b["wavelength_um"] - a["wavelength_um"])
+        v = a["dn_dt"] + f * (b["dn_dt"] - a["dn_dt"])
+        how = (f"interpolated between {a['wavelength_um']:g} and "
+               f"{b['wavelength_um']:g} um")
+    note = (f"the maker's {a['basis']} dn/dT ({a['source_id']}), {how}; value at "
+            f"{a['temperature_c']:g} C, not a mean over "
+            f"{min(t1, t2):g} ... {max(t1, t2):g} C")
+    if a["basis"] != basis:
+        return _converted(db, glass_id, wavelength_nm, t1, t2, float(v), basis, note)
+    return float(v), note
+
+
+def stated_wavelengths_nm(db, glass_id: str, above_nm: float = 0.0) -> list:
+    """The wavelengths at which the maker states a dn/dT for this glass."""
+    tabs = _table(db, glass_id)
+    wls = {w for by_wl in tabs.values() for w in by_wl}
+    wls |= {r["wavelength_um"] for r in _points(db, glass_id)}
+    return sorted(w * 1000.0 for w in wls if w * 1000.0 > above_nm)
 
 
 # ---------------------------------------------------------------------------
@@ -429,7 +501,9 @@ def dn_dt(db, glass_id: str, wavelength_nm: float, t1_c: float, t2_c: float,
         else:
             note = _join(note, note2)
     if d is None:
-        v, note3 = _material_dndt(db, gid, float(wavelength_nm), t1, t2, basis)
+        v, note3 = _point_dndt(db, gid, float(wavelength_nm), t1, t2, basis)
+        if v is None and note3 is None:
+            v, note3 = _material_dndt(db, gid, float(wavelength_nm), t1, t2, basis)
         if v is not None:
             out["dn_dt"], out["method"] = v, note3
             return out

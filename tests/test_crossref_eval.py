@@ -178,6 +178,14 @@ def test_rescoring_a_wide_search_is_the_search_itself(monkeypatch, limits, weigh
     assert got.limits == want.limits
 
 
+def test_rescoring_covers_the_wider_limits_of_infrared_materials():
+    db = load_default_database()
+    want = alt.find_alternatives(db, "VITRON-IG5")
+    inside = want.table[want.table["within_limits"]]["glass_id"].tolist()
+    got = cx.rescore(cx.wide_search(db, "VITRON-IG5"), {}, {})
+    assert want.triad is not None and got.table["glass_id"].tolist() == inside
+
+
 def test_weights_can_change_which_glass_comes_first():
     """C-HEAVY is nearest in n and V, and far off in density."""
     wide = alt.find_alternatives(_db(), "A-1")

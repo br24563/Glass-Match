@@ -2,20 +2,24 @@
   "data_version": "2026.12.25",
   "files": {
     "dn_dt_measured.csv": {
-      "rows": 116668,
-      "sha256": "7a9d45afc38a13ea75b79817e91402191d35e16b57437c016ac0063978c4473e"
+      "rows": 116719,
+      "sha256": "4a1fc7e395f4f5f6ead7681f319f671f3ef324c63a74ce7a33f0fff71e9ef9c5"
+    },
+    "dn_dt_points.csv": {
+      "rows": 118,
+      "sha256": "f6ca2b628c1fb9f1e36b6d782f8784f4692cc9522fd274eb542aa3504ca766fd"
     },
     "equivalents.csv": {
-      "rows": 1252,
-      "sha256": "75d97322ba836512236b6c678237ace1155539ef500c1e45108e3af4a43b58e9"
+      "rows": 1253,
+      "sha256": "75cd22525d96d33a1fd0eaf393f5c488c94834c51bd0e9076d1f5eb907853e44"
     },
     "glasses.csv": {
-      "rows": 2959,
-      "sha256": "f120d4df32354b9f0978a61af75ca09651efb1eaea74ffd40fe8f12fa4a32cb7"
+      "rows": 2978,
+      "sha256": "3d8560cb3ea43a3dd3fb928c611f09be6076112754eac89b4c68b8b1222645ca"
     },
     "manufacturers.csv": {
-      "rows": 18,
-      "sha256": "7d488df8a1ed7f8cffd883df33507d7f02a4f9e62821fea6aa687c732c7cf29d"
+      "rows": 21,
+      "sha256": "f32378df1b8cbf254c1aaec8921dfc8bfe1a13c6c013ff99ab29dfadb4c8d3de"
     },
     "material_properties.csv": {
       "rows": 88,
@@ -26,24 +30,24 @@
       "sha256": "27c70fb7066d0a388a6b7959676067f892e8b28ee48888960710c2bb687593e2"
     },
     "properties.csv": {
-      "rows": 61337,
-      "sha256": "3c1f370415bfd9c20032a400e12f389652ff60c896ad572adc6474974f61e82f"
+      "rows": 61506,
+      "sha256": "bde45f4ee78a2b7f509a8666a3d10f1b107d14aac10d6398ab59aeb0a10fcb4d"
     },
     "sellmeier.csv": {
-      "rows": 2811,
-      "sha256": "d34e5b97e74f4698547c7b9c090f87448090a9a0a1585c418832a1f8aa00dbdb"
+      "rows": 2827,
+      "sha256": "15a685ea8a33b065c538255aacb027e22218d4410ce101cfd37ed55c54cf6785"
     },
     "sources.csv": {
-      "rows": 404,
-      "sha256": "a7eab1846cc1f9d326383d41efe72e48fc65b5e292b390a05afc51948827b839"
+      "rows": 411,
+      "sha256": "936ef237a41a2fcf8a865bf41ba5684a7704a4f8b5f3c31b1117c29018fba213"
     },
     "spectral_nk.csv": {
-      "rows": 143181,
-      "sha256": "26118990a2df9ee4fc19455eeba5995273abf0d9e42353520afc1fba11747bba"
+      "rows": 143219,
+      "sha256": "a4bc89ba59d056e7628aebc992a1b210038013be727f28e38cfd604058d210d3"
     },
     "transmission.csv": {
-      "rows": 66636,
-      "sha256": "1fa63ce0b3bc311ebacc056db3be7e5dc047afab62837129df0db8a9f40e1cde"
+      "rows": 66876,
+      "sha256": "5d96869048fbe73c21fb14e989efb1212893169c40db3614151aa52f5f23f06a"
     },
     "transmission_conflicts.csv": {
       "rows": 59,
@@ -56,10 +60,10 @@
   },
   "package_version": "0.10.0",
   "summary": {
-    "manufacturers": 18,
-    "materials": 2959,
+    "manufacturers": 21,
+    "materials": 2978,
     "obsolete": 1202,
-    "sources": 404,
-    "verified_dispersion_fits": 2789
+    "sources": 411,
+    "verified_dispersion_fits": 2806
   }
 }

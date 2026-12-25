@@ -257,7 +257,12 @@ def test_workbook_rows_are_sourced_manufacturer_rows(shipped):
     assert set(nv["glass_id"]) == {"CDGM-H-TK9", "HOYA-MC-TAF115",
                                    "HOYA-MC-FAD61"}
     assert nv["notes"].str.contains("the .agf NM record gives", regex=False).all()
-    assert not x["property"].isin(["density", "cte"]).any()
+    assert not (x["property"] == "density").any()
+    # CTE comes from the .agf; the workbook gives it only for the three
+    # infrared glasses whose .agf has none, over the range it states.
+    cte = x[x["property"] == "cte"]
+    assert set(cte["glass_id"]) == {"CDGM-HWS8", "CDGM-HWS9", "CDGM-HWS27"}
+    assert cte["notes"].str.contains("20 ... 120 C", regex=False).all()
     makers = set(x["glass_id"].str.split("-").str[0])
     assert makers == {"SCHOTT", "OHARA", "CDGM", "HOYA"}
     for maker, n in (("SCHOTT", 150), ("OHARA", 150), ("CDGM", 300),

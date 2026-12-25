@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 Open-source optical glass selection, comparison, and material database.
-**2,959 materials · 18 source collections · 372 traceable sources** · data
+**2,978 materials · 21 source collections · 411 traceable sources** · data
 version pinned by [`MANIFEST.json`](data/normalized/MANIFEST.json) ·
 [how the data is validated](docs/VALIDATION.md) — search,
 rank, compare, and inspect provenance for oxide glasses, crystals, IR
@@ -157,7 +157,7 @@ materials, polymers, and moldables.
   crystal fits only where a Zemax formula is the identical expression
   (the others are listed as skipped). Re-importing the file reproduces
   n(λ), n_d, V_d, CTE, TD and every transmission sample exactly; for the
-  whole database that is 2,749 of 2,959 materials.
+  whole database that is 2,766 of 2,978 materials.
 ## Installation
 
 **Easiest (Windows):** double-click `start.bat`. First run creates an isolated
@@ -373,7 +373,11 @@ program, not a design.
   catalog's own availability class; see "Availability" below); both default
   safely on legacy files.
 - `spectral_nk.csv` holds tabulated optical constants (wavelength, n, k) for
-  crystal pages, verbatim with a per-row `source_id`.
+  crystal pages, and for infrared glasses whose maker gives a table but no
+  formula that reproduces it, verbatim with a per-row `source_id`.
+- `dn_dt_measured.csv` holds makers' dn/dT per temperature interval;
+  `dn_dt_points.csv` dn/dT stated at one temperature (used inside −30/+70 °C
+  and named so) or without a basis (`not stated`: shown, never used).
 - Dispersion rows (`sellmeier.csv`) keep the coefficients verbatim in
   `coefficients` with the equation they belong to in `zemax_formula` or
   `rii_formula`; the `B*`/`C*` columns are filled only for pure Sellmeier
@@ -396,16 +400,17 @@ add a manufacturer without writing any Python. Release history is in
 
 | Maker file | Glasses | Notes |
 |---|---|---|
-| SCHOTT June-2025 `.agf` + IRG infrared `.agf` (July 2018) | 372 | Manufacturer, current (re-checked 2026-10-20: unchanged); 6 IRG chalcogenide glasses with 10 mm transmission, fits checked against SCHOTT's IRG datasheets |
+| SCHOTT June-2025 `.agf` + IRG infrared `.agf` (July 2018) | 372 | Manufacturer, current (re-checked 2026-10-20: unchanged); 6 IRG chalcogenide glasses with 10 mm transmission, fits, dn/dT at 22 °C, T_g, CTE and hardness from SCHOTT's IRG datasheets |
 | OHARA May-2026 `.agf` | 433 | Manufacturer, current |
 | HOYA July-2026 `.agf` (incl. obsolete) | 436 | Manufacturer, current; 1 mirror-only legacy glass kept as obsolete |
 | CDGM Sept-2026 `.agf` | 375 | Manufacturer, current; 23 mirror-only legacy glasses kept as obsolete |
 | SUMITA Aug-2026 `.agf` (incl. discontinued) | 433 | Manufacturer, current |
 | HIKARI June-2025 catalog workbook + Nikon 2019 `.agf` | 397 | 155 current HIKARI glasses (with thermal/mechanical data); 235 discontinued HIKARI and 7 Nikon NIFS/NICF from Nikon's 2019 Zemax data |
 | LZOS / Corning | 150 | nzhagen/zemaxglass mirror, vintage unknown (no public catalog found) — verify before design |
-| IR (generic/LightPath/Umicore) | 61 | Chalcogenide + crystal entries; IR mode applies |
+| Vitron IG / NHG IRG2xx / Amorphous Materials AMTIR | 17 | Chalcogenide glasses, current, from the makers' own data sheets and NHG's workbook (2026-12-25) |
+| IR (generic/LightPath/Umicore) | 63 | LightPath BD-2 and BD6 from LightPath's data sheets; the other 61 from the nzhagen/zemaxglass mirror, hidden by default: chalcogenides, crystals and IR oxide glasses. IR mode applies |
 | Polymers (Zeon/Arton/Topas/Archer) + RPO moldables | 70 | Polymer/moldable classes |
-| **Total** | **2,959** | 2,789 verified dispersion curves · 22 archived non-dispersable · 148 with no curve · 232 CC0 crystal pages · 67k transmission rows · 143k tabulated n/k samples |
+| **Total** | **2,978** | 2,806 verified dispersion curves · 21 archived non-dispersable · 151 with no curve · 232 CC0 crystal pages · 67k transmission rows · 143k tabulated n/k samples |
 
 1,202 glasses are marked obsolete, from each catalog's own status field (or,
 for HIKARI, absence from the current catalog); the whole-database browse view hides

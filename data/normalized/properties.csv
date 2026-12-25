@@ -1,4 +1,16 @@
 glass_id,property,value,unit,reference_wavelength_nm,data_type,source_id,notes
+AMI-AMTIR-1,cte,12.5,1e-6/K,,manufacturer,AMI-AMTIR-1-DATASHEET-2024-11,"CTE, stated for 25 ... 150 C (not -30/+70 C)."
+AMI-AMTIR-1,density,4.43,g/cm3,,manufacturer,AMI-AMTIR-1-DATASHEET-2024-11,Density.
+AMI-AMTIR-1,shear_modulus,8.7,GPa,,manufacturer,AMI-AMTIR-1-DATASHEET-2024-11,Shear modulus.
+AMI-AMTIR-1,specific_heat,0.3,J/(g K),,manufacturer,AMI-AMTIR-1-DATASHEET-2024-11,Specific heat.
+AMI-AMTIR-1,tg,353,C,,manufacturer,AMI-AMTIR-1-DATASHEET-2024-11,'Glass Transition Temperature'; from the dilatometer curve.
+AMI-AMTIR-1,thermal_conductivity,0.25,W/(m K),,manufacturer,AMI-AMTIR-1-DATASHEET-2024-11,Thermal conductivity.
+AMI-AMTIR-1,youngs_modulus,21.2,GPa,,manufacturer,AMI-AMTIR-1-DATASHEET-2024-11,Young's modulus.
+AMI-AMTIR-8,cte,24.4,1e-6/K,,manufacturer,AMI-AMTIR-8-DATASHEET-2024-10,"CTE, stated for 25 ... 100 C (not -30/+70 C)."
+AMI-AMTIR-8,density,4.53,g/cm3,,manufacturer,AMI-AMTIR-8-DATASHEET-2024-10,Density.
+AMI-AMTIR-8,shear_modulus,7.72,GPa,,manufacturer,AMI-AMTIR-8-DATASHEET-2024-10,Shear modulus.
+AMI-AMTIR-8,tg,135,C,,manufacturer,AMI-AMTIR-8-DATASHEET-2024-10,'Glass Transition Temperature'; from the dilatometer curve.
+AMI-AMTIR-8,youngs_modulus,19.8,GPa,,manufacturer,AMI-AMTIR-8-DATASHEET-2024-10,Young's modulus.
 ARCHER-K-VC79M,abbe_number_vd,57.60776,,587.6,manufacturer,ARCHER-AGF-NZHAGEN-MIRROR,Vd from .agf NM record.
 ARCHER-K-VC79M,climate_resistance,2.0,class,,manufacturer,ARCHER-AGF-NZHAGEN-MIRROR,.agf OD record; class scale is the maker's own.
 ARCHER-K-VC79M,cte,9.6,1e-6/K,,manufacturer,ARCHER-AGF-NZHAGEN-MIRROR,.agf ED record (CTE -30/+70).
@@ -11234,6 +11246,7 @@ CDGM-HWS2,wl_max_um,14.0,um,,manufacturer,CDGM-AGF-2026-09,.agf LD upper wavelen
 CDGM-HWS2,wl_min_um,2.0,um,,manufacturer,CDGM-AGF-2026-09,.agf LD lower wavelength limit.
 CDGM-HWS2,yield_point,300.0,C,,manufacturer,CDGM-XLSX-2026-09,CDGM data workbook: sag temperature Ts.
 CDGM-HWS27,acid_resistance_powder,1.0,class,,manufacturer,CDGM-XLSX-2026-09,CDGM data workbook: acid resistance DA (powder method).
+CDGM-HWS27,cte,22.7,1e-6/K,,manufacturer,CDGM-XLSX-2026-09,"CDGM data workbook: CTE, stated for 20 ... 120 C (not -30/+70 C)."
 CDGM-HWS27,density,3.2,g/cm3,,manufacturer,CDGM-AGF-2026-09,.agf ED record (density).
 CDGM-HWS27,knoop_hardness,111.0,1e7 Pa,,manufacturer,CDGM-XLSX-2026-09,"CDGM data workbook: Knoop hardness HK, as printed in 1e7 Pa."
 CDGM-HWS27,relative_cost,139.2,,,manufacturer,CDGM-AGF-2026-09,.agf OD record (relative to N-BK7 / the maker's reference glass).
@@ -11359,6 +11372,7 @@ CDGM-HWS7,wl_min_um,2.0,um,,manufacturer,CDGM-AGF-2026-09,.agf LD lower waveleng
 CDGM-HWS7,yield_point,314.0,C,,manufacturer,CDGM-XLSX-2026-09,CDGM data workbook: sag temperature Ts.
 CDGM-HWS7,youngs_modulus,22.0,GPa,,manufacturer,CDGM-XLSX-2026-09,CDGM data workbook: Young's modulus (catalog 1e7 Pa).
 CDGM-HWS8,acid_resistance_powder,1.0,class,,manufacturer,CDGM-XLSX-2026-09,CDGM data workbook: acid resistance DA (powder method).
+CDGM-HWS8,cte,20.7,1e-6/K,,manufacturer,CDGM-XLSX-2026-09,"CDGM data workbook: CTE, stated for 20 ... 120 C (not -30/+70 C)."
 CDGM-HWS8,density,4.72,g/cm3,,manufacturer,CDGM-AGF-2026-09,.agf ED record (density).
 CDGM-HWS8,knoop_hardness,115.0,1e7 Pa,,manufacturer,CDGM-XLSX-2026-09,"CDGM data workbook: Knoop hardness HK, as printed in 1e7 Pa."
 CDGM-HWS8,relative_cost,100.0,,,manufacturer,CDGM-AGF-2026-09,.agf OD record (relative to N-BK7 / the maker's reference glass).
@@ -11377,6 +11391,7 @@ CDGM-HWS8,wl_min_um,2.0,um,,manufacturer,CDGM-AGF-2026-09,.agf LD lower waveleng
 CDGM-HWS8,yield_point,202.0,C,,manufacturer,CDGM-XLSX-2026-09,CDGM data workbook: sag temperature Ts.
 CDGM-HWS8,youngs_modulus,18.7,GPa,,manufacturer,CDGM-XLSX-2026-09,CDGM data workbook: Young's modulus (catalog 1e7 Pa).
 CDGM-HWS9,acid_resistance_powder,1.0,class,,manufacturer,CDGM-XLSX-2026-09,CDGM data workbook: acid resistance DA (powder method).
+CDGM-HWS9,cte,16.9,1e-6/K,,manufacturer,CDGM-XLSX-2026-09,"CDGM data workbook: CTE, stated for 20 ... 120 C (not -30/+70 C)."
 CDGM-HWS9,density,5.4,g/cm3,,manufacturer,CDGM-AGF-2026-09,.agf ED record (density).
 CDGM-HWS9,knoop_hardness,118.0,1e7 Pa,,manufacturer,CDGM-XLSX-2026-09,"CDGM data workbook: Knoop hardness HK, as printed in 1e7 Pa."
 CDGM-HWS9,relative_cost,388.6,,,manufacturer,CDGM-AGF-2026-09,.agf OD record (relative to N-BK7 / the maker's reference glass).
@@ -31217,6 +31232,11 @@ INFRARED-ZNS_VIS,td_T0,20.0,C,,manufacturer,INFRARED-AGF-NZHAGEN-MIRROR,.agf TD 
 INFRARED-ZNS_VIS,td_lambda_tk,0.0,um,,manufacturer,INFRARED-AGF-NZHAGEN-MIRROR,.agf TD record (thermal dn/dT model).
 INFRARED-ZNS_VIS,wl_max_um,1.1,um,,manufacturer,INFRARED-AGF-NZHAGEN-MIRROR,.agf LD upper wavelength limit.
 INFRARED-ZNS_VIS,wl_min_um,0.42,um,,manufacturer,INFRARED-AGF-NZHAGEN-MIRROR,.agf LD lower wavelength limit.
+LIGHTPATH-BD-2,cte,14,1e-6/K,,manufacturer,LIGHTPATH-BD-2-DATASHEET,CTE; temperature range not stated.
+LIGHTPATH-BD-2,density,4.67,g/cm3,,manufacturer,LIGHTPATH-BD-2-DATASHEET,"Density, after molding."
+LIGHTPATH-BD-2,knoop_hardness,150,HK,,manufacturer,LIGHTPATH-BD-2-DATASHEET,"Knoop hardness, after molding; load not stated."
+LIGHTPATH-BD-2,tg,278,C,,manufacturer,LIGHTPATH-BD-2-DATASHEET,'Tg'; method not stated.
+LIGHTPATH-BD-2,youngs_modulus,22.1,GPa,,manufacturer,LIGHTPATH-BD-2-DATASHEET,Young's modulus.
 LIGHTPATH-BD1,cte,13.0,1e-6/K,,manufacturer,LIGHTPATH-AGF-NZHAGEN-MIRROR,.agf ED record (CTE -30/+70).
 LIGHTPATH-BD1,density,4.4,g/cm3,,manufacturer,LIGHTPATH-AGF-NZHAGEN-MIRROR,.agf ED record (density).
 LIGHTPATH-BD1,td_D0,7.05e-05,1/K,,manufacturer,LIGHTPATH-AGF-NZHAGEN-MIRROR,.agf TD record (thermal dn/dT model).
@@ -31761,6 +31781,81 @@ LZOS-LZ_TK9,density,3.62,g/cm3,,manufacturer,LZOS-AGF-NZHAGEN-MIRROR,.agf ED rec
 LZOS-LZ_TK9,refractive_index_nd,1.617182,,587.6,manufacturer,LZOS-AGF-NZHAGEN-MIRROR,nd from .agf NM record.
 LZOS-LZ_TK9,wl_max_um,2.3254,um,,manufacturer,LZOS-AGF-NZHAGEN-MIRROR,.agf LD upper wavelength limit.
 LZOS-LZ_TK9,wl_min_um,0.365,um,,manufacturer,LZOS-AGF-NZHAGEN-MIRROR,.agf LD lower wavelength limit.
+NHG-IRG201,cte,12.3,1e-6/K,,manufacturer,NHG-XLSX-2026-08,"CTE, stated for -60 ... 120 C (not -30/+70 C)."
+NHG-IRG201,density,4.42,g/cm3,,manufacturer,NHG-XLSX-2026-08,Density.
+NHG-IRG201,knoop_hardness,150,1e7 Pa,,manufacturer,NHG-XLSX-2026-08,Knoop hardness HK.
+NHG-IRG201,poisson_ratio,0.331,,,manufacturer,NHG-XLSX-2026-08,Poisson's ratio.
+NHG-IRG201,shear_modulus,8.3,GPa,,manufacturer,NHG-XLSX-2026-08,Shear modulus.
+NHG-IRG201,tg,369,C,,manufacturer,NHG-XLSX-2026-08,'Tg'; method not stated.
+NHG-IRG201,yield_point,409,C,,manufacturer,NHG-XLSX-2026-08,Sag temperature Ts.
+NHG-IRG201,youngs_modulus,22,GPa,,manufacturer,NHG-XLSX-2026-08,Young's modulus.
+NHG-IRG202,cte,16.4,1e-6/K,,manufacturer,NHG-XLSX-2026-08,"CTE, stated for -60 ... 120 C (not -30/+70 C)."
+NHG-IRG202,density,4.41,g/cm3,,manufacturer,NHG-XLSX-2026-08,Density.
+NHG-IRG202,knoop_hardness,152,1e7 Pa,,manufacturer,NHG-XLSX-2026-08,Knoop hardness HK.
+NHG-IRG202,poisson_ratio,0.367,,,manufacturer,NHG-XLSX-2026-08,Poisson's ratio.
+NHG-IRG202,shear_modulus,6.8,GPa,,manufacturer,NHG-XLSX-2026-08,Shear modulus.
+NHG-IRG202,tg,292,C,,manufacturer,NHG-XLSX-2026-08,'Tg'; method not stated.
+NHG-IRG202,yield_point,347,C,,manufacturer,NHG-XLSX-2026-08,Sag temperature Ts.
+NHG-IRG202,youngs_modulus,18.6,GPa,,manufacturer,NHG-XLSX-2026-08,Young's modulus.
+NHG-IRG203,cte,16.2,1e-6/K,,manufacturer,NHG-XLSX-2026-08,"CTE, stated for -60 ... 120 C (not -30/+70 C)."
+NHG-IRG203,density,4.71,g/cm3,,manufacturer,NHG-XLSX-2026-08,Density.
+NHG-IRG203,knoop_hardness,137,1e7 Pa,,manufacturer,NHG-XLSX-2026-08,Knoop hardness HK.
+NHG-IRG203,poisson_ratio,0.291,,,manufacturer,NHG-XLSX-2026-08,Poisson's ratio.
+NHG-IRG203,shear_modulus,7.7,GPa,,manufacturer,NHG-XLSX-2026-08,Shear modulus.
+NHG-IRG203,tg,266,C,,manufacturer,NHG-XLSX-2026-08,'Tg'; method not stated.
+NHG-IRG203,yield_point,301,C,,manufacturer,NHG-XLSX-2026-08,Sag temperature Ts.
+NHG-IRG203,youngs_modulus,19.8,GPa,,manufacturer,NHG-XLSX-2026-08,Young's modulus.
+NHG-IRG204,cte,20.9,1e-6/K,,manufacturer,NHG-XLSX-2026-08,"CTE, stated for -60 ... 120 C (not -30/+70 C)."
+NHG-IRG204,density,4.72,g/cm3,,manufacturer,NHG-XLSX-2026-08,Density.
+NHG-IRG204,knoop_hardness,115,1e7 Pa,,manufacturer,NHG-XLSX-2026-08,Knoop hardness HK.
+NHG-IRG204,poisson_ratio,0.366,,,manufacturer,NHG-XLSX-2026-08,Poisson's ratio.
+NHG-IRG204,shear_modulus,7.3,GPa,,manufacturer,NHG-XLSX-2026-08,Shear modulus.
+NHG-IRG204,tg,174,C,,manufacturer,NHG-XLSX-2026-08,'Tg'; method not stated.
+NHG-IRG204,yield_point,199,C,,manufacturer,NHG-XLSX-2026-08,Sag temperature Ts.
+NHG-IRG204,youngs_modulus,19.8,GPa,,manufacturer,NHG-XLSX-2026-08,Young's modulus.
+NHG-IRG205,cte,14,1e-6/K,,manufacturer,NHG-XLSX-2026-08,"CTE, stated for -60 ... 120 C (not -30/+70 C)."
+NHG-IRG205,density,4.68,g/cm3,,manufacturer,NHG-XLSX-2026-08,Density.
+NHG-IRG205,knoop_hardness,132,1e7 Pa,,manufacturer,NHG-XLSX-2026-08,Knoop hardness HK.
+NHG-IRG205,poisson_ratio,0.25,,,manufacturer,NHG-XLSX-2026-08,Poisson's ratio.
+NHG-IRG205,shear_modulus,8.5,GPa,,manufacturer,NHG-XLSX-2026-08,Shear modulus.
+NHG-IRG205,specific_heat,0.33,J/(g K),,manufacturer,NHG-XLSX-2026-08,Specific heat.
+NHG-IRG205,tg,282,C,,manufacturer,NHG-XLSX-2026-08,'Tg'; method not stated.
+NHG-IRG205,yield_point,314,C,,manufacturer,NHG-XLSX-2026-08,Sag temperature Ts.
+NHG-IRG205,youngs_modulus,21.3,GPa,,manufacturer,NHG-XLSX-2026-08,Young's modulus.
+NHG-IRG206,cte,20.6,1e-6/K,,manufacturer,NHG-XLSX-2026-08,"CTE, stated for -60 ... 120 C (not -30/+70 C)."
+NHG-IRG206,density,4.63,g/cm3,,manufacturer,NHG-XLSX-2026-08,Density.
+NHG-IRG206,knoop_hardness,118,1e7 Pa,,manufacturer,NHG-XLSX-2026-08,Knoop hardness HK.
+NHG-IRG206,poisson_ratio,0.331,,,manufacturer,NHG-XLSX-2026-08,Poisson's ratio.
+NHG-IRG206,shear_modulus,7,GPa,,manufacturer,NHG-XLSX-2026-08,Shear modulus.
+NHG-IRG206,specific_heat,0.24,J/(g K),,manufacturer,NHG-XLSX-2026-08,Specific heat.
+NHG-IRG206,tg,184,C,,manufacturer,NHG-XLSX-2026-08,'Tg'; method not stated.
+NHG-IRG206,yield_point,216,C,,manufacturer,NHG-XLSX-2026-08,Sag temperature Ts.
+NHG-IRG206,youngs_modulus,18.5,GPa,,manufacturer,NHG-XLSX-2026-08,Young's modulus.
+NHG-IRG207,cte,20.6,1e-6/K,,manufacturer,NHG-XLSX-2026-08,"CTE, stated for -60 ... 120 C (not -30/+70 C)."
+NHG-IRG207,density,4.49,g/cm3,,manufacturer,NHG-XLSX-2026-08,Density.
+NHG-IRG207,knoop_hardness,126,1e7 Pa,,manufacturer,NHG-XLSX-2026-08,Knoop hardness HK.
+NHG-IRG207,poisson_ratio,0.287,,,manufacturer,NHG-XLSX-2026-08,Poisson's ratio.
+NHG-IRG207,shear_modulus,6.1,GPa,,manufacturer,NHG-XLSX-2026-08,Shear modulus.
+NHG-IRG207,specific_heat,0.37,J/(g K),,manufacturer,NHG-XLSX-2026-08,Specific heat.
+NHG-IRG207,tg,228,C,,manufacturer,NHG-XLSX-2026-08,'Tg'; method not stated.
+NHG-IRG207,yield_point,281,C,,manufacturer,NHG-XLSX-2026-08,Sag temperature Ts.
+NHG-IRG207,youngs_modulus,15.6,GPa,,manufacturer,NHG-XLSX-2026-08,Young's modulus.
+NHG-IRG208,cte,21.8,1e-6/K,,manufacturer,NHG-XLSX-2026-08,"CTE, stated for -60 ... 120 C (not -30/+70 C)."
+NHG-IRG208,density,3.19,g/cm3,,manufacturer,NHG-XLSX-2026-08,Density.
+NHG-IRG208,knoop_hardness,112,1e7 Pa,,manufacturer,NHG-XLSX-2026-08,Knoop hardness HK.
+NHG-IRG208,poisson_ratio,0.3,,,manufacturer,NHG-XLSX-2026-08,Poisson's ratio.
+NHG-IRG208,shear_modulus,6.5,GPa,,manufacturer,NHG-XLSX-2026-08,Shear modulus.
+NHG-IRG208,tg,205,C,,manufacturer,NHG-XLSX-2026-08,'Tg'; method not stated.
+NHG-IRG208,yield_point,227,C,,manufacturer,NHG-XLSX-2026-08,Sag temperature Ts.
+NHG-IRG208,youngs_modulus,17.1,GPa,,manufacturer,NHG-XLSX-2026-08,Young's modulus.
+NHG-IRG209,cte,16.3,1e-6/K,,manufacturer,NHG-XLSX-2026-08,"CTE, stated for -60 ... 120 C (not -30/+70 C)."
+NHG-IRG209,density,5.31,g/cm3,,manufacturer,NHG-XLSX-2026-08,Density.
+NHG-IRG209,knoop_hardness,112,1e7 Pa,,manufacturer,NHG-XLSX-2026-08,Knoop hardness HK.
+NHG-IRG209,poisson_ratio,0.344,,,manufacturer,NHG-XLSX-2026-08,Poisson's ratio.
+NHG-IRG209,shear_modulus,8.1,GPa,,manufacturer,NHG-XLSX-2026-08,Shear modulus.
+NHG-IRG209,tg,190,C,,manufacturer,NHG-XLSX-2026-08,'Tg'; method not stated.
+NHG-IRG209,yield_point,210,C,,manufacturer,NHG-XLSX-2026-08,Sag temperature Ts.
+NHG-IRG209,youngs_modulus,21.8,GPa,,manufacturer,NHG-XLSX-2026-08,Young's modulus.
 NIKON-NICF-A,abbe_number_vd,95.260792,,587.6,manufacturer,NIKON-HIKARI-AGF-2019-11,Vd from .agf NM record.
 NIKON-NICF-A,acid_resistance,4.5,class,,manufacturer,NIKON-HIKARI-AGF-2019-11,.agf OD record; class scale is the maker's own.
 NIKON-NICF-A,alkali_resistance,2.3,class,,manufacturer,NIKON-HIKARI-AGF-2019-11,.agf OD record; class scale is the maker's own.
@@ -46208,8 +46303,11 @@ SCHOTT-FN11,td_T0,20.0,C,,manufacturer,SCHOTT-AGF-2025-06,.agf TD record (therma
 SCHOTT-FN11,td_lambda_tk,0.267,um,,manufacturer,SCHOTT-AGF-2025-06,.agf TD record (thermal dn/dT model).
 SCHOTT-FN11,wl_max_um,2.325,um,,manufacturer,SCHOTT-AGF-2025-06,.agf LD upper wavelength limit.
 SCHOTT-FN11,wl_min_um,0.334,um,,manufacturer,SCHOTT-AGF-2025-06,.agf LD lower wavelength limit.
-SCHOTT-IRG22,cte,12.5,1e-6/K,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf ED record (CTE -30/+70).
+SCHOTT-IRG22,cte,12.5,1e-6/K,,manufacturer,SCHOTT-IRG-DATASHEETS-2018,"CTE, stated for 20 ... 100 C (not -30/+70 C)."
 SCHOTT-IRG22,density,4.41,g/cm3,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf ED record (density).
+SCHOTT-IRG22,knoop_hardness,141,1e7 Pa,,manufacturer,SCHOTT-IRG-DATASHEETS-2018,"Knoop hardness, printed in GPa; load not stated."
+SCHOTT-IRG22,shear_modulus,8.9,GPa,,manufacturer,SCHOTT-IRG-DATASHEETS-2018,Shear modulus.
+SCHOTT-IRG22,specific_heat,0.33,J/(g K),,manufacturer,SCHOTT-IRG-DATASHEETS-2018,Specific heat.
 SCHOTT-IRG22,td_D0,6.41e-05,1/K,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf TD record (thermal dn/dT model).
 SCHOTT-IRG22,td_D1,0.0,1/K^2,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf TD record (thermal dn/dT model).
 SCHOTT-IRG22,td_D2,0.0,1/K^3,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf TD record (thermal dn/dT model).
@@ -46217,8 +46315,11 @@ SCHOTT-IRG22,td_E0,1.68e-07,um^2/K,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf TD 
 SCHOTT-IRG22,td_E1,0.0,um^2/K^2,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf TD record (thermal dn/dT model).
 SCHOTT-IRG22,td_T0,22.0,C,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf TD record (thermal dn/dT model).
 SCHOTT-IRG22,td_lambda_tk,0.996,um,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf TD record (thermal dn/dT model).
+SCHOTT-IRG22,tg,368,C,,manufacturer,SCHOTT-IRG-DATASHEETS-2018,'Transition Temperature'; method not stated.
+SCHOTT-IRG22,thermal_conductivity,0.24,W/(m K),,manufacturer,SCHOTT-IRG-DATASHEETS-2018,Thermal conductivity.
 SCHOTT-IRG22,wl_max_um,15.5,um,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf LD upper wavelength limit.
 SCHOTT-IRG22,wl_min_um,0.8,um,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf LD lower wavelength limit.
+SCHOTT-IRG22,youngs_modulus,21.5,GPa,,manufacturer,SCHOTT-IRG-DATASHEETS-2018,Young's modulus.
 SCHOTT-IRG23,cte,13.4,1e-6/K,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf ED record (CTE -30/+70).
 SCHOTT-IRG23,density,4.84,g/cm3,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf ED record (density).
 SCHOTT-IRG23,td_D0,8.44e-05,1/K,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf TD record (thermal dn/dT model).
@@ -46230,8 +46331,11 @@ SCHOTT-IRG23,td_T0,22.0,C,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf TD record (t
 SCHOTT-IRG23,td_lambda_tk,0.736,um,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf TD record (thermal dn/dT model).
 SCHOTT-IRG23,wl_max_um,15.5,um,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf LD upper wavelength limit.
 SCHOTT-IRG23,wl_min_um,1.5,um,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf LD lower wavelength limit.
-SCHOTT-IRG24,cte,20.0,1e-6/K,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf ED record (CTE -30/+70).
+SCHOTT-IRG24,cte,20,1e-6/K,,manufacturer,SCHOTT-IRG-DATASHEETS-2018,"CTE, stated for 20 ... 100 C (not -30/+70 C)."
 SCHOTT-IRG24,density,4.47,g/cm3,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf ED record (density).
+SCHOTT-IRG24,knoop_hardness,112,1e7 Pa,,manufacturer,SCHOTT-IRG-DATASHEETS-2018,"Knoop hardness, printed in GPa; load not stated."
+SCHOTT-IRG24,shear_modulus,8.5,GPa,,manufacturer,SCHOTT-IRG-DATASHEETS-2018,Shear modulus.
+SCHOTT-IRG24,specific_heat,0.37,J/(g K),,manufacturer,SCHOTT-IRG-DATASHEETS-2018,Specific heat.
 SCHOTT-IRG24,td_D0,1.8e-05,1/K,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf TD record (thermal dn/dT model).
 SCHOTT-IRG24,td_D1,0.0,1/K^2,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf TD record (thermal dn/dT model).
 SCHOTT-IRG24,td_D2,0.0,1/K^3,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf TD record (thermal dn/dT model).
@@ -46239,10 +46343,15 @@ SCHOTT-IRG24,td_E0,2.1e-05,um^2/K,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf TD r
 SCHOTT-IRG24,td_E1,0.0,um^2/K^2,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf TD record (thermal dn/dT model).
 SCHOTT-IRG24,td_T0,22.0,C,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf TD record (thermal dn/dT model).
 SCHOTT-IRG24,td_lambda_tk,0.00167,um,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf TD record (thermal dn/dT model).
+SCHOTT-IRG24,tg,225,C,,manufacturer,SCHOTT-IRG-DATASHEETS-2018,'Transition Temperature'; method not stated.
+SCHOTT-IRG24,thermal_conductivity,0.18,W/(m K),,manufacturer,SCHOTT-IRG-DATASHEETS-2018,Thermal conductivity.
 SCHOTT-IRG24,wl_max_um,15.5,um,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf LD upper wavelength limit.
 SCHOTT-IRG24,wl_min_um,0.8,um,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf LD lower wavelength limit.
-SCHOTT-IRG25,cte,14.0,1e-6/K,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf ED record (CTE -30/+70).
+SCHOTT-IRG24,youngs_modulus,20.5,GPa,,manufacturer,SCHOTT-IRG-DATASHEETS-2018,Young's modulus.
+SCHOTT-IRG25,cte,14,1e-6/K,,manufacturer,SCHOTT-IRG-DATASHEETS-2018,"CTE, stated for 20 ... 100 C (not -30/+70 C)."
 SCHOTT-IRG25,density,4.66,g/cm3,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf ED record (density).
+SCHOTT-IRG25,knoop_hardness,113,1e7 Pa,,manufacturer,SCHOTT-IRG-DATASHEETS-2018,"Knoop hardness, printed in GPa; load not stated."
+SCHOTT-IRG25,specific_heat,0.33,J/(g K),,manufacturer,SCHOTT-IRG-DATASHEETS-2018,Specific heat.
 SCHOTT-IRG25,td_D0,5.5e-05,1/K,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf TD record (thermal dn/dT model).
 SCHOTT-IRG25,td_D1,0.0,1/K^2,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf TD record (thermal dn/dT model).
 SCHOTT-IRG25,td_D2,0.0,1/K^3,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf TD record (thermal dn/dT model).
@@ -46250,10 +46359,15 @@ SCHOTT-IRG25,td_E0,1.21e-05,um^2/K,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf TD 
 SCHOTT-IRG25,td_E1,0.0,um^2/K^2,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf TD record (thermal dn/dT model).
 SCHOTT-IRG25,td_T0,22.0,C,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf TD record (thermal dn/dT model).
 SCHOTT-IRG25,td_lambda_tk,7.59e-05,um,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf TD record (thermal dn/dT model).
+SCHOTT-IRG25,tg,285,C,,manufacturer,SCHOTT-IRG-DATASHEETS-2018,'Transition Temperature'; method not stated.
+SCHOTT-IRG25,thermal_conductivity,0.25,W/(m K),,manufacturer,SCHOTT-IRG-DATASHEETS-2018,Thermal conductivity.
 SCHOTT-IRG25,wl_max_um,15.5,um,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf LD upper wavelength limit.
 SCHOTT-IRG25,wl_min_um,1.0,um,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf LD lower wavelength limit.
-SCHOTT-IRG26,cte,21.4,1e-6/K,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf ED record (CTE -30/+70).
+SCHOTT-IRG25,youngs_modulus,22.1,GPa,,manufacturer,SCHOTT-IRG-DATASHEETS-2018,Young's modulus.
+SCHOTT-IRG26,cte,21.4,1e-6/K,,manufacturer,SCHOTT-IRG-DATASHEETS-2018,"CTE, stated for 20 ... 100 C (not -30/+70 C)."
 SCHOTT-IRG26,density,4.63,g/cm3,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf ED record (density).
+SCHOTT-IRG26,knoop_hardness,104,1e7 Pa,,manufacturer,SCHOTT-IRG-DATASHEETS-2018,"Knoop hardness, printed in GPa; load not stated."
+SCHOTT-IRG26,specific_heat,0.36,J/(g K),,manufacturer,SCHOTT-IRG-DATASHEETS-2018,Specific heat.
 SCHOTT-IRG26,td_D0,2.63e-05,1/K,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf TD record (thermal dn/dT model).
 SCHOTT-IRG26,td_D1,0.0,1/K^2,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf TD record (thermal dn/dT model).
 SCHOTT-IRG26,td_D2,0.0,1/K^3,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf TD record (thermal dn/dT model).
@@ -46261,10 +46375,15 @@ SCHOTT-IRG26,td_E0,2.93e-05,um^2/K,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf TD 
 SCHOTT-IRG26,td_E1,0.0,um^2/K^2,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf TD record (thermal dn/dT model).
 SCHOTT-IRG26,td_T0,22.0,C,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf TD record (thermal dn/dT model).
 SCHOTT-IRG26,td_lambda_tk,0.315,um,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf TD record (thermal dn/dT model).
+SCHOTT-IRG26,tg,185,C,,manufacturer,SCHOTT-IRG-DATASHEETS-2018,'Transition Temperature'; method not stated.
+SCHOTT-IRG26,thermal_conductivity,0.24,W/(m K),,manufacturer,SCHOTT-IRG-DATASHEETS-2018,Thermal conductivity.
 SCHOTT-IRG26,wl_max_um,15.5,um,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf LD upper wavelength limit.
 SCHOTT-IRG26,wl_min_um,1.0,um,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf LD lower wavelength limit.
-SCHOTT-IRG27,cte,21.0,1e-6/K,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf ED record (CTE -30/+70).
+SCHOTT-IRG26,youngs_modulus,18.3,GPa,,manufacturer,SCHOTT-IRG-DATASHEETS-2018,Young's modulus.
+SCHOTT-IRG27,cte,22.5,1e-6/K,,manufacturer,SCHOTT-IRG-DATASHEETS-2018,"CTE, stated for 20 ... 100 C (not -30/+70 C). SCHOTT's July 2018 .agf gives 21."
 SCHOTT-IRG27,density,3.2,g/cm3,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf ED record (density).
+SCHOTT-IRG27,knoop_hardness,111,1e7 Pa,,manufacturer,SCHOTT-IRG-DATASHEETS-2018,"Knoop hardness, printed in GPa; load not stated."
+SCHOTT-IRG27,specific_heat,0.482,J/(g K),,manufacturer,SCHOTT-IRG-DATASHEETS-2018,Specific heat.
 SCHOTT-IRG27,td_D0,-3.89e-06,1/K,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf TD record (thermal dn/dT model).
 SCHOTT-IRG27,td_D1,0.0,1/K^2,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf TD record (thermal dn/dT model).
 SCHOTT-IRG27,td_D2,0.0,1/K^3,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf TD record (thermal dn/dT model).
@@ -46272,8 +46391,11 @@ SCHOTT-IRG27,td_E0,1.77e-05,um^2/K,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf TD 
 SCHOTT-IRG27,td_E1,0.0,um^2/K^2,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf TD record (thermal dn/dT model).
 SCHOTT-IRG27,td_T0,22.0,C,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf TD record (thermal dn/dT model).
 SCHOTT-IRG27,td_lambda_tk,0.246,um,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf TD record (thermal dn/dT model).
+SCHOTT-IRG27,tg,197,C,,manufacturer,SCHOTT-IRG-DATASHEETS-2018,'Transition Temperature'; method not stated.
+SCHOTT-IRG27,thermal_conductivity,0.33,W/(m K),,manufacturer,SCHOTT-IRG-DATASHEETS-2018,Thermal conductivity.
 SCHOTT-IRG27,wl_max_um,12.5,um,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf LD upper wavelength limit.
 SCHOTT-IRG27,wl_min_um,0.6,um,,manufacturer,SCHOTT-IRG-AGF-2018-07,.agf LD lower wavelength limit.
+SCHOTT-IRG27,youngs_modulus,16.77,GPa,,manufacturer,SCHOTT-IRG-DATASHEETS-2018,Young's modulus.
 SCHOTT-K10,abbe_number_vd,56.41,,587.6,manufacturer,SCHOTT-AGF-2025-06,Vd from .agf NM record.
 SCHOTT-K10,acid_resistance,1.0,class,,manufacturer,SCHOTT-AGF-2025-06,.agf OD record; class scale is the maker's own.
 SCHOTT-K10,alkali_resistance,1.0,class,,manufacturer,SCHOTT-AGF-2025-06,.agf OD record; class scale is the maker's own.
@@ -61318,6 +61440,53 @@ UMICORE-GASIR2,td_T0,20.0,C,,manufacturer,UMICORE-AGF-NZHAGEN-MIRROR,.agf TD rec
 UMICORE-GASIR2,td_lambda_tk,0.0,um,,manufacturer,UMICORE-AGF-NZHAGEN-MIRROR,.agf TD record (thermal dn/dT model).
 UMICORE-GASIR2,wl_max_um,14.0,um,,manufacturer,UMICORE-AGF-NZHAGEN-MIRROR,.agf LD upper wavelength limit.
 UMICORE-GASIR2,wl_min_um,2.0,um,,manufacturer,UMICORE-AGF-NZHAGEN-MIRROR,.agf LD lower wavelength limit.
+VITRON-IG2,cte,12.1,1e-6/K,,manufacturer,VITRON-IG-DATASHEETS-2020-10,"CTE, stated for 20 ... 100 C (not -30/+70 C)."
+VITRON-IG2,density,4.41,g/cm3,,manufacturer,VITRON-IG-DATASHEETS-2020-10,Density.
+VITRON-IG2,knoop_hardness,141,1e7 Pa,,manufacturer,VITRON-IG-DATASHEETS-2020-10,"Knoop hardness, printed in GPa; load not stated."
+VITRON-IG2,shear_modulus,8.9,GPa,,manufacturer,VITRON-IG-DATASHEETS-2020-10,Shear modulus.
+VITRON-IG2,specific_heat,0.33,J/(g K),,manufacturer,VITRON-IG-DATASHEETS-2020-10,Specific heat.
+VITRON-IG2,tg,368,C,,manufacturer,VITRON-IG-DATASHEETS-2020-10,'Transition Temperature'; method not stated.
+VITRON-IG2,thermal_conductivity,0.24,W/(m K),,manufacturer,VITRON-IG-DATASHEETS-2020-10,Thermal conductivity.
+VITRON-IG2,youngs_modulus,21.5,GPa,,manufacturer,VITRON-IG-DATASHEETS-2020-10,Young's modulus.
+VITRON-IG3,cte,13.4,1e-6/K,,manufacturer,VITRON-IG-DATASHEETS-2020-10,"CTE, stated for 20 ... 100 C (not -30/+70 C)."
+VITRON-IG3,density,4.84,g/cm3,,manufacturer,VITRON-IG-DATASHEETS-2020-10,Density.
+VITRON-IG3,knoop_hardness,136,1e7 Pa,,manufacturer,VITRON-IG-DATASHEETS-2020-10,"Knoop hardness, printed in GPa; load not stated."
+VITRON-IG3,shear_modulus,8.9,GPa,,manufacturer,VITRON-IG-DATASHEETS-2020-10,Shear modulus.
+VITRON-IG3,specific_heat,0.32,J/(g K),,manufacturer,VITRON-IG-DATASHEETS-2020-10,Specific heat.
+VITRON-IG3,tg,275,C,,manufacturer,VITRON-IG-DATASHEETS-2020-10,'Transition Temperature'; method not stated.
+VITRON-IG3,thermal_conductivity,0.22,W/(m K),,manufacturer,VITRON-IG-DATASHEETS-2020-10,Thermal conductivity.
+VITRON-IG3,youngs_modulus,22,GPa,,manufacturer,VITRON-IG-DATASHEETS-2020-10,Young's modulus.
+VITRON-IG4,cte,20.4,1e-6/K,,manufacturer,VITRON-IG-DATASHEETS-2020-10,"CTE, stated for 20 ... 100 C (not -30/+70 C)."
+VITRON-IG4,density,4.47,g/cm3,,manufacturer,VITRON-IG-DATASHEETS-2020-10,Density.
+VITRON-IG4,knoop_hardness,112,1e7 Pa,,manufacturer,VITRON-IG-DATASHEETS-2020-10,"Knoop hardness, printed in GPa; load not stated."
+VITRON-IG4,shear_modulus,8.5,GPa,,manufacturer,VITRON-IG-DATASHEETS-2020-10,Shear modulus.
+VITRON-IG4,specific_heat,0.37,J/(g K),,manufacturer,VITRON-IG-DATASHEETS-2020-10,Specific heat.
+VITRON-IG4,tg,225,C,,manufacturer,VITRON-IG-DATASHEETS-2020-10,'Transition Temperature'; method not stated.
+VITRON-IG4,thermal_conductivity,0.18,W/(m K),,manufacturer,VITRON-IG-DATASHEETS-2020-10,Thermal conductivity.
+VITRON-IG4,youngs_modulus,20.5,GPa,,manufacturer,VITRON-IG-DATASHEETS-2020-10,Young's modulus.
+VITRON-IG5,cte,14,1e-6/K,,manufacturer,VITRON-IG-DATASHEETS-2020-10,"CTE, stated for 20 ... 100 C (not -30/+70 C)."
+VITRON-IG5,density,4.66,g/cm3,,manufacturer,VITRON-IG-DATASHEETS-2020-10,Density.
+VITRON-IG5,knoop_hardness,113,1e7 Pa,,manufacturer,VITRON-IG-DATASHEETS-2020-10,"Knoop hardness, printed in GPa; load not stated."
+VITRON-IG5,shear_modulus,8.5,GPa,,manufacturer,VITRON-IG-DATASHEETS-2020-10,Shear modulus.
+VITRON-IG5,specific_heat,0.33,J/(g K),,manufacturer,VITRON-IG-DATASHEETS-2020-10,Specific heat.
+VITRON-IG5,tg,285,C,,manufacturer,VITRON-IG-DATASHEETS-2020-10,'Transition Temperature'; method not stated.
+VITRON-IG5,thermal_conductivity,0.25,W/(m K),,manufacturer,VITRON-IG-DATASHEETS-2020-10,Thermal conductivity.
+VITRON-IG5,youngs_modulus,22.1,GPa,,manufacturer,VITRON-IG-DATASHEETS-2020-10,Young's modulus.
+VITRON-IG6,cte,20.7,1e-6/K,,manufacturer,VITRON-IG-DATASHEETS-2020-10,"CTE, stated for 20 ... 100 C (not -30/+70 C)."
+VITRON-IG6,density,4.63,g/cm3,,manufacturer,VITRON-IG-DATASHEETS-2020-10,Density.
+VITRON-IG6,knoop_hardness,104,1e7 Pa,,manufacturer,VITRON-IG-DATASHEETS-2020-10,"Knoop hardness, printed in GPa; load not stated."
+VITRON-IG6,shear_modulus,8,GPa,,manufacturer,VITRON-IG-DATASHEETS-2020-10,Shear modulus.
+VITRON-IG6,specific_heat,0.36,J/(g K),,manufacturer,VITRON-IG-DATASHEETS-2020-10,Specific heat.
+VITRON-IG6,tg,185,C,,manufacturer,VITRON-IG-DATASHEETS-2020-10,'Transition Temperature'; method not stated.
+VITRON-IG6,thermal_conductivity,0.24,W/(m K),,manufacturer,VITRON-IG-DATASHEETS-2020-10,Thermal conductivity.
+VITRON-IG6,youngs_modulus,18.3,GPa,,manufacturer,VITRON-IG-DATASHEETS-2020-10,Young's modulus.
+VITRON-IG9,cte,22.3,1e-6/K,,manufacturer,VITRON-IG-DATASHEETS-2020-10,"CTE, stated for 20 ... 100 C (not -30/+70 C). Marked preliminary."
+VITRON-IG9,density,4.74,g/cm3,,manufacturer,VITRON-IG-DATASHEETS-2020-10,Density. Marked preliminary.
+VITRON-IG9,shear_modulus,7.3,GPa,,manufacturer,VITRON-IG-DATASHEETS-2020-10,Shear modulus. Marked preliminary.
+VITRON-IG9,specific_heat,0.48,J/(g K),,manufacturer,VITRON-IG-DATASHEETS-2020-10,Specific heat. Marked preliminary.
+VITRON-IG9,tg,189,C,,manufacturer,VITRON-IG-DATASHEETS-2020-10,'Transition Temperature'; method not stated. Marked preliminary.
+VITRON-IG9,thermal_conductivity,0.42,W/(m K),,manufacturer,VITRON-IG-DATASHEETS-2020-10,Thermal conductivity. Marked preliminary.
+VITRON-IG9,youngs_modulus,18.7,GPa,,manufacturer,VITRON-IG-DATASHEETS-2020-10,Young's modulus. Marked preliminary.
 ZEON-330R,abbe_number_vd,56.0,,587.6,manufacturer,ZEON-AGF-NZHAGEN-MIRROR,Vd from .agf NM record.
 ZEON-330R,density,0.95,g/cm3,,manufacturer,ZEON-AGF-NZHAGEN-MIRROR,.agf ED record (density).
 ZEON-330R,glass_code,509560,,,manufacturer,ZEON-AGF-NZHAGEN-MIRROR,glass code from .agf.
