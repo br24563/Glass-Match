@@ -126,6 +126,20 @@ the patch version, schema/format changes bump the minor version.
 
 ## [0.10.0] - 2026-12-23 (data version 2026.12.23)
 
+### Fixed
+- **A material was offered as an alternative to itself** when it is in the
+  database from two sources: germanium's first suggestion was the mirror's own
+  germanium. 117 originals were affected with mirrors included, 19 without; now
+  none. Which entries are one material is one table with the evidence for each
+  (`glassmatch/same_material.py`); no link rests on a close index.
+- With mirrors included, a material is listed once, by its verified entry: 284
+  lists showed one twice. Searches with one row per crystal do the same. Mirror
+  figures never pass into a verified entry.
+- Crystalline quartz and fused silica are two materials: quartz pages no longer
+  borrow fused silica's transmission.
+- "N more known only from mirrors" and "obsolete" count materials, not entries,
+  and none that is listed anyway.
+
 ### Fixed - December 2026 bug audit
 Each has a regression test in `tests/test_bug_audit.py`.
 - **Substitution candidates had the wrong sign on their differences.**

@@ -28,7 +28,8 @@ glassmatch info N-BK7 --maker SCHOTT          # every property with its source
 
 Glasses known only from a third-party mirror of unknown date (Corning, LZOS,
 RPO, several IR makers) are hidden by default: tick *Include unverified
-mirrors* or pass `--include-mirrors` to see them.
+mirrors* or pass `--include-mirrors` to see them. A material that is also there
+from a better source is listed once, from that source.
 
 ## 1b. Find an alternative to a material
 

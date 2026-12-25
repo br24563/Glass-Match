@@ -322,7 +322,7 @@ n(lambda, T), dn/dT and thermal focus shift at IR wavelengths, interpolated
 linearly between the tabulated lines and never outside the interval. SCHOTT's
 IRG datasheets give dn/dT only at 22 C - a point, not an interval - so the IRG
 glasses still give no n(T) at IR wavelengths rather than stretch it over a span.
-Their dn/dT itself is used inside -30...+70 C, named as a value at 22 C (§16).
+Their dn/dT itself is used inside -30...+70 C, named as a value at 22 C (§17).
 In band mode the pair finder's gamma uses that band-centre dn/dT and the
 catalog CTE; materials missing either are left out of the athermal ranking.
 
@@ -361,7 +361,7 @@ classified as a film rather than as bulk sapphire.
 **Still missing**: absorption data at 8–12 µm that can answer for the band,
 for the crystals Ge, ZnSe, ZnS, CdTe and the alkali halides (the chalcogenide
 glasses have manufacturer curves). Of the 230 current crystal entries, 20 have
-their own 8–12 µm transmission value at 10 mm and 95 have one once Find
+their own 8–12 µm transmission value at 10 mm and 91 have one once Find
 Alternatives shares it between the pages of one material: Si, diamond and,
 among these materials, ZnSe only (Querry's k), plus InP, YAG and fused silica,
 which come out opaque. A band value needs at least two samples spanning half of
@@ -843,7 +843,48 @@ each other, not equal. Price, "special" and "standard" are not used.
 
 *Pinned by* `tests/test_durability_supply.py`.
 
-## 16. Chalcogenide glasses from the makers' data sheets
+## 16. One material under several entries
+
+A material can be in the database from several sources. Find Alternatives never
+offers a material as an alternative to itself, and lists it once. Which entries
+are one material is decided in `glassmatch/same_material.py`, on what the
+entries state and never on a close index:
+
+1. literature pages of one compound (as before), except that crystalline quartz
+   is now apart from fused silica;
+2. one maker's entries under exactly one glass name (four obsolete HIKARI
+   glasses are listed twice in the 2019 file);
+3. 28 third-party mirror entries linked by hand, each with its evidence: 21 to
+   a crystal's literature pages, 2 to OHARA's and SUMITA's own glass (same name,
+   same dispersion coefficients), 1 to CDGM's by name, 4 to another mirror entry.
+
+Originals that were offered their own material, of 273 with another entry of it:
+
+| Search | Before: crystals | Before: glasses | After |
+|---|---|---|---|
+| default | 18 | 1 | 0 |
+| with obsolete | 18 | 11 | 0 |
+| with mirrors | 113 | 4 | 0 |
+| with mirrors and obsolete | 113 | 17 | 0 |
+
+No chalcogenide glass was affected: none is in the database twice. With mirrors,
+284 of the 2,959 lists showed one material twice; now none does. No other list
+changed, except those for the four quartz pages: the same materials, but
+transmission is no longer compared, as it had been fused silica's.
+
+Linking shares no values. Only literature pages answer for each other's missing
+transmission; a mirror entry neither gives nor takes one. Where a material has a
+verified entry in the list, that entry stands for it, with its own figures, and
+the mirror's is left out - unless only the mirror's are known to meet the goals.
+
+**Not linked**, because the data does not say it: zinc sulfide in the INFRARED
+mirror (`ZNS_BROAD`, `ZNS_IR`, `ZNS_VIS`, `CLEARTRAN`) and in the literature,
+whose forms differ and are mostly not stated, so ZnS can still be offered for
+ZnS; and moulded glasses (`..._MOLD`), a different index and so another form.
+
+*Pinned by* `tests/test_same_material.py`. The figures of §14 did not change.
+
+## 17. Chalcogenide glasses from the makers' data sheets
 
 `scripts/merge_chalcogenides.py` reads the sheets with
 `glassmatch/importers/chalcogenides.py`; nothing is typed in by hand.
@@ -898,7 +939,9 @@ PDF's text) and BD6's density, T_g, CTE and dn/dT (garbled in the text): read of
 page image they would be typed in from one source, which CONTRIBUTING.md forbids. Vitron, NHG, Amorphous
 Materials and LightPath state no terms of reuse; SCHOTT's disclaimer forbids
 copying for commercial purposes without permission. Each is quoted in
-`sources.csv`. The mirror entries of these makers are unchanged and stay hidden.
+`sources.csv`. The mirror entries of these makers are unchanged and stay hidden. Two of them,
+`INFRARED-AMTIR1` and `LIGHTPATH-BD2`, now repeat a maker's entry by name and are not
+linked to it in `same_material.py` (§16), so with mirrors shown both are listed.
 
 ## Not validated
 

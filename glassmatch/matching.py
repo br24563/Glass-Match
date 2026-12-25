@@ -149,7 +149,8 @@ def one_row_per_material(results: pd.DataFrame, material_of: dict) -> pd.DataFra
     Li, by Franta, by Shkondin ...): different numbers for one material, not
     different materials to choose between. `material_of` maps glass_id ->
     material key (glassmatch.band.material_keys); `results` must already be
-    in rank order. The kept row is the first of each material, and a
+    in rank order. The kept row is the first of each material - the first
+    that is not a third-party mirror's, if there is one - and a
     `measurements` column says how many rows it stands for - the others are
     one option away, never dropped silently. attrs are kept.
     """
@@ -157,6 +158,10 @@ def one_row_per_material(results: pd.DataFrame, material_of: dict) -> pd.DataFra
         return results.assign(measurements=pd.Series(dtype=int))
     key = results["glass_id"].map(lambda g: material_of.get(str(g), str(g)))
     first = ~key.duplicated()
+    if "data_tier" in results.columns:
+        verified = results["data_tier"] != "unverified_mirror"
+        first = (verified & ~key.where(verified).duplicated()) | (
+            first & ~key.isin(key[verified]))
     out = results[first].copy()
     out["measurements"] = key.map(key.value_counts())[first].astype(int)
     out = out.reset_index(drop=True)
