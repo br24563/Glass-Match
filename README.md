@@ -443,21 +443,23 @@ are disambiguated with status-flag suffixes — zero duplicate `glass_id`s.
 - Mirror `.agf` files (LZOS, Corning, IR and polymer makers, which publish no
   current catalog): `mirror-vintage-unknown; verify vs manufacturer catalog`.
 - Every glass value comes from a parsed catalog record. The one exception
-  is `material_properties.csv`: density, CTE and Knoop hardness of
-  crystals (which no parsable catalog gives), typed in from vendors'
-  published datasheets. Each value names its datasheet (URL, access date)
-  **and a second, separately fetched datasheet that states the same value**
-  - within 1 % for density, 5 % for CTE and hardness - with the vendor's
-  conditions (temperature, indenter). They carry their own data type,
-  `datasheet (transcribed)`, rank below every parsed value, and are attached
-  only to bulk, room-temperature literature pages of that material. A CTE
-  is the vendor's value at one temperature inside -30/+70 °C, never a
-  catalog mean, and is given only for cubic crystals; the lens thermal model
-  says so when it uses one. Values the two datasheets disagree on stay
-  missing (zinc sulphide's density, sapphire's hardness), as do materials
-  only one datasheet covers. `tests/test_material_properties.py` checks
-  every rule on the shipped file. The curated substitution pairs in
-  `equivalents.csv` cite the manufacturer catalogs as cross-references only.
+  is `material_properties.csv`: density, CTE, Knoop hardness and dn/dT of
+  crystals (which no parsable catalog gives), typed in from makers'
+  datasheets, NBS and NASA publications and published reviews. Each value
+  names its source **and a second one that states the same value** - within
+  1 % for density, 5 % for CTE and hardness, 5 % or 0.5e-6/K for dn/dT - with
+  the conditions. Sources whose terms forbid reproduction are not used for new
+  rows. They carry their own data type, `datasheet (transcribed)`, rank below
+  every parsed value, and are attached only to bulk, room-temperature
+  literature pages of that material. A CTE is the value at one temperature
+  inside -30/+70 °C, never a catalog mean, and is given only for cubic
+  crystals; the lens thermal model says so when it uses one. Where two good
+  sources disagree both values are shown as disputed and neither is scored or
+  filtered on. Of 230 current crystal entries, 72 have a density, 59 a CTE and
+  15 a Knoop hardness; dn/dT is stored for 9 materials.
+  `tests/test_material_properties.py` checks every rule on the shipped file.
+  The curated substitution pairs in `equivalents.csv` cite the manufacturer
+  catalogs as cross-references only.
 - No scraping behind access controls.
 
 **Crystals and tabulated optical constants are a different case.** The 199
