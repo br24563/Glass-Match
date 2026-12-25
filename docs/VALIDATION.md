@@ -354,13 +354,32 @@ crystalline mineral), MgO, Y₂O₃ - 33 pages, mostly index data. Also fixed: t
 Al₂O₃ "Querry" page is an "oxidized Al mirror" (a surface layer), now
 classified as a film rather than as bulk sapphire.
 
-**Still missing**: resolvable absorption data at 8–12 µm for the crystals
-Ge, ZnSe, ZnS, CdTe and the alkali halides (the chalcogenide glasses now have
-manufacturer curves from CDGM and SCHOTT). Their index data are verified, but a transmission
-search in the LWIR shows them only from the unverified IR mirror
-(*Include unverified mirrors*), so with defaults it returns the CDGM
-chalcogenides (manufacturer curves), As₂S₃ glass, Si, GaAs and CVD diamond
-(literature k).
+**Still missing**: absorption data at 8–12 µm that can answer for the band,
+for the crystals Ge, ZnSe, ZnS, CdTe and the alkali halides (the chalcogenide
+glasses have manufacturer curves). Of the 230 current crystal entries, 20 have
+their own 8–12 µm transmission value at 10 mm and 95 have one once Find
+Alternatives shares it between the pages of one material: Si, diamond and,
+among these materials, ZnSe only (Querry's k), plus InP, YAG and fused silica,
+which come out opaque. A band value needs at least two samples spanning half of
+it (2 µm); a value at one laser line is a point and is never spread over the
+band.
+
+Searched on 2026-12-25 and what came of it:
+
+| Searched | Found | Used |
+|---|---|---|
+| refractiveindex.info (catalog of that day) | no page of measured k at 8–12 µm for these materials beyond those already imported | - |
+| Querry's k (imported) | ZnSe 8×10⁻⁷-1.1×10⁻⁶; ZnS and KCl to 0.001; NaCl, CsBr, CsI "0.000" | ZnSe only, as before; the rest cannot resolve the absorption |
+| NBS laser-damage proceedings (SP 356, 372, 387, 414, 435, 462, 509, 541, 574, 697), text search | calorimetry at 10.6 and 9.27 µm, sample by sample | CVD ZnSe and CVD ZnS at 10.6 µm, two laboratories each: **disputed** points (0.0030 vs 0.0049 and 0.24 vs 0.35 cm⁻¹), shown in Glass Detail and `info` |
+| Same: CVD ZnS at 8, 9 and 10 µm (Klein et al., SP 541, from emittance: 0.043, 0.074, 0.11 cm⁻¹) | one source | **held out** by the two-source rule; it would give ZnS a band value |
+| Same: other single values | CVD ZnS at 9.27 µm (Klein); Ge 0.032 cm⁻¹ with no resistivity stated; NaCl single crystal and forged at 9.27 and 10.6 µm (Harshaw stock); CdTe about 0.003 cm⁻¹; KCl given as ranges or as one sample measured by several laboratories | not used |
+| Makers | maker figures seen are upper limits at 10.6 µm ("< 0.0005 cm⁻¹"), which are not values; Korth gives plotted curves only; Coherent, Crystran, TYDEX and Corning forbid or are excluded | not used; no curve was read off a plot |
+| NASA NTRS | nothing usable in the reports opened | - |
+| DTIC | the site was down for maintenance | not searched; water-clear ZnS (AD-B086681) and AD-A031948 are worth a later look |
+
+The spread between samples of a low-loss crystal is real (surface finish,
+impurities, growth run): two laboratories' CVD ZnSe differ by 60 %. The
+absorption points are pinned by `tests/test_absorption_points.py`.
 
 ## 10. Principle audit (2026-11-06)
 
@@ -400,8 +419,8 @@ cryogenic work for a later phase.
 The 232 literature pages give crystals an index and nothing else, so a
 crystal could not be filtered on density or CTE and the lens thermal model
 refused any design that used one. `material_properties.csv` holds 40 density,
-CTE and Knoop values for 20 materials, and 46 dn/dT values for 11. The rule is
-in CONTRIBUTING.md. 17 of the 40 come from TYDEX's material pages confirmed
+CTE and Knoop values for 20 materials, 46 dn/dT values for 11 and two
+absorption points (section 11). The rule is in CONTRIBUTING.md. 17 of the 40 come from TYDEX's material pages confirmed
 by Edmund Optics' IR materials table; the other 23 from Korth, NBS Technical
 Note 993, NBS Circular 539, NBS Scientific Paper 524 and Li's 1976 review of
 the alkali halides.
