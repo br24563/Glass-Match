@@ -455,11 +455,13 @@ are disambiguated with status-flag suffixes — zero duplicate `glass_id`s.
   rows. They carry their own data type, `datasheet (transcribed)`, rank below
   every parsed value, and are attached only to bulk, room-temperature
   literature pages of that material. A CTE is the value at one temperature
-  inside -30/+70 °C, never a catalog mean, and is given only for cubic
-  crystals; the lens thermal model says so when it uses one. Where two good
+  inside -30/+70 °C, never a catalog mean; the lens thermal model says so when
+  it uses one. For anisotropic crystals it is stored and shown per axis (dn/dT
+  per o or e ray) and never scored as an isotropic CTE. Where two good
   sources disagree both values are shown as disputed and neither is scored or
-  filtered on. Of 230 current crystal entries, 72 have a density, 59 a CTE and
-  15 a Knoop hardness; dn/dT is stored for 9 materials.
+  filtered on. Of 230 current crystal entries, 79 have a density, 56 a CTE and
+  14 a Knoop hardness; 12 more show CTE by axis; dn/dT is stored for 11
+  materials.
   `tests/test_material_properties.py` checks every rule on the shipped file.
   `equivalents.csv` holds 1,130 pairs from cross-reference tables of HIKARI,
   OHARA and CDGM. `relation` keeps what each states: a similar glass, a row in

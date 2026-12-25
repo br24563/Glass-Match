@@ -30,7 +30,13 @@ as source nor as confirmation; Crystran, TYDEX and Coherent are such sources.
 Two publications that copy one table are one source. A calculated X-ray
 density may confirm a measured one, is labelled as calculated, and never
 stands as the measured value. A CTE needs a stated temperature inside
--30 ... +70 °C, and none is given for a birefringent crystal. A dn/dT row
+-30 ... +70 °C. A CTE, hardness or dn/dT of an anisotropic crystal states its
+axis in `axis` (CTE `parallel c` / `perpendicular c`; dn/dT `o` / `e`;
+`average` or `not stated` otherwise): it is shown with that axis and is never
+the isotropic value that is scored. Mohs is not Knoop. Fused silica and
+crystal quartz are separate materials (`Fused silica`, `Crystalline quartz`),
+assigned page by page in `SILICA_PAGES`; a page that states no form gets
+neither, and a thin-film page is listed in `NOT_BULK`. A dn/dT row
 states wavelength, temperature and basis (`not stated` if the source gives
 none) and is used only when all three are stated, with the temperature inside
 that range: at that wavelength, or linearly between two wavelengths of one

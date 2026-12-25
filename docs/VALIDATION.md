@@ -399,40 +399,66 @@ cryogenic work for a later phase.
 
 The 232 literature pages give crystals an index and nothing else, so a
 crystal could not be filtered on density or CTE and the lens thermal model
-refused any design that used one. `material_properties.csv` holds 34 density,
-CTE and Knoop values for 17 materials, and 41 dn/dT values for 9. The rule is
-in CONTRIBUTING.md. 17 of the 34 come from TYDEX's material pages confirmed
-by Edmund Optics' IR materials table; the other 17 from Korth, NBS Technical
-Note 993, NBS Circular 539 and Li's 1976 review of the alkali halides.
+refused any design that used one. `material_properties.csv` holds 40 density,
+CTE and Knoop values for 20 materials, and 46 dn/dT values for 11. The rule is
+in CONTRIBUTING.md. 17 of the 40 come from TYDEX's material pages confirmed
+by Edmund Optics' IR materials table; the other 23 from Korth, NBS Technical
+Note 993, NBS Circular 539, NBS Scientific Paper 524 and Li's 1976 review of
+the alkali halides.
 
 | Check | Rule | Result |
 |---|---|---|
-| Second source | `confirmed_value` within 1 % (density) / 5 % (CTE, Knoop) | 32 rows agree |
-| Disputed | the two sources differ | LiF density (2.63905 vs 2.601) and CTE (33.2 vs 37): shown, never used |
-| Not independent | one publication rests on the other | NBS drew its expansion table through its own data and handbook values, so a handbook quotation does not confirm it; Korth and the 1976 review print identical Knoop figures |
-| Calculated | X-ray density from the lattice constant | confirms a measured density in 7 rows; never the value itself |
-| Single source or none | only one permitted source | density and CTE of GaAs, CdTe, spinel, yttria, diamond, GaP, InP and YAG; CTE of MgO, AgBr and CsBr; no new Knoop |
-| Rejected by scope | CTE given as a 20-1000 °C mean; family mixes two materials | fused silica / crystal quartz (one `glass_family`) |
-| Rejected as anisotropic | CTE differs by axis | sapphire, quartz CTE |
+| Second source | `confirmed_value` within 1 % (density) / 5 % (CTE, Knoop) | 35 rows agree |
+| Disputed | the two sources differ | LiF density (2.63905 vs 2.601) and CTE (33.2 vs 37); MgF2 CTE on both axes (NBS 13.7 parallel, 8.48 perpendicular; Korth the other way round); fused silica CTE (0.45 vs 0.51): shown, never used |
+| Not independent | one publication rests on the other | NBS drew its expansion table through its own data and handbook values, so a handbook quotation does not confirm it; Korth and the 1976 review print identical Knoop figures; Korth's quartz CTE (7.97, 13.37) appears to be Sosman's, which NBS Circular 539 also quotes |
+| Calculated | X-ray density from the lattice constant | confirms a measured density in 9 rows; never the value itself |
+| Single source or none | only one permitted source | density and CTE of GaAs, CdTe, spinel, yttria, diamond, GaP, InP and YAG; CTE of MgO, AgBr and CsBr; sapphire CTE parallel to c and dn/dT; quartz CTE and dn/dT; fused silica density; LaF3 density and CTE; tellurium; no new Knoop |
+| Rejected by scope | CTE given as a 20-1000 °C mean | not used |
 
-Attached to 72 pages: bulk, not film, measured at 15-30 °C or at an
-unstated temperature; a CTE never to a single o- or e-ray page. A
-literature page that already has a value from any other source keeps it.
-A silicon singlet at 3-5 µm now gets a thermal focus shift (20 → 40 °C,
-aluminium mount), with a note that the CTE is a datasheet point value.
+**Axes.** Sapphire, MgF2, quartz, LaF3 and tellurium are anisotropic. Their
+CTE is stored parallel or perpendicular to c, their dn/dT for the o or e ray,
+and a hardness with the plane or direction the source states; density has no
+axis. An axis value is shown with its axis in Glass Detail and `info`, and is
+never the plain `cte` that search, filters, scoring and the lens thermal model
+read. An o value goes only to an o-ray page, an e value only to an e-ray page.
+A source that states an average or no axis is recorded so, and not scored.
+*Pinned by* `tests/test_axis_crystals.py`.
+
+**Silica.** One `glass_family` holds both fused silica and crystal quartz. They
+are told apart page by page from the page's own reference: AROSA, FRANTA
+(no suffix), MALITSON and POPOVA are fused or amorphous silica; GHOSH and
+RADHAKRISHNAN are quartz. Films, microspheres and pages that state no form get
+nothing. No maker's catalog value in this database is fused silica, and
+Corning's terms forbid reproducing its pages.
+
+Usable values reach 79 pages for density, 56 for CTE and 14 for Knoop: bulk,
+not film, measured at 15-30 °C or at an unstated temperature. Pages the
+reference shows to be thin films are excluded by id; before that rule, Ge,
+ZnSe and Si film pages had been given bulk crystal values. A literature page
+that already has a value from any other source keeps it. A silicon singlet at
+3-5 µm now gets a thermal focus shift (20 → 40 °C, aluminium mount), with a
+note that the CTE is a datasheet point value.
 *Pinned by* `tests/test_material_properties.py`.
 
 ### dn/dT and disputed values
 
-41 rows: BaF2, SrF2, CaF2, NaCl, KBr, KCl and LiF from NBS Technical Note 993
-against Li's reviews, Si and Ge from NASA's CHARMS measurements against Li.
-21 are disputed. The tolerance (5 % or 0.5e-6/K) takes the absolute floor from
-the model-versus-measurement check in `thermal.py`, because dn/dT passes
-through zero. TN 993 is recorded as absolute because it states that the
-measurement was made in helium at a few mm Hg. Li's Si and Ge tables do not
+46 rows: BaF2, SrF2, CaF2, NaCl, KBr, KCl and LiF from NBS Technical Note 993
+against Li's reviews, Si and Ge from NASA's CHARMS measurements against Li,
+MgF2 (o and e) from TN 993 against Li, and fused silica from Waxler and
+Cleek (NBS, 1973) against CHARMS. 25 are disputed, all four MgF2 rows among
+them: Li gives two measured wavelengths per ray (0.4047 and 0.7065 µm), so the
+confirming value is a straight line between them, and it is 0.6-0.9e-6/K above
+NBS. The tolerance (5 % or 0.5e-6/K) takes the absolute floor from the
+model-versus-measurement check in `thermal.py`, because dn/dT passes through
+zero. TN 993 is recorded as absolute because it states that the measurement
+was made in helium at a few mm Hg; the fused silica value because the index
+change comes from fringes in the plate itself (the paper does not say so;
+CHARMS, which does, gives 8.86 against its 8.7). Li's Si and Ge tables do not
 state air or vacuum, so they confirm only where both readings agree. A second
-reading of all 41 against the sources found one wrong confirming value (LiF
-at 3.39 µm), corrected.
+reading of the first 41 rows found one wrong confirming value (LiF at
+3.39 µm), corrected; a second reading of the 11 rows added for anisotropic
+materials and silica found no error in value, unit, axis, wavelength,
+temperature or sign.
 
 ## 13. Melt data
 
@@ -717,7 +743,7 @@ not regenerated. *Pinned by* `tests/test_crossref_eval.py`.
   and method.
 * Crystal density, CTE and hardness (§12) are vendor datasheet figures for
   the material in general - not for the sample a literature page measured,
-  and not for a particular vendor's grade or orientation.
+  and not for a particular vendor's grade, or orientation where none is stated.
 * Abrasion, grindability and chemical-resistance classes are each maker's own
   scale; GlassMatch shows them per glass and does not compare them across
   makers.
