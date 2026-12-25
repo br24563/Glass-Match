@@ -4,6 +4,7 @@ import pandas as pd
 import pytest
 
 from glassmatch import alternatives as alt
+from glassmatch import crossref
 from glassmatch import crossref_eval as cx
 from glassmatch.database import GlassDatabase, load_default_database
 
@@ -51,7 +52,8 @@ def _db(skip=(), pairs=(), glasses=GLASSES):
 
 def _pairs(*pairs):
     return pd.DataFrame([{"glass_id_a": a, "glass_id_b": b,
-                          "relation": "similar glass", "source_id": "S"}
+                          "relation": crossref.relation(crossref.SIMILAR, False),
+                          "source_id": "S"}
                          for a, b in pairs],
                         columns=["glass_id_a", "glass_id_b", "relation",
                                  "source_id"])
@@ -202,14 +204,17 @@ def test_settings_are_compared_with_the_same_figures_as_the_search():
 
 
 def test_chunks_give_the_same_rows_as_one_run():
-    """The script spreads the pairs over processes."""
-    pairs = _pairs(("A-1", "B-NEAR"), ("A-1", "C-NEXT"), ("C-LAST", "A-1"))
+    """The script spreads the pairs over processes, connected glasses
+    together, so that each glass is searched once."""
+    pairs = _pairs(("A-1", "B-NEAR"), ("C-LAST", "C-NEXT"), ("A-1", "B-FAR"))
     db = _db()
     whole = cx.evaluate(db, pairs)
-    parts = [cx.evaluate(db, c) for c in cx.chunks(pairs, 2)]
-    assert len(parts) == 2
-    pd.testing.assert_frame_equal(whole, pd.concat(parts, ignore_index=True))
-    assert len(cx.chunks(pairs, 10)) == 3
+    cut = cx.chunks(pairs, 2)
+    assert sorted(len(c) for c in cut) == [1, 2]
+    joined = pd.concat([cx.evaluate(db, c) for c in cut])
+    pd.testing.assert_frame_equal(
+        whole, joined.sort_values("pair", kind="stable").reset_index(drop=True))
+    assert len(cx.chunks(pairs, 10)) == 2
 
 
 def test_a_setting_is_summed_up_with_the_length_of_its_lists():
@@ -289,15 +294,73 @@ def test_both_directions_and_all_partners_of_a_glass_are_in_one_part():
     assert set(rows["part"]) == {cx.part("A-1")}
 
 
+def _stated(*rows):
+    return pd.DataFrame(rows, columns=["glass_id_a", "glass_id_b", "source_id"])
+
+
+def _ids(part, n, prefix):
+    """n ids whose own hash puts them in `part`."""
+    return [g for g in (f"{prefix}-{i}" for i in range(200)) if cx.part(g) == part][:n]
+
+
+def test_connected_glasses_are_never_in_both_parts():
+    """The same two glasses stated by two makers, the other way round, or
+    through a third glass, must share a part - or a held-back pair would have
+    been tuned on."""
+    h1, h2 = _ids(cx.HELD_BACK, 1, "HIKARI")[0], _ids(cx.TUNING, 1, "OHARA")[0]
+    parts = cx.parts(_stated((h1, h2, "S1"), (h2, h1, "S2"), (h2, "X-1", "S2"),
+                             ("X-2", "X-1", "S3")))
+    assert parts.nunique() == 1
+
+
+def test_a_group_with_a_glass_tuned_on_before_stays_in_the_tuning_part():
+    old = next(iter(cx.FIRST_SOURCES))
+    tuned = _ids(cx.TUNING, 1, "HIKARI")[0]
+    back = _ids(cx.HELD_BACK, 2, "HIKARI")
+    parts = cx.parts(_stated((back[0], "A-0", "NEW"), (tuned, "A-0", old),
+                             (back[1], "A-9", old)))
+    assert parts.tolist() == [cx.TUNING, cx.TUNING, cx.HELD_BACK]
+
+
+def test_the_shipped_pairs_split_without_overlap():
+    eq = load_default_database().equivalents
+    parts = cx.parts(eq)
+    a, b = ({*eq["glass_id_a"][parts == p], *eq["glass_id_b"][parts == p]}
+            for p in (cx.TUNING, cx.HELD_BACK))
+    assert not a & b
+    assert 0.15 < (parts == cx.HELD_BACK).mean() < 0.4
+
+
+# --- the report -------------------------------------------------------------
+
+def test_a_pair_stated_twice_counts_once_in_the_total_and_for_each_maker():
+    db = _db(pairs=[("A-1", "B-NEAR"), ("B-NEAR", "A-1")])
+    db.equivalents["source_id"] = ["S1", "S2"]
+    rows = cx.evaluate(db)
+    assert len(rows) == 4 and len(cx.distinct(rows)) == 2
+    text = cx.markdown(rows)
+    assert "1 different pair" in text
+    assert text.count("(S1), as stated") and text.count("(S2), as stated")
+
+
+def test_limit_comparison_gives_lost_pairs_and_list_length():
+    db = _db(pairs=[("A-1", "B-NEAR"), ("A-1", "B-FAR")])
+    found = cx.try_settings(db, db.equivalents, {
+        "default": {}, "index limit 0.002": {"limits": {"n": 0.002}}})
+    t = cx.compare(found, "default", "index limit 0.002")
+    assert t["lost"].sum() == 2                 # B-FAR, both ways
+    assert (t["list_after"] < t["list_before"]).all()
+
+
 # --- the real pairs ---------------------------------------------------------
 
 def test_report_covers_every_stated_pair_and_explains_every_miss():
     """A few real pairs, through the same code as the script."""
     db = load_default_database()
-    pairs = db.equivalents.iloc[::40]
+    pairs = db.equivalents.iloc[::100]
     rows = cx.evaluate(db, pairs)
     assert len(rows) == 2 * len(pairs)
     assert (rows["cause"] != "")[~rows["listed"]].all()
     text = cx.markdown(rows)
-    assert f"{len(pairs)} stated pairs" in text
+    assert f"{len(pairs)} statements" in text
     assert cx.TUNING in text and cx.HELD_BACK in text

@@ -1,4 +1,502 @@
 glass_id_a,glass_id_b,relation,source_id,notes
+CDGM-D-FK61,HOYA-M-FCD1,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-D-FK61A,HOYA-M-FCD1,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-D-FK61B,HOYA-M-FCD1,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-D-K9,OHARA-L-BSL7,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-D-K9,SCHOTT-P-BK7,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-D-LAF050,HOYA-M-TAF101,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-D-LAF50,HOYA-M-TAF1,"similar glass code (manufacturer index); in brackets, meaning not stated",CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-D-LAF53,HOYA-M-NBF1,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-D-LAF53,OHARA-L-LAM60,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-D-LAF79,HOYA-M-LAF81,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-D-LAF79,OHARA-L-LAM69,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-D-LAK5,OHARA-L-LAL12,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-D-LAK52,HOYA-M-TAC80,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-D-LAK6,HOYA-M-LAC130,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-D-LAK6,OHARA-L-LAL13,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-D-LAK6,SCHOTT-P-LAK35,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-D-QK3L,SCHOTT-N-FK5,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-D-ZF10,HOYA-M-FD80,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-D-ZF10,OHARA-L-TIM28,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-D-ZF10,SCHOTT-P-SF8,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-D-ZK2,HOYA-M-BACD12,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-D-ZK2,OHARA-L-BAL42,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-D-ZK21,HOYA-M-BACD15,"similar glass code (manufacturer index); in brackets, meaning not stated",CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-D-ZK2A,HOYA-M-BACD12,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-D-ZK2A,OHARA-L-BAL42,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-D-ZK3,HOYA-M-BACD5N,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-D-ZK3,OHARA-L-BAL35,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-D-ZK3,SCHOTT-P-SK58A,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-D-ZK3A,HOYA-M-BACD5N,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-D-ZK3A,OHARA-L-BAL35,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-D-ZK3A,SCHOTT-P-SK58A,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-D-ZK79,SCHOTT-P-SK60,"similar glass code (manufacturer index); in brackets, meaning not stated",CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-D-ZLAF50,HOYA-M-TAF31,"similar glass code (manufacturer index); in brackets, meaning not stated",CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-D-ZLAF52LA,SCHOTT-P-LASF51,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-D-ZLAF61,HOYA-M-TAFD51,"similar glass code (manufacturer index); in brackets, meaning not stated",CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-D-ZLAF67,HOYA-M-TAFD307,"similar glass code (manufacturer index); in brackets, meaning not stated",CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-D-ZLAF81,HOYA-MC-NBFD135,"similar glass code (manufacturer index); in brackets, meaning not stated",CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-D-ZLAF81,SCHOTT-P-LASF50,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-D-ZLAF85A,HOYA-M-TAFD305,"similar glass code (manufacturer index); in brackets, meaning not stated",CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-D-ZLAF85L,OHARA-L-LAH85V,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-D-ZLAF85LS,OHARA-L-LAH85V,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-D-ZPK1A,HOYA-M-PCD4,"similar glass code (manufacturer index); in brackets, meaning not stated",CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-D-ZPK3,HOYA-M-PCD51,"similar glass code (manufacturer index); in brackets, meaning not stated",CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-D-ZPK5,HOYA-FCD515,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-F1,HOYA-F5,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-F1,OHARA-PBM5,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-F1,SCHOTT-F5,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-F13,HOYA-F1,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-F13,OHARA-PBM1,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-F13,SCHOTT-F1,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-F2,HOYA-F3,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-F2,OHARA-PBM3,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-F2,SCHOTT-F3,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-F3,HOYA-F4,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-F3,OHARA-PBM4,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-F3,SCHOTT-F4,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-F4,HOYA-F2,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-F4,OHARA-PBM2,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-F4,SCHOTT-F2,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-F4GTI,OHARA-PBM2Y,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-F4GTI,SCHOTT-F2HT,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-F5,OHARA-PBM11,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-F6,HOYA-F7,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-F6,SCHOTT-F7,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-F7,HOYA-F6,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-F7,OHARA-PBM6,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-F7,SCHOTT-F6,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-BAF3,SCHOTT-N-BALF4,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-BAF5,OHARA-S-BAM4,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-BAF5,SCHOTT-N-BAF4,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-BAF6,SCHOTT-N-BAF52,"similar glass code (manufacturer index); in brackets, meaning not stated",CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-BAF8,HOYA-BAFD1,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-BAF8,OHARA-BAM21,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-BAF8,SCHOTT-BASF1,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-BAK2,HOYA-BAC2,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-BAK2,OHARA-S-BAL12,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-BAK2,SCHOTT-N-BAK2,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-BAK4,HOYA-PCD3,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-BAK4,SCHOTT-N-PSK3,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-BAK6,HOYA-BACD11,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-BAK6,OHARA-S-BAL41,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-BAK6,SCHOTT-N-SK11,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-BAK7,HOYA-BAC4,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-BAK7,OHARA-S-BAL14,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-BAK7,SCHOTT-N-BAK4,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-BAK7A,HOYA-BAC4,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-BAK7A,OHARA-S-BAL14,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-BAK7A,SCHOTT-N-BAK4,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-BAK7GT,SCHOTT-N-BAK4HT,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-BAK8,HOYA-BAC1,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-BAK8,OHARA-S-BAL11,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-BAK8,SCHOTT-N-BAK1,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-F1,HOYA-E-F5,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-F1,OHARA-S-TIM5,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-F13,HOYA-E-F1,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-F13,OHARA-S-TIM1,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-F2,HOYA-E-F3,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-F2,OHARA-S-TIM3,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-F4,HOYA-E-F2,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-F4,OHARA-S-TIM2,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-F4,SCHOTT-N-F2,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-F51,HOYA-E-FD7,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-F51,OHARA-S-TIM27,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-FK55,HOYA-FCD705,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-FK55,OHARA-S-FPM3,"similar glass code (manufacturer index); in brackets, meaning not stated",CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-FK61,HOYA-FCD1,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-FK61,OHARA-S-FPL51,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-FK61,SCHOTT-N-PK52A,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-FK61B,HOYA-FCD1B,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-FK61B,OHARA-S-FPL51,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-FK61B,SCHOTT-N-PK52A,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-FK61GTI,OHARA-S-FPL51Y,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-FK71,HOYA-FCD10,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-FK95N,HOYA-FCD100,"similar glass code (manufacturer index); in brackets, meaning not stated",CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-FK95N,OHARA-S-FPL53,"similar glass code (manufacturer index); in brackets, meaning not stated",CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-K10,HOYA-E-C3,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-K10,OHARA-S-NSL3,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-K11,HOYA-BACL1,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-K2,HOYA-BSC4,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-K5,HOYA-BSC1,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-K5,OHARA-BSL1,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-K5,SCHOTT-BK1,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-K50,HOYA-C5,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-K50,OHARA-S-NSL5,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-K50,SCHOTT-N-K5,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-K51,HOYA-C12,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-K6,HOYA-C7,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-K6,OHARA-NSL7,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-K6,SCHOTT-K7,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-K90GTI,OHARA-BSL7Y,"similar glass code (manufacturer index); in brackets, meaning not stated",CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-K90GTI,SCHOTT-N-BK7HTI,"similar glass code (manufacturer index); in brackets, meaning not stated",CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-K9L,HOYA-BSC7,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-K9L,OHARA-S-BSL7,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-K9L,SCHOTT-N-BK7,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-K9L*,HOYA-BSC7,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-K9L*,OHARA-S-BSL7,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-K9L*,SCHOTT-N-BK7,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-K9LA,HOYA-BSC7,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-K9LA,OHARA-S-BSL7,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-K9LA,SCHOTT-N-BK7,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-K9LGT,SCHOTT-N-BK7HT,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-KF6,HOYA-E-CF6,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-KF6,OHARA-S-NSL36,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAF1,OHARA-S-LAL58,"similar glass code (manufacturer index); in brackets, meaning not stated",CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAF10LA,HOYA-TAF4,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAF10LA,OHARA-S-LAH64,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAF10LA,SCHOTT-N-LAF21,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAF2,HOYA-LAF3,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAF2,OHARA-S-LAM3,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAF2,SCHOTT-N-LAF3,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAF3B,HOYA-LAF2,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAF3B,OHARA-S-LAM2,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAF3B,SCHOTT-N-LAF2,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAF4,HOYA-E-LAF7,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAF4,OHARA-S-LAM7,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAF4,SCHOTT-N-LAF7,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAF50B,HOYA-TAF1,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAF50B,OHARA-S-LAH66,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAF50B,SCHOTT-N-LAF34,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAF51,OHARA-S-LAM51,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAF52,HOYA-NBFD11,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAF52,OHARA-S-LAH51,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAF52,SCHOTT-N-LAF33,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAF53,HOYA-NBF1,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAF53,OHARA-S-LAM60,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAF53,SCHOTT-N-LAF35,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAF54,HOYA-NBFD12,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAF54,OHARA-S-LAH52,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAF54,SCHOTT-N-LAF36,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAF55,OHARA-S-LAM55,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAF62,OHARA-S-LAM52,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAF6LA,HOYA-NBF2,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAF6LA,OHARA-S-LAM54,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAF6LA,SCHOTT-LAFN24,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAF7,SCHOTT-LAF22A,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAK1,HOYA-LAC11,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAK1,SCHOTT-LAK11,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAK10,OHARA-S-LAL54,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAK10,SCHOTT-N-LAK22,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAK4L,HOYA-LACL60,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAK4L,OHARA-S-BSM81,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAK4L,SCHOTT-N-LAK21,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAK50A,HOYA-LAC7,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAK50A,OHARA-S-LAL7,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAK50A,SCHOTT-N-LAK7,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAK51A,HOYA-LAC14,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAK51A,OHARA-S-LAL14,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAK51A,SCHOTT-N-LAK14,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAK52,HOYA-TAC8,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAK52,OHARA-S-LAL18,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAK52,SCHOTT-N-LAK34,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAK53B,HOYA-TAC6,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAK53B,OHARA-S-YGH51,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAK53B,SCHOTT-N-LAK33B,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAK54,HOYA-TAC4,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAK54,OHARA-S-LAL59,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAK59A,HOYA-LAC9,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAK59A,OHARA-S-LAL9,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAK59A,SCHOTT-N-LAK9,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAK5A,HOYA-LAC12,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAK5A,OHARA-S-LAL12,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAK5A,SCHOTT-N-LAK12,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAK61,HOYA-TAC2,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAK61,OHARA-S-LAL61,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAK6A,HOYA-LAC13,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAK6A,OHARA-S-LAL13,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAK71,OHARA-S-LAL21,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAK7A,HOYA-LAC8,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAK7A,OHARA-S-LAL8,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAK7A,SCHOTT-N-LAK8,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAK8A,HOYA-LAC10,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAK8A,OHARA-S-LAL10,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAK8A,SCHOTT-N-LAK10,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAK8B,HOYA-LAC10,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAK8B,OHARA-S-LAL10,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-LAK8B,SCHOTT-N-LAK10,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-QF1,HOYA-E-FEL1,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-QF1,OHARA-S-TIL1,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-QF14,HOYA-E-F8,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-QF14,OHARA-S-TIM8,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-QF3,OHARA-S-TIL27,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-QF50,HOYA-E-FL5,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-QF50,OHARA-S-TIL25,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-QF50A,HOYA-E-FL5,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-QF50A,OHARA-S-TIL25,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-QF56,HOYA-E-FL6,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-QF56,OHARA-S-TIL26,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-QF6A,HOYA-E-FEL6,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-QF6A,OHARA-S-TIL6,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-QF6A,SCHOTT-N-LLF6,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-QF8,HOYA-E-FEL2,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-QF8,OHARA-S-TIL2,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-QK3L,HOYA-FC5,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-QK3L,OHARA-S-FSL5,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-QK3L,SCHOTT-N-FK5,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-QK3LGTI,OHARA-S-FSL5Y,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-QK3LGTI,SCHOTT-FK5HTI,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-TF21,OHARA-S-NBH51,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-TF29,HOYA-NBFD29,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-TF3L,HOYA-E-ADF10,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-TF3L,OHARA-S-NBM51,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-TF3L,SCHOTT-N-KZFS4,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-TF5,HOYA-E-ADF50,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-TF5,OHARA-S-NBH5,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-TF5,SCHOTT-N-KZFS5,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-TF8B,OHARA-S-NBH8,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-TF8B,SCHOTT-N-KZFS8,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZBAF1,OHARA-S-BSM22,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZBAF1,SCHOTT-N-SSK2,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZBAF16,HOYA-BAF11,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZBAF16,OHARA-S-BAH11,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZBAF16,SCHOTT-BAFN11,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZBAF20,HOYA-BAFD7,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZBAF20,OHARA-S-BAH27,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZBAF21,HOYA-BAFD8,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZBAF21,OHARA-S-BAH28,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZBAF4,SCHOTT-N-BASF2,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZBAF50,HOYA-BACED5,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZBAF50,OHARA-S-BSM25,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZBAF50,SCHOTT-N-SSK5,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZBAF52,HOYA-BAF10,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZBAF52,OHARA-S-BAH10,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZBAF52,SCHOTT-N-BAF10,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF1,HOYA-E-FD2,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF1,OHARA-S-TIM22,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF1,SCHOTT-N-SF2,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF10,HOYA-E-FD8,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF10,OHARA-S-TIM28,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF10,SCHOTT-N-SF8,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF11,HOYA-E-FD15,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF11,OHARA-S-TIM35,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF11,SCHOTT-N-SF15,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF12,HOYA-FD140,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF12,OHARA-S-TIH14,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF12,SCHOTT-N-SF14,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF13,HOYA-FD110,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF13,OHARA-S-TIH11,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF13,SCHOTT-N-SF11,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF1A,HOYA-E-FD2,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF1A,OHARA-S-TIM22,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF1A,SCHOTT-N-SF2,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF2,HOYA-E-FD5,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF2,OHARA-S-TIM25,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF2,SCHOTT-N-SF5,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF3,HOYA-E-FD1,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF3,OHARA-S-TIH1,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF3,SCHOTT-N-SF1,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF39,OHARA-S-TIM39,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF4A,HOYA-E-FD10,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF4A,OHARA-S-TIH10,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF4A,SCHOTT-N-SF10,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF5,OHARA-S-TIH3,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF50,HOYA-E-FD13,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF50,OHARA-S-TIH13,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF52,HOYA-FDS90,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF52,OHARA-S-TIH53,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF52,SCHOTT-N-SF57,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF52A,HOYA-FDS90,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF52A,OHARA-S-TIH53,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF52A,SCHOTT-N-SF57,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF52GT,HOYA-FDS90-SG,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF52GT,OHARA-S-TIH53W,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF52GT,SCHOTT-N-SF57HTULTRA,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF6,HOYA-E-FD4,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF6,OHARA-S-TIH4,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF6,SCHOTT-N-SF4,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF62,HOYA-E-FDS1,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF62,SCHOTT-N-SF66,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF62GT,HOYA-E-FDS1-W,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF62GT,SCHOTT-N-SF66,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF71,HOYA-FD225,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF71,OHARA-S-NPH1,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF71GT,HOYA-FD225,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF71GT,OHARA-S-NPH1W,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF72A,OHARA-S-NPH2,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF73,OHARA-S-NPH3,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF7LA,HOYA-FD60,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF7LA,OHARA-S-TIH6,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF7LA,SCHOTT-N-SF6,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF7LAGT,HOYA-FD60-W,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF7LAGT,SCHOTT-N-SF6HTULTRA,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF86,HOYA-FDS24,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF88,HOYA-FDS18,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZF88GT,HOYA-FDS18-W,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK1,HOYA-PCD2,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK1,OHARA-BAL22,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK1,SCHOTT-PSK2,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK10L,HOYA-E-BACD10,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK10L,OHARA-S-BSM10,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK10L,SCHOTT-N-SK10,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK11,HOYA-BACD18,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK11,OHARA-S-BSM18,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK11,SCHOTT-N-SK18,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK14,HOYA-BACD14,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK14,OHARA-S-BSM14,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK14,SCHOTT-N-SK14,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK2,HOYA-BACD12,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK2,OHARA-S-BAL42,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK2,SCHOTT-SK12,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK20,HOYA-BACED1,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK20,OHARA-BSM21,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK20,SCHOTT-SSK1,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK21,HOYA-BACD15,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK21,OHARA-S-BSM15,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK21,SCHOTT-N-SK15,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK3,HOYA-BACD5,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK3,OHARA-S-BAL35,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK3,SCHOTT-N-SK5,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK3A,HOYA-BACD5,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK3A,OHARA-S-BAL35,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK3A,SCHOTT-N-SK5,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK4,HOYA-BACD3,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK4,SCHOTT-SK3,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK5,HOYA-BACD8,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK5,SCHOTT-SK8,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK50,HOYA-BACD2,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK50,OHARA-S-BSM2,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK50,SCHOTT-N-SK2,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK50GT,SCHOTT-N-SK2HT,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK6,HOYA-BACD4,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK6,OHARA-S-BSM4,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK6,SCHOTT-N-SK4,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK8,HOYA-BACD9,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK8,OHARA-S-BSM9,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK9A,HOYA-BACD16,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK9A,OHARA-S-BSM16,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK9A,SCHOTT-N-SK16,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK9B,HOYA-BACD16,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK9B,OHARA-S-BSM16,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZK9B,SCHOTT-N-SK16,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF1,HOYA-NBFD14,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF3,HOYA-TAFD13,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF4LA,HOYA-TAFD35,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF4LB,HOYA-TAFD35,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF50D,HOYA-TAF3,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF50D,OHARA-S-LAH65VS,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF50D,SCHOTT-N-LASF44,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF50E,HOYA-TAF3D,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF50E,OHARA-S-LAH65VS,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF50E,SCHOTT-N-LASF44,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF51,HOYA-NBFD3,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF51,OHARA-S-LAH63,"similar glass code (manufacturer index); in brackets, meaning not stated",CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF52,HOYA-NBFD13,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF52,OHARA-S-LAH53V,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF52,SCHOTT-N-LASF43,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF52A,HOYA-NBFD13,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF52A,OHARA-S-LAH53V,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF52A,SCHOTT-N-LASF43,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF53B,HOYA-NBFD10,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF53B,OHARA-S-LAH60,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF53B,SCHOTT-N-LASF40,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF55C,HOYA-TAFD5F,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF55C,OHARA-S-LAH55VS,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF55C,SCHOTT-N-LASF41,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF55D,HOYA-TAFD5G,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF55D,OHARA-S-LAH55VS,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF55D,SCHOTT-N-LASF41,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF56B,HOYA-NBFD15,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF66,OHARA-S-LAM66,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF66,SCHOTT-N-LASF45,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF66GT,SCHOTT-N-LASF45HT,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF68B,HOYA-TAFD30,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF68B,OHARA-S-LAH58,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF68B,SCHOTT-N-LASF31A,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF68C,HOYA-TAFD30,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF68C,OHARA-S-LAH58,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF68C,SCHOTT-N-LASF31A,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF68N,HOYA-TAFD30L,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF68NB,HOYA-TAFD30L,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF69,HOYA-TAF5,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF69,OHARA-S-LAH59,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF69A,HOYA-TAF5,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF69A,OHARA-S-LAH59,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF71,OHARA-S-LAH71,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF71AGT,SCHOTT-N-LASF9,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF73,HOYA-TAFD33,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF75A,HOYA-TAFD25,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF75A,OHARA-S-LAH95,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF75A,SCHOTT-N-LASF46A,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF75B,HOYA-TAFD25,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF75B,OHARA-S-LAH95,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF75B,SCHOTT-N-LASF46B,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF75C,HOYA-TAFD25,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF75C,OHARA-S-LAH95,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF75C,SCHOTT-N-LASF46B,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF76,OHARA-S-NBH57,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF76A,OHARA-S-NBH57,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF78B,HOYA-TAFD37A,"similar glass code (manufacturer index); in brackets, meaning not stated",CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF89L,HOYA-TAFD45,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF89L,OHARA-S-LAH98,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF89LA,HOYA-TAFD45,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF89LA,OHARA-S-LAH98,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF90,HOYA-TAFD40,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF90A,HOYA-TAFD40,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF91,HOYA-TAFD55,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF91,OHARA-S-LAH99,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF92,OHARA-S-LAH79,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF92A,OHARA-S-LAH79,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZLAF96,HOYA-TAFD65,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZPK1A,HOYA-PCD4,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZPK1A,OHARA-S-PHM52,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZPK1A,SCHOTT-N-PSK53A,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZPK2A,OHARA-S-PHM53,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZPK3,HOYA-PCD51,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-H-ZPK5,HOYA-FCD515,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-QF5,HOYA-FL3,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-QF50GTI,OHARA-PBL25Y,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-QF50GTI,SCHOTT-LF5HTI,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZBAF17,HOYA-BAFD6,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZBAF17,OHARA-BAH26,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZBAF17,SCHOTT-BASF6,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZBAF51,HOYA-BAF22,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZBAF51,SCHOTT-BAF50,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZF1,HOYA-FD2,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZF1,OHARA-PBM22,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZF1,SCHOTT-SF2,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZF10,HOYA-FD8,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZF10,OHARA-PBM28,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZF10,SCHOTT-SF8,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZF11,HOYA-FD15,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZF11,OHARA-PBM35,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZF11,SCHOTT-SF15,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZF12,HOYA-FD14,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZF12,OHARA-PBH14,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZF12,SCHOTT-SF14,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZF13,HOYA-FD110,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZF13,OHARA-PBH11,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZF13,SCHOTT-SF11,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZF2,HOYA-FD5,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZF2,OHARA-PBM25,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZF2,SCHOTT-SF5,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZF3,HOYA-FD1,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZF3,OHARA-PBH1,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZF3,SCHOTT-SF1,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZF4,HOYA-FD10,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZF4,OHARA-PBH10,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZF4,SCHOTT-SF10,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZF5,HOYA-FD3,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZF5,OHARA-PBH3,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZF5,SCHOTT-SF3,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZF50,HOYA-FD13,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZF50,OHARA-PBH13,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZF50,SCHOTT-SF13,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZF51,HOYA-FDS3,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZF51,OHARA-PBH23,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZF51,SCHOTT-SF56A,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZF52,HOYA-FDS9,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZF52,OHARA-PBH53,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZF52,SCHOTT-SF57,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZF6,HOYA-FD4,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZF6,OHARA-PBH4,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZF6,SCHOTT-SF4,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZF7L,HOYA-FD6,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZF7L,OHARA-PBH6,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZF7L,SCHOTT-SF6,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZF7LTT,SCHOTT-SF6HT,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZF8,HOYA-FD9,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
+CDGM-ZF8,SCHOTT-SF9,similar glass code (manufacturer index),CDGM-PDF-2026-09,"The manufacturer states a similar glass code only, not a similar composition; compare the datasheets."
 HIKARI-J-BAF10,CDGM-H-ZBAF52,similar glass (manufacturer cross-reference),HIKARI-XLSX-2025-06-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
 HIKARI-J-BAF10,HOYA-BAF10,similar glass (manufacturer cross-reference),HIKARI-XLSX-2025-06-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
 HIKARI-J-BAF10,OHARA-S-BAH10,similar glass (manufacturer cross-reference),HIKARI-XLSX-2025-06-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
@@ -361,6 +859,395 @@ HIKARI-J-SSK5,OHARA-S-BSM25,similar glass (manufacturer cross-reference),HIKARI-
 HIKARI-J-SSK5,SCHOTT-N-SSK5,similar glass (manufacturer cross-reference),HIKARI-XLSX-2025-06-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
 HIKARI-J-SSK8,OHARA-S-BSM28,similar glass (manufacturer cross-reference),HIKARI-XLSX-2025-06-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
 HIKARI-J-SSK8,SCHOTT-N-SSK8,similar glass (manufacturer cross-reference),HIKARI-XLSX-2025-06-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-L-BAL35,HIKARI-Q-SK55S,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-L-BAL35,HOYA-M-BACD5N,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-L-BAL35,SCHOTT-P-SK58A,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-L-BAL35,SUMITA-K-SK5,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-L-BAL35P,HOYA-M-BACD5N,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-L-BAL35P,SUMITA-K-PSK100,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-L-BAL42,HIKARI-Q-SK52S,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-L-BAL42,HOYA-M-BACD12,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-L-BAL42P,HOYA-M-BACD12,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-L-BAL43,HIKARI-Q-SK12S,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-L-BAL43,SCHOTT-P-SK57,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-L-BAL43,SCHOTT-P-SK57Q1,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-L-BAL43,SUMITA-K-CSK120,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-L-BSL7,SCHOTT-P-BK7,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-L-BSL7,SUMITA-K-BK7,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-L-BSL7,SUMITA-K-PBK40,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-L-LAH53,HIKARI-Q-LASF03S,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-L-LAH53,HOYA-MC-NBFD130,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-L-LAH53,SCHOTT-P-LASF47,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-L-LAH53,SUMITA-K-LASFN1,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-L-LAH84,SCHOTT-P-LASF50,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-L-LAH84,SCHOTT-P-LASF51,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-L-LAH84,SUMITA-K-VC89,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-L-LAH85V,HIKARI-Q-LASFH58S,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-L-LAH85V,HOYA-M-TAFD305,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-L-LAH85V,HOYA-M-TAFD315,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-L-LAH85V,HOYA-MC-TAFD315,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-L-LAH85V,SUMITA-K-VC90,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-L-LAH85V,SUMITA-K-VC99,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-L-LAH91,HOYA-M-TAF101,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-L-LAH91,SUMITA-K-LAFK50T,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-L-LAH94,HOYA-M-TAFD307,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-L-LAH94,HOYA-MC-TAFD317,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-L-LAL13,HIKARI-Q-LAK13S,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-L-LAL13,HOYA-M-LAC130,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-L-LAL13,SCHOTT-P-LAK35,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-L-LAL13,SUMITA-K-VC80,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-L-LAL15,HIKARI-Q-LAK53S,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-L-LAM60,HIKARI-Q-LAF010S,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-L-LAM60,HOYA-M-NBF1,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-L-LAM60,SUMITA-K-LAFN5,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-L-LAM69,HOYA-M-LAF81,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-L-TIM28,HOYA-M-FD80,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-L-TIM28,SCHOTT-P-SF8,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-L-TIM28,SUMITA-K-SFLD8,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-PBM2R,SCHOTT-F2G12,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-PBM2Y,SCHOTT-F2,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-PBM2Y,SCHOTT-F2HT,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-BAH10,SCHOTT-N-BAF10,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-BAH11,HIKARI-J-BAF11,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-BAH11,HOYA-BAF11,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-BAH11,SCHOTT-BAFN11,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-BAH27,HIKARI-J-BASF7,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-BAH27,HOYA-BAFD7,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-BAH27,SCHOTT-N-BASF64,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-BAH28,HIKARI-J-BASF8,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-BAH28,HOYA-BAFD8,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-BAH28,SCHOTT-BASF51,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-BAL12,HIKARI-J-BAK2,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-BAL12,SCHOTT-N-BAK2,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-BAL12,SCHOTT-N-BAK2,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-BAL14,HIKARI-J-BAK4,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-BAL14,HOYA-BAC4,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-BAL14,SCHOTT-N-BAK4,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-BAL14,SCHOTT-N-BAK4,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-BAL35,HIKARI-J-SK5,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-BAL35,HOYA-BACD5,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-BAL35,SCHOTT-N-SK5,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-BAL35,SCHOTT-N-SK5,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-BAL42,HIKARI-J-SK12,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-BAL42,SCHOTT-SK12,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-BAM12,SCHOTT-N-KZFS11,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-BAM4,SCHOTT-N-BAF4,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-BAM4,SCHOTT-N-BAF4,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-BSL7,HIKARI-J-BK7A,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-BSL7,HOYA-BSC7,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-BSL7,SCHOTT-N-BK7,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-BSL7,SCHOTT-N-BK7,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-BSL7R,SCHOTT-BK7G18,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-BSM10,HIKARI-J-SK10,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-BSM10,HOYA-E-BACD10,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-BSM10,SCHOTT-N-SK10,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-BSM14,HIKARI-J-SK14,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-BSM14,HOYA-BACD14,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-BSM14,SCHOTT-N-SK14,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-BSM14,SCHOTT-N-SK14,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-BSM15,HIKARI-J-SK15,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-BSM15,HOYA-BACD15,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-BSM15,SCHOTT-N-SK15,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-BSM16,HIKARI-J-SK16,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-BSM16,HOYA-BACD16,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-BSM16,SCHOTT-N-SK16,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-BSM16,SCHOTT-N-SK16,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-BSM18,HIKARI-J-SK18,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-BSM18,HOYA-BACD18,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-BSM18,SCHOTT-N-SK18,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-BSM2,HIKARI-J-SK2,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-BSM2,HOYA-BACD2,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-BSM2,SCHOTT-N-SK2,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-BSM2,SCHOTT-N-SK2,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-BSM25,HIKARI-J-SSK5,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-BSM25,HOYA-BACED5,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-BSM25,SCHOTT-N-SSK5,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-BSM25,SCHOTT-N-SSK5,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-BSM28,HIKARI-J-SSK8,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-BSM28,SCHOTT-N-SSK8,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-BSM28,SCHOTT-N-SSK8,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-BSM71,HOYA-E-BACED20,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-BSM81,HIKARI-J-LAK01,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-BSM81,HOYA-LACL60,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-BSM81,SCHOTT-N-LAK21,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-BSM81,SCHOTT-N-LAK21,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-FPL51,HIKARI-J-FK01,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-FPL51,HOYA-FCD1,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-FPL51,HOYA-FCD1B,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-FPL51,SCHOTT-N-PK52A,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-FPL51,SCHOTT-N-PK52A,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-FPL53,HOYA-FCD100,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-FPL55,HOYA-FCD100,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-FPM2,HIKARI-J-PSKH1,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-FPM2,HOYA-FCD505,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-FPM2,HOYA-FCD515,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-FPM2,HOYA-PCD51,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-FPM4,SCHOTT-N-PK51,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-FPM4,SCHOTT-N-PK51,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-FPM5,HOYA-FCD500,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-FSL5,HIKARI-J-FK5,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-FSL5,HOYA-FC5,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-FSL5,SCHOTT-N-FK5,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-FSL5,SCHOTT-N-FK5,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-FTM16,HIKARI-J-F16,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-FTM16,HOYA-FF5,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-FTM16,SCHOTT-TIFN5,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-LAH51,HIKARI-J-LASF01,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH51,HOYA-NBFD11,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH51,SCHOTT-N-LAF33,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-LAH51,SCHOTT-N-LAF33,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH52,HIKARI-J-LASF02,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH52,HOYA-NBFD12,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH52,SCHOTT-N-LAF36,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-LAH52Q,HIKARI-J-LASF02,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH52Q,HOYA-NBFD12,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH53,HIKARI-J-LASF03,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH53,HOYA-NBFD13,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH53,SCHOTT-N-LASF43,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-LAH53,SCHOTT-N-LASF43,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH53V,HIKARI-J-LASF03,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH53V,HOYA-NBFD13,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH53V,SCHOTT-N-LASF43,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-LAH53V,SCHOTT-N-LASF43,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH55V,HOYA-TAFD5F,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH55V,SCHOTT-N-LASF41,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-LAH55V,SCHOTT-N-LASF41,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH55VS,HOYA-TAFD5G,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH55VS,SCHOTT-N-LASF41,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-LAH55VS,SCHOTT-N-LASF41,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH58,HIKARI-J-LASF08,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH58,HOYA-TAFD30,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH58,HOYA-TAFD30L,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH58,HOYA-TAFD32,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH58,HOYA-TAFD33,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH58,SCHOTT-N-LASF31A,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-LAH58,SCHOTT-N-LASF31A,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH59,HIKARI-J-LASF09,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH59,HOYA-TAF5,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH60,HIKARI-J-LASF010,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH60,HOYA-NBFD10,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH60,SCHOTT-N-LASF40,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-LAH60,SCHOTT-N-LASF40,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH60MQ,HIKARI-J-LASF010,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH60MQ,HOYA-NBFD10,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH60MQ,SCHOTT-N-LASF40,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH60V,HIKARI-J-LASF010,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH60V,HOYA-NBFD10,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH60V,SCHOTT-N-LASF40,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-LAH60V,SCHOTT-N-LASF40,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH63Q,HIKARI-J-LASF013,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH64,HIKARI-J-LASF014,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH64,HOYA-TAF4,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH64,SCHOTT-N-LAF21,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-LAH64,SCHOTT-N-LAF21,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH65V,HIKARI-J-LASF015,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH65V,HOYA-TAF3,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH65V,SCHOTT-N-LASF44,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-LAH65V,SCHOTT-N-LASF44,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH65VS,HOYA-TAF3D,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH65VS,SCHOTT-N-LASF44,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-LAH66,SCHOTT-N-LAF34,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-LAH66N,HIKARI-J-LASF016,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH66N,HOYA-TAF1,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH66N,SCHOTT-N-LAF34,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH71,HIKARI-J-LASF021,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH71,HIKARI-J-LASF021HS,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH71,SCHOTT-N-LASF9,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-LAH71,SCHOTT-N-LASF9,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH92,HOYA-TAFD37,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH93,HIKARI-J-LASFH9,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH93,HOYA-TAFD35,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH95,HIKARI-J-LASFH13,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH95,HIKARI-J-LASFH13HS,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH95,HOYA-TAFD25,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH95,HOYA-TAFD25L,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH95,SCHOTT-N-LASF46A,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-LAH95,SCHOTT-N-LASF46A,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH95,SCHOTT-N-LASF46B,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-LAH95,SCHOTT-N-LASF46B,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH97,HIKARI-J-LASKH2,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH97,HOYA-TAC6,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH97,HOYA-TAC6L,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH97,SCHOTT-N-LAK33A,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-LAH97,SCHOTT-N-LAK33B,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-LAH97,SCHOTT-N-LAK33B,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH98,HIKARI-J-LASFH21,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH98,HOYA-TAFD45,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH99,HIKARI-J-LASFH16,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH99,HOYA-TAFD55,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH99W,HIKARI-J-LASFH16HS,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAH99W,HOYA-TAFD55-W,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAL10,HIKARI-J-LAK10,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAL10,HOYA-LAC10,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAL10,SCHOTT-N-LAK10,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-LAL10,SCHOTT-N-LAK10,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAL12,HIKARI-J-LAK12,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAL12,HOYA-LAC12,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAL12,SCHOTT-N-LAK12,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-LAL12,SCHOTT-N-LAK12,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAL12Q,HIKARI-J-LAK12,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAL12Q,HOYA-LAC12,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAL12Q,SCHOTT-N-LAK12,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAL13,SCHOTT-LAKN13,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-LAL14,HIKARI-J-LAK14,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAL14,HOYA-LAC14,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAL14,SCHOTT-N-LAK14,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-LAL14,SCHOTT-N-LAK14,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAL18,SCHOTT-N-LAK34,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-LAL18N,HIKARI-J-LAK18,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAL18N,HOYA-TAC8,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAL18N,HOYA-TAC8P,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAL18N,SCHOTT-N-LAK34,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAL19,HIKARI-J-LAK18,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAL19,HOYA-TAC8,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAL19,HOYA-TAC8P,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAL19,SCHOTT-N-LAK34,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAL54Q,SCHOTT-N-LAK22,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAL59,HOYA-TAC4,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAL59,SCHOTT-LAK16A,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-LAL61,HIKARI-J-LAK011,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAL61,HOYA-TAC2,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAL61Q,HIKARI-J-LAK011,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAL61Q,HOYA-TAC2,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAL7Q,HIKARI-J-LAK7,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAL7Q,HIKARI-J-LAK7R,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAL7Q,HOYA-LAC7,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAL7Q,SCHOTT-N-LAK7,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAL8,HIKARI-J-LAK8,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAL8,HOYA-LAC8,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAL8,SCHOTT-N-LAK8,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-LAL8,SCHOTT-N-LAK8,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAL9,HIKARI-J-LAK9,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAL9,HOYA-LAC9,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAL9,SCHOTT-N-LAK9,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-LAL9,SCHOTT-N-LAK9,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAM2,HIKARI-J-LAF2,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAM2,HOYA-LAF2,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAM2,SCHOTT-N-LAF2,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-LAM2,SCHOTT-N-LAF2,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAM3,HIKARI-J-LAF3,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAM3,HOYA-LAF3,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAM3,SCHOTT-N-LAF3,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-LAM54,SCHOTT-LAFN24,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-LAM55,HIKARI-J-LAF05,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAM60,HIKARI-J-LAF010,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAM60,HOYA-NBF1,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAM60,SCHOTT-N-LAF35,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-LAM60,SCHOTT-N-LAF35,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAM66,HIKARI-J-LAF016,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAM66,SCHOTT-N-LASF45,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-LAM66,SCHOTT-N-LASF45,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAM7,HIKARI-J-LAF7,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAM7,HOYA-E-LAF7,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-LAM7,SCHOTT-N-LAF7,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-LAM7,SCHOTT-N-LAF7,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-NBH5,HOYA-E-ADF50,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-NBH5,SCHOTT-N-KZFS5,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-NBH5,SCHOTT-N-KZFS5,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-NBH51,HOYA-FF8,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-NBH51,SCHOTT-LAFN7,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-NBH51,SCHOTT-N-LAK33A,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-NBH53V,HIKARI-J-KZFH9,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-NBH53V,HOYA-NBFD32,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-NBH57,HOYA-NBFD30,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-NBH8,SCHOTT-N-KZFS8,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-NBH8,SCHOTT-N-KZFS8,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-NBM51,HIKARI-J-KZFH1,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-NBM51,HOYA-E-ADF10,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-NBM51,SCHOTT-N-KZFS4,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-NBM51,SCHOTT-N-KZFS4,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-NBM51,SCHOTT-N-KZFS4HT,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-NPH1,HIKARI-J-SFH1,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-NPH1W,HOYA-FD225,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-NPH2,HOYA-E-FDS1,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-NPH2,SCHOTT-N-SF66,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-NPH2,SCHOTT-N-SF66,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-NSL3,HOYA-E-C3,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-NSL3,SCHOTT-K3,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-NSL36,HIKARI-J-KF6,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-NSL36,HOYA-E-CF6,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-NSL36,SCHOTT-KF6,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-PHM52,HOYA-PCD4,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-PHM52,SCHOTT-N-PSK53A,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-PHM52,SCHOTT-N-PSK53A,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-PHM52Q,HIKARI-J-PSK02,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-PHM53,HIKARI-J-PSK03,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-PHM53,HOYA-LBC3N,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-PHM53,SCHOTT-PSK52,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-TIH1,HIKARI-J-SF1,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIH1,HOYA-E-FD1,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIH1,SCHOTT-N-SF1,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-TIH1,SCHOTT-N-SF1,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIH10,HIKARI-J-SF10,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIH10,HOYA-E-FD10,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIH10,SCHOTT-N-SF10,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-TIH10,SCHOTT-N-SF10,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIH11,HIKARI-J-SF11,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIH11,HOYA-FD110,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIH11,SCHOTT-N-SF11,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-TIH11,SCHOTT-N-SF11,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIH13,HIKARI-J-SF13,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIH13,HOYA-E-FD13,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIH14,HIKARI-J-SF14,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIH14,HOYA-FD140,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIH14,SCHOTT-N-SF14,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-TIH14,SCHOTT-N-SF14,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIH4,HIKARI-J-SF4,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIH4,HOYA-E-FD4,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIH4,SCHOTT-N-SF4,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-TIH4,SCHOTT-N-SF4,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIH53,SCHOTT-N-SF57,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-TIH53W,HOYA-FDS90-SG,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIH53W,HOYA-FDS90-SGP,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIH53W,SCHOTT-N-SF57HT,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIH53W,SCHOTT-N-SF57HTULTRA,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-TIH53WN,HOYA-FDS90-SG,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIH53WN,HOYA-FDS90-SGP,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIH53WN,SCHOTT-N-SF57HT,"in the maker's comparative table (basis not stated); in brackets, meaning not stated",OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIH6,HIKARI-J-SF6,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIH6,HOYA-FD60,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIH6,SCHOTT-N-SF6,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-TIH6,SCHOTT-N-SF6,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIL1,HIKARI-J-LLF1,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIL1,HOYA-E-FEL1,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIL1,SCHOTT-LLF1,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-TIL2,HIKARI-J-LLF2,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIL2,HOYA-E-FEL2,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIL25,HIKARI-J-LF5,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIL25,HOYA-E-FL5,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIL25,SCHOTT-LF5,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-TIL26,HIKARI-J-LF6,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIL26,HOYA-E-FL6,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIL27,HIKARI-J-LF7,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIL27,SCHOTT-LF7,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-TIL6,HIKARI-J-LLF6,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIL6,HOYA-E-FEL6,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIL6,SCHOTT-N-LLF6,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-TIM2,HIKARI-J-F2,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIM2,HOYA-E-F2,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIM2,SCHOTT-N-F2,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-TIM2,SCHOTT-N-F2,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIM22,SCHOTT-N-SF2,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-TIM25,HIKARI-J-SF5,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIM25,HOYA-E-FD5,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIM25,SCHOTT-N-SF5,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-TIM25,SCHOTT-N-SF5,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIM27,HIKARI-J-SF7,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIM27,HOYA-E-FD7,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIM28,HIKARI-J-SF8,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIM28,HOYA-E-FD8,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIM28,HOYA-E-FD80,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIM28,SCHOTT-N-SF8,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-TIM28,SCHOTT-N-SF8,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIM35,HIKARI-J-SF15,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIM35,HOYA-E-FD15,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIM35,SCHOTT-N-SF15,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-TIM35,SCHOTT-N-SF15,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIM5,HIKARI-J-F5,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIM5,HOYA-E-F5,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIM5,SCHOTT-F5,similar glass (manufacturer cross-reference),OHARA-XREF-SHEET-2026-01,Listed by the manufacturer as a similar glass type; verify melt data before substitution.
+OHARA-S-TIM8,HIKARI-J-F8,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
+OHARA-S-TIM8,HOYA-E-F8,in the maker's comparative table (basis not stated),OHARA-XREF-WEB-2026-12-24,Side by side in the manufacturer's table; verify the datasheet and melt data before substitution.
 SCHOTT-N-BK7,CDGM-H-K9L,near-equivalent,CDGM-CAT,N-BK7-class borosilicate crowns; verify melt data before substitution.
 SCHOTT-N-BK7,OHARA-S-BSL7,near-equivalent,OHARA-CAT,N-BK7-class borosilicate crowns; verify melt data before substitution.
 SCHOTT-N-FK5,HOYA-FC5,near-equivalent,HOYA-CAT,Fluor crown class; verify melt data before substitution.

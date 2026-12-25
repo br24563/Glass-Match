@@ -33,6 +33,8 @@ from dataclasses import dataclass, field
 import numpy as np
 import pandas as pd
 
+from glassmatch import crossref
+
 # Properties compared, as (tolerance, weight). Tolerance is the deviation at
 # which a property stops contributing to the confidence score; weight is its
 # importance relative to the others.
@@ -263,7 +265,9 @@ def candidates_for(summary: pd.DataFrame, glass_id: str,
 
 
 def curated_equivalents(equivalents: pd.DataFrame, glass_id: str) -> pd.DataFrame:
-    """Human-reviewed pairs for one glass, tagged so they outrank candidates."""
+    """Pairs a maker lists (or a maintainer reviewed) for one glass, tagged so
+    they outrank candidates. `verification` says what the source states: a
+    match of glass codes is not a statement that two glasses are similar."""
     if equivalents is None or equivalents.empty:
         return pd.DataFrame()
     hit = equivalents[(equivalents["glass_id_a"] == glass_id) |
@@ -271,7 +275,8 @@ def curated_equivalents(equivalents: pd.DataFrame, glass_id: str) -> pd.DataFram
     if hit.empty:
         return hit
     hit["status"] = "curated"
-    hit["verification"] = "curated - manufacturer cross-reference or maintainer review"
+    hit["verification"] = ["curated - " + crossref.describe(r, s) for r, s in
+                           zip(hit["relation"], hit["source_id"])]
     return hit
 
 
@@ -279,7 +284,7 @@ def equivalence_report(summary: pd.DataFrame, equivalents: pd.DataFrame | None =
                        criteria: EquivalencyCriteria | None = None) -> dict:
     """Candidate table plus the counts the UI shows above it."""
     pairs = candidate_pairs(summary, criteria)
-    curated = 0 if equivalents is None or equivalents.empty else len(equivalents)
+    curated = 0 if equivalents is None else crossref.distinct_pairs(equivalents)
     return {
         "pairs": pairs,
         "n_candidate_pairs": len(pairs),

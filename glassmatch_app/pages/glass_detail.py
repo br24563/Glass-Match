@@ -141,8 +141,9 @@ def render(ctx):
     st.subheader("Alternatives")
     cur = curated_equivalents(db.equivalents, gid)
     if not cur.empty:
-        st.markdown("**Listed as similar** by a manufacturer cross-reference / "
-                    "maintainer review")
+        st.markdown("**Makers' cross-references.** `verification` says what "
+                    "each source states; a glass code match says only that "
+                    "n(d) and V_d are close.")
         st.dataframe(cur, width="stretch", hide_index=True)
     st.markdown("**Closest materials** (more options on the *Find Alternatives* tab)")
     from glassmatch_app.pages.alternatives import show

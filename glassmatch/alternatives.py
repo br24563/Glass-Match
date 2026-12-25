@@ -43,6 +43,7 @@ import numpy as np
 import pandas as pd
 
 from glassmatch import band as gm_band
+from glassmatch import crossref
 from glassmatch import goals as gm_goals
 from glassmatch import relax as gm_relax
 
@@ -412,11 +413,7 @@ def find_alternatives(db, glass_id: str, band="auto", limits: dict | None = None
         if not result.suggestions:
             result.reason += f"; {gm_relax.NOTHING_HELPS}"
 
-    listed = {}
-    eq = db.equivalents_for(gid)
-    if not eq.empty:
-        for x, y, src in zip(eq["glass_id_a"], eq["glass_id_b"], eq["source_id"]):
-            listed[y if x == gid else x] = str(src)
+    listed = crossref.partners(db.equivalents, gid)
 
     rows = []
     for g in ids:

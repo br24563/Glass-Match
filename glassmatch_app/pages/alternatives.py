@@ -103,7 +103,10 @@ def show(ctx, result, key: str, apply: bool = False):
             "trade_offs": st.column_config.TextColumn(
                 "trade-offs", help="What gets worse."),
             "relative_cost": num("relative cost", format="%.1f", help=COST_NOTE),
-            "cross_reference": "listed as similar by",
+            "cross_reference": st.column_config.TextColumn(
+                "maker's cross-reference", help=(
+                    "What a maker states about this pair, and the source. A "
+                    "glass code match says only that n(d) and V_d are close.")),
             "material_class": "class", "n_basis": "index basis",
             "transmission_basis": "transmission basis"})
     if "cheaper" in result.goals:

@@ -38,6 +38,8 @@ ROWS = ROOT / "docs" / "validation" / "crossref_eval.csv"
 TRIED = ROOT / "docs" / "validation" / "crossref_settings.csv"
 SUMMARY = ROOT / "docs" / "VALIDATION.md"
 CHUNKS = 18                         # more than processes: lists differ in length
+# Left open when only one maker's pairs were there, so looked at on its own.
+ASKED = "V limit 2"
 _db = None
 
 
@@ -56,7 +58,8 @@ def _run(pairs: pd.DataFrame, settings: dict, jobs: int) -> dict:
     parts = cx.chunks(pairs, CHUNKS)
     with ProcessPoolExecutor(jobs) as pool:
         done = list(pool.map(_work, parts, [settings] * len(parts)))
-    return {name: pd.concat([d[name] for d in done], ignore_index=True)
+    return {name: pd.concat([d[name] for d in done]).sort_values(
+                "pair", kind="stable").reset_index(drop=True)
             for name in done[0]}
 
 
@@ -88,6 +91,7 @@ def main(argv=None) -> int:
                     default=max(1, min(6, (os.cpu_count() or 2) // 2)))
     args = ap.parse_args(argv)
     pairs = load_default_database().equivalents
+    pairs = pairs.assign(part=cx.parts(pairs))      # before they are cut up
     found = _run(pairs, cx.SETTINGS if args.settings else {}, args.jobs)
     rows = found.pop(None)
     ROWS.parent.mkdir(parents=True, exist_ok=True)
@@ -108,7 +112,9 @@ def main(argv=None) -> int:
                   ).to_csv(TRIED, index=False, lineterminator="\n")
         block = (f"**Tuning part**\n\n{cx.settings_markdown(tuning)}\n"
                  f"Best on the tuning part: {best}.\n\n**Held-back part**\n\n"
-                 + cx.settings_markdown(held))
+                 + cx.settings_markdown(held)
+                 + f"\n**{ASKED} against the default**\n\n"
+                 + cx.compare_markdown(cx.compare(found, "default", ASKED)))
         _replace_block("crossref-settings", block)
         print(block)
     return 0

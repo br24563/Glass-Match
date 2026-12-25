@@ -461,8 +461,10 @@ are disambiguated with status-flag suffixes — zero duplicate `glass_id`s.
   filtered on. Of 230 current crystal entries, 72 have a density, 59 a CTE and
   15 a Knoop hardness; dn/dT is stored for 9 materials.
   `tests/test_material_properties.py` checks every rule on the shipped file.
-  The curated substitution pairs in `equivalents.csv` cite the manufacturer
-  catalogs as cross-references only.
+  `equivalents.csv` holds 1,130 pairs from cross-reference tables of HIKARI,
+  OHARA and CDGM. `relation` keeps what each states: a similar glass, a row in
+  a comparative table, or only a similar glass code, which is not a statement
+  that two glasses are equivalent.
 - No scraping behind access controls.
 
 **Crystals and tabulated optical constants are a different case.** The 199

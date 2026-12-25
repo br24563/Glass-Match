@@ -416,9 +416,9 @@ def cmd_alternatives(args) -> int:
         "differs in": t["differs"], "supply": t["supply"],
     }).replace("+nan", "-").replace("nan", "-")
     if (t["cross_reference"] != "").any():
-        show.insert(2, "listed by", t["cross_reference"])
+        show.insert(2, "maker's cross-reference", t["cross_reference"])
     with pd.option_context("display.width", 250, "display.max_columns", 20,
-                           "display.max_colwidth", 60):
+                           "display.max_colwidth", 120):
         print(show.to_string(index=False))
     if len(r.table) > args.top:
         print(f"... {len(r.table) - args.top} more (--top, or --csv for all)")

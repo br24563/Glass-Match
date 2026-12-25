@@ -6,8 +6,8 @@
       "sha256": "7a9d45afc38a13ea75b79817e91402191d35e16b57437c016ac0063978c4473e"
     },
     "equivalents.csv": {
-      "rows": 365,
-      "sha256": "37c7b5b66694a184795612bf45c1805d8fc9d0ed3da977e72453184c2f31a79b"
+      "rows": 1252,
+      "sha256": "75d97322ba836512236b6c678237ace1155539ef500c1e45108e3af4a43b58e9"
     },
     "glasses.csv": {
       "rows": 2959,
@@ -34,8 +34,8 @@
       "sha256": "d34e5b97e74f4698547c7b9c090f87448090a9a0a1585c418832a1f8aa00dbdb"
     },
     "sources.csv": {
-      "rows": 391,
-      "sha256": "ea0593576ab2d54d49803f802882bb4a12e5384fe57bb66b969448464a74e1d6"
+      "rows": 394,
+      "sha256": "c975cdabc3aea26df62bf66991fd04b6e7902fbb6a6123aecaf1990ff1d69149"
     },
     "spectral_nk.csv": {
       "rows": 143181,
@@ -59,7 +59,7 @@
     "manufacturers": 18,
     "materials": 2959,
     "obsolete": 1202,
-    "sources": 391,
+    "sources": 394,
     "verified_dispersion_fits": 2789
   }
 }
