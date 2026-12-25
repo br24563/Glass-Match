@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 Open-source optical glass selection, comparison, and material database.
-**2,978 materials · 21 source collections · 411 traceable sources** · data
+**2,983 materials · 21 source collections · 417 traceable sources** · data
 version pinned by [`MANIFEST.json`](data/normalized/MANIFEST.json) ·
 [how the data is validated](docs/VALIDATION.md) — search,
 rank, compare, and inspect provenance for oxide glasses, crystals, IR
@@ -157,7 +157,7 @@ materials, polymers, and moldables.
   crystal fits only where a Zemax formula is the identical expression
   (the others are listed as skipped). Re-importing the file reproduces
   n(λ), n_d, V_d, CTE, TD and every transmission sample exactly; for the
-  whole database that is 2,766 of 2,978 materials.
+  whole database that is 2,770 of 2,983 materials.
 ## Installation
 
 **Easiest (Windows):** double-click `start.bat`. First run creates an isolated
@@ -522,7 +522,8 @@ Done: bulk `.agf` import, non-Sellmeier gating, IR mode, dedup suffixes,
 equivalency candidates, transmission conflict quarantine, Zemax `.agf` export,
 glass map and pair finder, dn/dT and cost data, availability classes,
 datasheet validation, pip package and CLI, versioned data, CODE V export,
-melt-certificate import, crystal lookup.
+melt-certificate import, crystal lookup, alternatives by goal and for
+whole lists.
 Future: Sellmeier fitting of user measurements.
 
 ## Expansion history
