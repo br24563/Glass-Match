@@ -411,7 +411,7 @@ Note 993, NBS Circular 539 and Li's 1976 review of the alkali halides.
 | Disputed | the two sources differ | LiF density (2.63905 vs 2.601) and CTE (33.2 vs 37): shown, never used |
 | Not independent | one publication rests on the other | NBS drew its expansion table through its own data and handbook values, so a handbook quotation does not confirm it; Korth and the 1976 review print identical Knoop figures |
 | Calculated | X-ray density from the lattice constant | confirms a measured density in 7 rows; never the value itself |
-| Single source or none | only one permitted source | GaAs, CdTe, spinel, yttria, diamond, GaP, InP; MgO and YAG CTE; no new Knoop |
+| Single source or none | only one permitted source | density and CTE of GaAs, CdTe, spinel, yttria, diamond, GaP, InP and YAG; CTE of MgO, AgBr and CsBr; no new Knoop |
 | Rejected by scope | CTE given as a 20-1000 °C mean; family mixes two materials | fused silica / crystal quartz (one `glass_family`) |
 | Rejected as anisotropic | CTE differs by axis | sapphire, quartz CTE |
 
