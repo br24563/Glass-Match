@@ -51,7 +51,6 @@ def render(ctx):
 
 def render_extras(ctx):
     _candidate_pairs = ctx._candidate_pairs
-    _data_key = ctx._data_key
     db = ctx.db
     summary = ctx.summary
     if not db.nonlinear_n2.empty:
@@ -88,7 +87,7 @@ def render_extras(ctx):
     tol_rho = c3.slider("Max |Δdensity| (g/cm³)", 0.05, 1.0, 0.15, 0.05,
                         help="Only applies where both catalogs report density.")
     with st.spinner("Computing candidates..."):
-        pairs = _candidate_pairs(_data_key(), float(tol_nd), float(tol_vd),
+        pairs = _candidate_pairs(ctx.DATA_KEY, float(tol_nd), float(tol_vd),
                                  float(tol_rho))
     m1, m2, m3 = st.columns(3)
     m1.metric("Candidate pairs", f"{len(pairs):,}")

@@ -57,8 +57,10 @@ def _data_key() -> str:
     return "|".join(parts)
 
 
-@st.cache_resource
-def _load_all(_key: str):
+# Streamlit leaves arguments that start with "_" out of the cache key, so the
+# fingerprint must not be named that way.
+@st.cache_resource(max_entries=1)
+def _load_all(data_key: str):
     db = load_default_database()
     summary = db.summary_frame()
     t_groups = {}
@@ -103,14 +105,17 @@ def _load_transmission_conflicts(db) -> pd.DataFrame:
     return pd.concat([stored, pd.DataFrame(extra)], ignore_index=True) if extra else stored
 
 
-db, summary, t_groups, nk_groups, quality = _load_all(_data_key())
+# Taken once a run, before the data is read: if a file changes while the page is
+# being built, results from the old data are never stored under the new key.
+DATA_KEY = _data_key()
+db, summary, t_groups, nk_groups, quality = _load_all(DATA_KEY)
 DATA_VERSION = _data_version(DEFAULT_DATA_DIR)
 st.sidebar.caption(f"GlassMatch {__version__} - data {DATA_VERSION} "
                    "(see Data Sources)")
 
 
 @st.cache_resource
-def _glass_table(_key: str):
+def _glass_table(data_key: str):
     """Per-glass n_d, V_d, P_g,F (calculated), dPgF and thermo-optic
     coefficient for the glass map and pair finder; built once per data set."""
     return _disk_frame("glass_table", lambda: gpairs.glass_table(
@@ -129,7 +134,7 @@ def _disk_obj(name, build):
     return _c.obj(db.cache_dir(), name, build)
 
 
-gtable = _glass_table(_data_key())
+gtable = _glass_table(DATA_KEY)
 
 # Dispersion band for the glass map and pair finder: visible (catalog V_d,
 # P_g,F) or any triad, e.g. LWIR 8/10/12 um (glassmatch.band, calculated).
@@ -153,7 +158,7 @@ disp_label = None if disp_visible else gm_band.triad_label(disp_triad)
 
 
 @st.cache_data(show_spinner="Computing band dispersion…")
-def _band_disp(_key: str, triad: tuple):
+def _band_disp(data_key: str, triad: tuple):
     return gm_band.band_table(db, triad)
 
 
@@ -165,9 +170,9 @@ elif not (disp_triad[0] < disp_triad[1] < disp_triad[2]):
     gtable_disp, disp_label = gtable, None
 else:
     @st.cache_data(show_spinner=False)
-    def _band_gtable(_key: str, triad: tuple):
-        return gm_band.band_glass_table(gtable, _band_disp(_key, triad), db, triad)
-    gtable_disp = _band_gtable(_data_key(), tuple(disp_triad))
+    def _band_gtable(data_key: str, triad: tuple):
+        return gm_band.band_glass_table(gtable, _band_disp(data_key, triad), db, triad)
+    gtable_disp = _band_gtable(DATA_KEY, tuple(disp_triad))
 
 st.title("GlassMatch")
 st.subheader("Open-source optical glass selection, comparison, and material database")
@@ -404,7 +409,7 @@ def band_transmission(gid, lo_um, hi_um, mode):
 
 
 @st.cache_data(show_spinner=False)
-def _band_all(_key: str, lo_um: float, hi_um: float, mode: str,
+def _band_all(data_key: str, lo_um: float, hi_um: float, mode: str,
               thickness_mm: float, t_basis: str = "internal"):
     """Band transmission for every glass; recomputed only when the band, mode,
     thickness or basis changes, not on every widget interaction."""
@@ -421,7 +426,7 @@ def _band_all(_key: str, lo_um: float, hi_um: float, mode: str,
     return out_v, out_b
 
 
-band_results = [_band_all(_data_key(), lo, hi, str(t_mode),
+band_results = [_band_all(DATA_KEY, lo, hi, str(t_mode),
                            float(sample_thickness_mm), str(t_basis))
                 for lo, hi in bands]
 if len(bands) == 1:
@@ -483,18 +488,18 @@ if bands_required:
 
 
 @st.cache_data(show_spinner=False)
-def _supply_map(_key: str) -> dict:
+def _supply_map(data_key: str) -> dict:
     from glassmatch.supply import supply_column
     return supply_column(summary)
 
 
-supply_map = _supply_map(_data_key())
+supply_map = _supply_map(DATA_KEY)
 n_excluded = int(results.attrs.get("excluded_count", 0))
 excluded_examples = results.attrs.get("excluded_examples", [])
 
 
 @st.cache_data(show_spinner=False)
-def _alternatives(_key: str, gid: str, band="auto", tol_n=None, tol_v=None,
+def _alternatives(data_key: str, gid: str, band="auto", tol_n=None, tol_v=None,
                   same_maker=True, include_mirrors=False, thickness_mm=10.0,
                   goals=(), include_obsolete=False):
     from glassmatch.alternatives import find_alternatives
@@ -506,7 +511,7 @@ def _alternatives(_key: str, gid: str, band="auto", tol_n=None, tol_v=None,
 
 
 @st.cache_data(show_spinner="Searching for each material...")
-def _alternatives_for_list(_key: str, entries: tuple, band, limits: tuple, goals: tuple,
+def _alternatives_for_list(data_key: str, entries: tuple, band, limits: tuple, goals: tuple,
                            **settings):
     from glassmatch.material_list import find_for_list
     return find_for_list(db, list(entries), band=band, limits=dict(limits),
@@ -514,7 +519,7 @@ def _alternatives_for_list(_key: str, entries: tuple, band, limits: tuple, goals
 
 
 @st.cache_data(show_spinner=False)
-def _candidate_pairs(_key: str, tol_nd: float, tol_vd: float, tol_rho: float):
+def _candidate_pairs(data_key: str, tol_nd: float, tol_vd: float, tol_rho: float):
     return _disk_frame(f"pairs_{tol_nd!r}_{tol_vd!r}_{tol_rho!r}",
                        lambda: candidate_pairs(summary, EquivalencyCriteria(
                            tolerance_overrides={"nd": tol_nd, "vd": tol_vd,
@@ -522,7 +527,7 @@ def _candidate_pairs(_key: str, tol_nd: float, tol_vd: float, tol_rho: float):
 
 
 @st.cache_data(show_spinner="Computing derived properties…")
-def _column_table(_key: str, thickness_mm: float, wavelength_nm: float):
+def _column_table(data_key: str, thickness_mm: float, wavelength_nm: float):
     return _disk_frame(
         f"columns_{thickness_mm!r}_{wavelength_nm!r}",
         lambda: gm_columns.columns(db, summary, t_groups, thickness_mm,
@@ -530,7 +535,7 @@ def _column_table(_key: str, thickness_mm: float, wavelength_nm: float):
     ).set_index("glass_id")
 
 
-col_table = _column_table(_data_key(), float(sample_thickness_mm),
+col_table = _column_table(DATA_KEY, float(sample_thickness_mm),
                           float(prop_wavelength_nm))
 n_range_filtered = 0
 if where:
@@ -563,7 +568,7 @@ def agf_download(glass_ids, key):
     files are built only when their button is clicked (they cost seconds for
     a full result list); what could not be exported is listed at the top of
     each file."""
-    ids, dkey = tuple(glass_ids), _data_key()
+    ids, dkey = tuple(glass_ids), DATA_KEY
     st.download_button(f"Export CODE V private catalog (.seq, {len(ids)} selected)",
                        lambda: _codev_export(ids, dkey)[0],
                        "glassmatch_private.seq", "text/plain",

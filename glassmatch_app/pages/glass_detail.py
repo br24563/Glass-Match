@@ -33,7 +33,6 @@ def with_other_measurements(db, ids, all_temperatures=False):
 
 
 def render(ctx):
-    _data_key = ctx._data_key
     db = ctx.db
     results = ctx.results
     scoped = ctx.scoped
@@ -149,7 +148,7 @@ def render(ctx):
         st.dataframe(cur, width="stretch", hide_index=True)
     st.markdown("**Closest materials** (more options on the *Find Alternatives* tab)")
     from glassmatch_app.pages.alternatives import show
-    show(ctx, ctx._alternatives(_data_key(), gid,
+    show(ctx, ctx._alternatives(ctx.DATA_KEY, gid,
                                 thickness_mm=float(ctx.sample_thickness_mm)),
          "detail")
 
