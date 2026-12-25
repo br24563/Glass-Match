@@ -505,6 +505,14 @@ def _alternatives(_key: str, gid: str, band="auto", tol_n=None, tol_v=None,
         same_maker=same_maker, thickness_mm=thickness_mm, goals=dict(goals))
 
 
+@st.cache_data(show_spinner="Searching for each material...")
+def _alternatives_for_list(_key: str, entries: tuple, band, limits: tuple, goals: tuple,
+                           **settings):
+    from glassmatch.material_list import find_for_list
+    return find_for_list(db, list(entries), band=band, limits=dict(limits),
+                         goals=dict(goals), **settings)
+
+
 @st.cache_data(show_spinner=False)
 def _candidate_pairs(_key: str, tol_nd: float, tol_vd: float, tol_rho: float):
     return _disk_frame(f"pairs_{tol_nd!r}_{tol_vd!r}_{tol_rho!r}",

@@ -37,7 +37,7 @@ and melt data before substituting. Nothing here writes to the database.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from functools import cache
+from functools import cached_property
 
 import numpy as np
 import pandas as pd
@@ -212,7 +212,78 @@ def _siblings(db, keys: dict, usable: pd.Series) -> dict:
     return out
 
 
-def default_band(db, glass_id: str, thickness_mm: float = 10.0):
+def _number(v) -> float:
+    try:
+        v = float(v)
+    except (TypeError, ValueError):
+        return float("nan")
+    return v if np.isfinite(v) else float("nan")
+
+
+class Shared:
+    """What a search works out that does not depend on the original: whole
+    columns, and each material's own values. Give the same one to several
+    searches of one database and thickness (glassmatch.material_list) and it
+    is worked out once; the answers are the same."""
+
+    def __init__(self, db, thickness_mm: float = 10.0):
+        self.db, self.thickness_mm = db, float(thickness_mm)
+        self._index, self._transmits, self._figures = {}, {}, {}
+
+    @cached_property
+    def summary(self) -> pd.DataFrame:
+        return self.db.summary_frame().set_index("glass_id", drop=False)
+
+    @cached_property
+    def keys(self) -> pd.Series:
+        return pd.Series(gm_band.material_keys(self.db)).reindex(self.summary.index)
+
+    @cached_property
+    def usable(self) -> pd.Series:
+        return _isotropic_room_pages(self.db).reindex(self.summary.index,
+                                                      fill_value=True)
+
+    @cached_property
+    def pages(self) -> dict:
+        return _siblings(self.db, self.keys.to_dict(), self.usable)
+
+    def index(self, triad) -> pd.DataFrame:
+        if triad not in self._index:
+            self._index[triad] = _index_table(self.db, self.summary, triad)
+        return self._index[triad]
+
+    def transmits(self, g, triad) -> tuple:
+        """(internal transmittance over the band, basis); triad None: visible."""
+        if (g, triad) not in self._transmits:
+            lo_um, hi_um = ((0.4, 0.7) if triad is None
+                            else (triad[0] / 1000.0, triad[2] / 1000.0))
+            self._transmits[g, triad] = _transmission(
+                self.db, g, lo_um, hi_um, self.thickness_mm,
+                [p for p in self.pages.get(self.keys[g], []) if p != g])
+        return self._transmits[g, triad]
+
+    def figure(self, g, metric: str, triad) -> float:
+        """One value, so that a goal costs no more than its own property."""
+        at = (g, metric, triad)
+        if at not in self._figures:
+            self._figures[at] = self._figure(*at)
+        return self._figures[at]
+
+    def _figure(self, g, metric, triad) -> float:
+        if metric == "transmission":
+            return _number(self.transmits(g, triad)[0])
+        if metric == "uv_edge":
+            return _uv_edge(self.db, g, self.thickness_mm)
+        if metric == "dn_dt" and triad is not None:
+            from glassmatch.thermal import dn_dt
+            return _number(dn_dt(self.db, g, triad[1], 20.0, 40.0,
+                                 absolute=True)["dn_dt"])
+        return (_number(self.summary.at[g, metric])
+                if metric in self.summary.columns else float("nan"))
+
+
+def default_band(db, glass_id: str, thickness_mm: float = 10.0,
+                 shared: Shared | None = None):
     """The band to compare a material in when none is asked for: None (the
     visible) for a glass with catalog n_d and V_d; for an IR material or a
     crystal the first of AUTO_BANDS it has an index in, passing over those
@@ -223,13 +294,11 @@ def default_band(db, glass_id: str, thickness_mm: float = 10.0):
     catalog = db.property_value(gid, "refractive_index_nd") is not None
     if (catalog and str(row.get("material_class")) not in IR_CLASSES) or not have:
         return None
-    keys = gm_band.material_keys(db)
-    pages = _siblings(db, keys, _isotropic_room_pages(db)).get(keys[gid], [])
+    shared = shared or Shared(db, thickness_mm)
     order = [n for b in AUTO_BANDS for n in have if n.startswith(b)]
     for name in order:
         tri = gm_band.PRESETS[name]
-        t, _ = _transmission(db, gid, tri[0] / 1000, tri[2] / 1000, thickness_mm,
-                             [p for p in pages if p != gid])
+        t, _ = shared.transmits(gid, tri)
         if t is None or t >= 50.0:
             return None if name == VISIBLE else tri
     return None if order[0] == VISIBLE else gm_band.PRESETS[order[0]]
@@ -245,18 +314,11 @@ def _uv_edge(db, gid: str, thickness_mm: float) -> float:
     return _number(t["uv_edge_int80_calc"].iloc[0]) if len(t) else float("nan")
 
 
-def _number(v) -> float:
-    try:
-        v = float(v)
-    except (TypeError, ValueError):
-        return float("nan")
-    return v if np.isfinite(v) else float("nan")
-
-
 def find_alternatives(db, glass_id: str, band="auto", limits: dict | None = None,
                       *, include_mirrors: bool = False,
                       include_obsolete: bool = False, same_maker: bool = True,
-                      thickness_mm: float = 10.0, goals=None) -> Alternatives:
+                      thickness_mm: float = 10.0, goals=None,
+                      shared: Shared | None = None) -> Alternatives:
     """Alternatives to `glass_id`, closest first.
 
     band: "auto" (default_band), None for the visible (n_d, V_d), or a
@@ -264,10 +326,13 @@ def find_alternatives(db, glass_id: str, band="auto", limits: dict | None = None
     PROPERTIES key. include_mirrors / include_obsolete also offer materials
     known only from a third-party mirror of unknown date / no longer made.
     goals: what an alternative must improve on - names from goals.GOALS,
-    "name=amount" strings, or {name: least improvement}.
+    "name=amount" strings, or {name: least improvement}. shared: see Shared.
     """
     gid = str(glass_id)
-    summary = db.summary_frame().set_index("glass_id", drop=False)
+    shared = shared or Shared(db, thickness_mm)
+    if shared.db is not db or shared.thickness_mm != float(thickness_mm):
+        raise ValueError("shared is for another database or thickness")
+    summary = shared.summary
     if gid not in summary.index:
         raise LookupError(f"no material with id {gid!r}")
     unknown = set(limits or {}) - set(PROPERTIES)
@@ -275,11 +340,11 @@ def find_alternatives(db, glass_id: str, band="auto", limits: dict | None = None
         raise ValueError(f"no limit named {', '.join(sorted(unknown))}; "
                          f"known: {', '.join(PROPERTIES)}")
     goals = gm_goals.parse(goals)
-    triad = (default_band(db, gid, thickness_mm) if isinstance(band, str)
+    triad = (default_band(db, gid, thickness_mm, shared) if isinstance(band, str)
              else None if band is None else tuple(float(w) for w in band))
     if triad == gm_band.PRESETS[VISIBLE]:
         triad = None
-    index = _index_table(db, summary, triad)
+    index = shared.index(triad)
     base = index.loc[gid]
     lim = {**default_limits(triad, _number(base["v"])),
            **{k: float(v) for k, v in (limits or {}).items()}}
@@ -294,8 +359,7 @@ def find_alternatives(db, glass_id: str, band="auto", limits: dict | None = None
         return result
 
     # Index and dispersion first: everything below is per material.
-    keys = pd.Series(gm_band.material_keys(db)).reindex(summary.index)
-    usable = _isotropic_room_pages(db).reindex(summary.index, fill_value=True)
+    keys, usable = shared.keys, shared.usable
     away = np.maximum((index["n"] - base["n"]).abs() / max(lim["n"], 1e-12),
                       (index["v"] - base["v"]).abs() / max(lim["v"], 1e-12))
     far = np.inf if triad and triad[1] >= IR_FROM_NM else OUTSIDE_FACTOR + 1e-9
@@ -312,36 +376,17 @@ def find_alternatives(db, glass_id: str, band="auto", limits: dict | None = None
         if on:
             result.hidden[name] = int((pool & drop & (away <= 1 + 1e-9)).sum())
             pool &= ~drop
-    lo_um, hi_um = ((0.4, 0.7) if triad is None
-                    else (triad[0] / 1000.0, triad[2] / 1000.0))
-    pages = _siblings(db, keys.to_dict(), usable)
 
-    @cache
-    def transmits(g) -> tuple:
-        return _transmission(db, g, lo_um, hi_um, thickness_mm,
-                             [p for p in pages.get(keys[g], []) if p != g])
-
-    @cache
     def figure(g, metric) -> float:
-        """One value, so that a goal costs no more than its own property."""
-        if metric == "transmission":
-            return _number(transmits(g)[0])
-        if metric == "uv_edge":
-            return _uv_edge(db, g, thickness_mm)
-        if metric == "dn_dt" and triad is not None:
-            from glassmatch.thermal import dn_dt
-            return _number(dn_dt(db, g, triad[1], 20.0, 40.0, absolute=True)["dn_dt"])
-        return (_number(summary.at[g, metric]) if metric in summary.columns
-                else float("nan"))
+        return shared.figure(g, metric, triad)
 
-    @cache
     def values(g) -> dict:
         return {**{k: _number(index.at[g, k]) for k in ("n", "v", "p")},
                 **{k: figure(g, k) for k in ("density", "cte", "tg", "dn_dt",
                                              "transmission", "relative_cost")},
                 "uv_edge": figure(g, "uv_edge") if goals else float("nan"),
                 "n_basis": index.at[g, "n_basis"],
-                "transmission_basis": transmits(g)[1]}
+                "transmission_basis": shared.transmits(g, triad)[1]}
 
     def suggest() -> list:
         """What to change. With goals, no further out than the list itself

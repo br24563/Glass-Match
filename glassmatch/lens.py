@@ -339,6 +339,36 @@ def read_seq(db, text: str) -> Prescription:
     return _checked(Prescription(surfs, "", od, stop, source=source))
 
 
+def glass_names(text: str, fmt: str) -> list:
+    """(name, makers) of every glass a .json, .zmx or .seq lens file names,
+    in order and as written. The lens itself is not read, so a mirror, an
+    unknown glass or an unsupported surface does not stop it."""
+    out, makers = [], []
+    if fmt == "json":
+        d = json.loads(text)
+        return [(str(s["glass"]), [m for m in (s.get("maker"), *d.get("makers", ()))
+                                   if m])
+                for s in d["surfaces"] if s.get("glass")]
+    for line in text.splitlines():
+        tok = line.split("!")[0].replace(";", " ").split() if fmt == "seq" else line.split()
+        k = tok[0].upper() if tok else ""
+        if fmt == "zmx":
+            if k == "GCAT":
+                makers = tok[1:]
+            elif k == "GLAS" and len(tok) > 1:
+                out.append((tok[1], makers))
+        elif re.fullmatch(r"STO|S\d*", k) and len(tok) > 3:
+            out.append((tok[3].strip("'\""), []))
+    return out
+
+
+def file_text(data: bytes) -> tuple:
+    """(text, encoding) of a file: UTF-16 with its mark, else UTF-8."""
+    if data[:2] in (b"\xff\xfe", b"\xfe\xff"):
+        return data.decode("utf-16"), "utf-16"
+    return data.decode("utf-8-sig", errors="replace"), "utf-8"
+
+
 def read_prescription(db, path=None, text: str | None = None,
                       fmt: str | None = None, data: bytes | None = None) -> Prescription:
     """Read a prescription file; the format follows the extension. `data` is
@@ -346,10 +376,7 @@ def read_prescription(db, path=None, text: str | None = None,
     encoding = "utf-8"
     if text is None:
         data = Path(path).read_bytes() if data is None else data
-        utf16 = data[:2] in (b"\xff\xfe", b"\xfe\xff")
-        encoding = "utf-16" if utf16 else "utf-8"
-        text = (data.decode("utf-16") if utf16
-                else data.decode("utf-8-sig", errors="replace"))
+        text, encoding = file_text(data)
     fmt = (fmt or Path(str(path)).suffix.lstrip(".")).lower()
     reader = {"json": read_json, "csv": read_csv, "zmx": read_zmx,
               "seq": read_seq}.get(fmt)
