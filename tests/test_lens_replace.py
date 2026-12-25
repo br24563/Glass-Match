@@ -122,3 +122,17 @@ def test_cli_audit_and_use(tmp_path):
     assert new.read_bytes()[:2] == b"\xff\xfe"
     db = load_default_database()
     assert L.read_prescription(db, new).surfaces[1].material == "HOYA-E-FD5"
+
+
+def test_a_lens_file_that_is_cut_short_says_so():
+    db = load_default_database()
+    with pytest.raises(L.PrescriptionError, match="cut short"):
+        L.read_prescription(db, "a.zmx", data="SURF 0\n".encode("utf-16")[:-1])
+
+
+@pytest.mark.parametrize("names", [["N-BK7"], ["N-BK7", "N-SF6"]])
+def test_a_csv_that_cannot_be_written_is_said_without_a_traceback(tmp_path, names):
+    """Such as one that is open in Excel."""
+    from glassmatch.cli import main
+    with pytest.raises(SystemExit, match="cannot be written"):
+        main(["alternatives", *names, "--csv", str(tmp_path / "none" / "a.csv")])

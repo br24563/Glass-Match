@@ -298,6 +298,13 @@ def _applies(name: str) -> bool:
     return "film" not in low and at_room_temperature(name)
 
 
+def states_bulk(glass_id: str, name: str, family: str) -> bool:
+    """Is a literature page known to describe the material as a bulk solid?
+    Not a thin film, nor a silica page that does not say which form it is."""
+    return (str(glass_id) not in NOT_BULK and "film" not in str(name).lower()
+            and material_of(glass_id, family) is not None)
+
+
 def _pages(glasses: pd.DataFrame, material: str, isotropic: bool) -> pd.DataFrame:
     """The literature pages a material's row applies to."""
     g = glasses[(glasses["manufacturer_id"].astype(str) == "RII")

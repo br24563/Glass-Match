@@ -7,9 +7,15 @@ the patch version, schema/format changes bump the minor version.
 ## [Unreleased]
 
 ### Optical polymers
-- Four ZEONEX optical grades (K22R, K26R, T62R, 360R) from Zeon Specialty Materials' sheets: n_d, density, T_g, CTE. No Abbe number is published, so they cannot be matched by dispersion (`scripts/merge_polymers.py`).
-- Measured PMMA (two), polystyrene, polycarbonate and Zeonex E48R pages from refractiveindex.info, with dispersion. The mirror's E48R is linked to the measured one.
-- Other makers' terms forbid reuse or could not be read; see docs/VALIDATION.md section 18.
+- Measured PMMA (two), polystyrene, polycarbonate and Zeonex E48R pages from refractiveindex.info, with dispersion (`scripts/merge_polymers.py`). The mirror's E48R is linked to the measured one.
+- No maker's polymer data is added: each maker's terms forbid reuse, are unclear or could not be read; see docs/VALIDATION.md section 18.
+
+### Fixed (code review)
+- The absorption of a thin film no longer stands for the bulk crystal's: one ZnSe film made bulk ZnSe's visible transmission "missing" (now 76.3 %) and lowered the NIR one (87.9 to 96.4 %); one silicon film did the same in the SWIR (now 54.7 %). No list of alternatives changes.
+- A goal of less than one class (`acid-resistant=0.1`) works for a glass that is already in the best class, by the second digit.
+- "Inside the limits do not meet the goals" counts materials, not entries.
+- `.seq` files with several commands on one line, and CODE V's mirror `REFL`, no longer give a list names that are not materials; odd JSON makers and a file that is no list are handled or refused with a reason.
+- `glassmatch audit` no longer stops at a CSV that is not UTF-8. A lens file cut short, and a `--csv` file `alternatives` cannot write (open in Excel), are said in words.
 
 ### Chalcogenide glasses from the makers' own data
 - 19 current glasses from their makers' data sheets: Vitron IG2-IG6 and IG9, NHG IRG201-IRG209, Amorphous Materials AMTIR-1 and AMTIR-8, LightPath BD-2 and BD6 (`scripts/merge_chalcogenides.py`). The mirror entries of the same names are unchanged.

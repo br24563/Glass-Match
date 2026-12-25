@@ -61535,19 +61535,3 @@ ZEON-E48R,glass_code,531560,,,manufacturer,ZEON-AGF-NZHAGEN-MIRROR,glass code fr
 ZEON-E48R,refractive_index_nd,1.53117,,587.6,manufacturer,ZEON-AGF-NZHAGEN-MIRROR,nd from .agf NM record.
 ZEON-E48R,wl_max_um,1.6,um,,manufacturer,ZEON-AGF-NZHAGEN-MIRROR,.agf LD upper wavelength limit.
 ZEON-E48R,wl_min_um,0.4,um,,manufacturer,ZEON-AGF-NZHAGEN-MIRROR,.agf LD lower wavelength limit.
-ZEON-ZEONEX-360R,refractive_index_nd,1.509,,587.6,manufacturer,ZEON-SMI-ZEONEX-SHEETS-2026-09,"Typical value, not a specification. n_d, ASTM D542; temperature not stated."
-ZEON-ZEONEX-360R,density,0.95,g/cm3,,manufacturer,ZEON-SMI-ZEONEX-SHEETS-2026-09,"Typical value, not a specification. Specific gravity, ASTM D792."
-ZEON-ZEONEX-360R,tg,121,C,,manufacturer,ZEON-SMI-ZEONEX-SHEETS-2026-09,"Typical value, not a specification. Glass transition by DSC (JIS K7121)."
-ZEON-ZEONEX-360R,cte,70,1e-6/K,,manufacturer,ZEON-SMI-ZEONEX-SHEETS-2026-09,"Typical value, not a specification. Linear, ASTM E831; temperature range not stated."
-ZEON-ZEONEX-K22R,refractive_index_nd,1.535,,587.6,manufacturer,ZEON-SMI-ZEONEX-SHEETS-2026-09,"Typical value, not a specification. n_d, ASTM D542; temperature not stated."
-ZEON-ZEONEX-K22R,density,1.02,g/cm3,,manufacturer,ZEON-SMI-ZEONEX-SHEETS-2026-09,"Typical value, not a specification. Specific gravity, ASTM D792."
-ZEON-ZEONEX-K22R,tg,143,C,,manufacturer,ZEON-SMI-ZEONEX-SHEETS-2026-09,"Typical value, not a specification. Glass transition by DSC (JIS K7121)."
-ZEON-ZEONEX-K22R,cte,60,1e-6/K,,manufacturer,ZEON-SMI-ZEONEX-SHEETS-2026-09,"Typical value, not a specification. Linear, ASTM E831; temperature range not stated."
-ZEON-ZEONEX-K26R,refractive_index_nd,1.535,,587.6,manufacturer,ZEON-SMI-ZEONEX-SHEETS-2026-09,"Typical value, not a specification. n_d, ASTM D542; temperature not stated."
-ZEON-ZEONEX-K26R,density,1.02,g/cm3,,manufacturer,ZEON-SMI-ZEONEX-SHEETS-2026-09,"Typical value, not a specification. Specific gravity, ASTM D792."
-ZEON-ZEONEX-K26R,tg,143,C,,manufacturer,ZEON-SMI-ZEONEX-SHEETS-2026-09,"Typical value, not a specification. Glass transition by DSC (JIS K7121)."
-ZEON-ZEONEX-K26R,cte,60,1e-6/K,,manufacturer,ZEON-SMI-ZEONEX-SHEETS-2026-09,"Typical value, not a specification. Linear, ASTM E831; temperature range not stated."
-ZEON-ZEONEX-T62R,refractive_index_nd,1.535,,587.6,manufacturer,ZEON-SMI-ZEONEX-SHEETS-2026-09,"Typical value, not a specification. n_d, ASTM D542; temperature not stated."
-ZEON-ZEONEX-T62R,density,1.03,g/cm3,,manufacturer,ZEON-SMI-ZEONEX-SHEETS-2026-09,"Typical value, not a specification. Specific gravity, ASTM D792."
-ZEON-ZEONEX-T62R,tg,154,C,,manufacturer,ZEON-SMI-ZEONEX-SHEETS-2026-09,"Typical value, not a specification. Glass transition by DSC (JIS K7121)."
-ZEON-ZEONEX-T62R,cte,60,1e-6/K,,manufacturer,ZEON-SMI-ZEONEX-SHEETS-2026-09,"Typical value, not a specification. Linear, ASTM E831; temperature range not stated."

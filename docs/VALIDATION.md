@@ -949,40 +949,34 @@ copying for commercial purposes without permission. Each is quoted in
 ## 18. Optical polymers
 
 Until now every plastic came from a third-party mirror of unknown date and was
-hidden by default. `scripts/merge_polymers.py` adds nine entries that are not.
+hidden by default. `scripts/merge_polymers.py` adds five entries that are not:
+measured pages of refractiveindex.info (CC0) for PMMA (two samples),
+polystyrene, polycarbonate and Zeonex E48R (Sultanova et al. 2009, 0.44-1.05 µm;
+Beadie et al. 2015, 0.42-1.62 µm). They are the properties of a compound or a
+measured sample, not of a maker's current grade.
 
-| Entries | From | Stored |
-|---|---|---|
-| ZEONEX K22R, K26R, T62R, 360R | Zeon Specialty Materials' grade sheets, V2026.09.29 | n_d, density (printed as specific gravity), T_g (DSC, JIS K7121), CTE (ASTM E831, range not stated); water absorption and ASTM D1003 transmittance in the description |
-| PMMA (two), polystyrene, polycarbonate, Zeonex E48R | measured pages of refractiveindex.info (CC0): Sultanova et al. 2009; Beadie et al. 2015 | dispersion over 0.44-1.05 µm (Beadie 0.42-1.62 µm) |
+**What they cannot do.** None has density, CTE, T_g, dn/dT or a transmission
+spectrum. Like other literature pages they store n at set wavelengths rather
+than n_d and V_d, so Find Alternatives compares them at 0.7-1 µm unless a band
+is given (`--band 486:588:656` for the visible lines).
 
-Every figure on the Zeon sheets is a *typical value*, not a specification.
+**The pages disagree.** V_d worked out from their coefficients is 53.2 and 59.3
+for the two PMMA samples (n_d 1.4906 and 1.4925), and 51.8 for E48R, against 56
+in the mirror's catalog entry (n_d agrees to 0.001). One-term fits are a likely
+part of this. Each page is stored as published.
 
-**What they cannot do.** The sheets print n_d and no Abbe number, so nothing is
-derived: a search cannot find these four grades by dispersion, and Find
-Alternatives says it has no index to compare. None of the nine has dn/dT or a
-transmission spectrum.
-
-**The literature pages disagree.** V_d worked out from their coefficients is
-53.2 and 59.3 for the two PMMA samples (n_d 1.4906 and 1.4925), and 51.8 for
-E48R, against 56 in the mirror's catalog entry (n_d agrees to 0.001). One-term
-fits are a likely part of this. Each page is stored as published. They are the
-properties of a compound or a measured sample, not of a maker's current grade.
-
-**Left out, and why** (terms read 2026-12-25):
+**No maker's polymer data is added** (terms read 2026-12-25):
 
 | Maker | Reason |
 |---|---|
-| Zeon Corporation's own site (brochure with E48R, F52R, 330R, 480R; Japanese optical-grade table) | the Japanese terms forbid reuse without permission |
+| Zeon Corporation (ZEONEX, ZEONOR) | reuse needs permission: the company's Japanese site (zeon.co.jp) forbids secondary use, such as reproduction or diversion, without it. The US subsidiary's site (zeonsmi.com), which carries the grade sheets, states no terms of reuse either way (its "Terms of Sale" are for customers); that silence is too unclear to set against the parent's prohibition. Adding the grades is easy if Zeon agrees |
 | TOPAS, JSR (ARTON), Mitsui Chemicals (APEL), Osaka Gas Chemicals (OKP), Mitsubishi Chemical, Röhm (PLEXIGLAS) | reuse needs written permission |
 | Mitsubishi Gas Chemical (Iupizeta), Teijin, Covestro | personal or non-commercial use only |
 | Kuraray, Asahi Kasei, Sumitomo Chemical, Denka, Trinseo, SABIC, INEOS Styrolution | no terms of reuse found or readable; nothing was taken |
 
-Zeon's US subsidiary states no terms of reuse on zeonsmi.com or in the sheets
-(its "Terms of Sale" are for customers); that is what the four grades rest on.
-ZEONOR and medical-grade sheets print no index and were not imported.
-The mirror's `E48R` is linked to the measured E48R page in `same_material.py`
-(§16). *Pinned by* `tests/test_polymer_sheets.py`.
+The mirror's polymer entries are unchanged and stay hidden. Its `E48R` is linked
+to the measured E48R page in `same_material.py` (§16).
+*Pinned by* `tests/test_polymer_pages.py`.
 
 ## Not validated
 

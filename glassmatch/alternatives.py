@@ -205,10 +205,15 @@ def bands_with_index(db, glass_id: str) -> list:
 
 def _siblings(db, keys: dict, usable: pd.Series) -> dict:
     """material -> its literature pages that can stand for it. Only those:
-    another entry of the material, such as a mirror's, is not used for it."""
+    another entry of the material, such as a mirror's, is not used for it,
+    and neither is a thin film's absorption, which is not the crystal's."""
+    from glassmatch.material_properties import states_bulk
+    g = db.glasses
+    bulk = {i: states_bulk(i, n, f) for i, n, f in zip(
+        g["glass_id"].astype(str), g["glass_name"], g["glass_family"].astype(str))}
     out = {}
     for gid in _literature(db):
-        if usable.get(gid, False):
+        if usable.get(gid, False) and bulk[gid]:
             out.setdefault(keys[gid], []).append(gid)
     return out
 
@@ -447,8 +452,8 @@ def find_alternatives(db, glass_id: str, band="auto", limits: dict | None = None
     if goals:
         lacking = [gm_goals.GOALS[n].label for n in goals
                    if not gm_goals.has_value(a[gm_goals.GOALS[n].metric])]
-        limit = [c for n in goals
-                 if (c := gm_goals.ceiling(n, a[gm_goals.GOALS[n].metric]))]
+        limit = [c for n, step in goals.items()
+                 if (c := gm_goals.ceiling(n, a[gm_goals.GOALS[n].metric], step))]
         if lacking or limit:
             why = ([f"has no value for {', '.join(lacking)}"] if lacking else []) + limit
             result.reason = (f"{gid} {' and '.join(why)}, so "
@@ -462,7 +467,9 @@ def find_alternatives(db, glass_id: str, band="auto", limits: dict | None = None
                   for g in summary.index[pool]}
         better = pd.Series({g: st is not None for g, st in states.items()},
                            dtype=bool).reindex(summary.index, fill_value=False)
-        result.hidden["goal"] = int((inside & ~better).sum())
+        # Materials, and none that meets the goals by another entry.
+        result.hidden["goal"] = len(set(keys[inside & ~better])
+                                    - set(keys[inside & better]))
         pool, inside = pool & better, inside & better
     ids = list(summary.index[inside])
     # Only what is known to meet the goals makes a list long enough.

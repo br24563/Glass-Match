@@ -188,3 +188,19 @@ def test_app_search_by_goal():
     assert not app.exception, [str(e.value) for e in app.exception]
     t = next(d.value for d in app.dataframe if "trade_offs" in d.value.columns)
     assert len(t) and "N-SF6HT" not in set(t["glass"])
+
+
+def test_what_misses_the_goal_is_counted_in_materials_not_entries(db):
+    """Two pages of one crystal are one material, and one that is listed by
+    another page does not miss the goal."""
+    from glassmatch.band import material_keys
+    keys = material_keys(db)
+    goals = {"low-cte": 0.3}
+    for gid in ("HOYA-FDS30", "SUMITA-K-CAFK95"):
+        for goal in (goals, {"lighter": 0.05}, {"cheaper": 0.2}, {"low-tg": 10.0}):
+            plain = find_alternatives(db, gid).table
+            r = find_alternatives(db, gid, goals=goal)
+            inside = {keys[g] for g in plain["glass_id"][plain["within_limits"]]}
+            listed = {keys[g] for g in r.table["glass_id"][r.table["within_limits"]]}
+            if "goal" in r.hidden:
+                assert r.hidden["goal"] == len(inside - listed), (gid, goal)
