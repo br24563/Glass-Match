@@ -6,6 +6,9 @@ the patch version, schema/format changes bump the minor version.
 
 ## [Unreleased]
 
+### Fixed - edited data in a running app
+- **Edited data files now show without restarting the app.** It kept the first data it had read: the fingerprint meant to refresh it was passed in an argument Streamlit leaves out of its cache key. The fingerprint is also taken once per page run, so files that change while a page is being built don't leave old results under the new data.
+
 ### T_g and supply for SUMITA
 - T_g of 124 SUMITA glasses from its November 2026 workbook (none before). It is read from the thermal expansion curve, as the other makers' is; 83 moulded or unlisted entries stay without one.
 - SUMITA's production frequency (A, B, C; 43 glasses) counts for *easier supply*, within SUMITA only, and "C" is a supply caution.

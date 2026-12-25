@@ -269,13 +269,13 @@ def render(ctx):
         entries = _read_list(list_area)
         if entries:
             show_list(ctx._alternatives_for_list(
-                ctx._data_key(), entries, band,
+                ctx.DATA_KEY, entries, band,
                 tuple((k, v) for k, v in (("n", tol_n), ("v", tol_v)) if v is not None),
                 tuple(amounts.items()), same_maker=same_maker,
                 include_mirrors=mirrors, include_obsolete=obsolete,
                 thickness_mm=float(ctx.sample_thickness_mm)))
         return
-    result = ctx._alternatives(ctx._data_key(), gid, band, tol_n, tol_v,
+    result = ctx._alternatives(ctx.DATA_KEY, gid, band, tol_n, tol_v,
                                same_maker, mirrors,
                                float(ctx.sample_thickness_mm),
                                tuple(amounts.items()), obsolete)
