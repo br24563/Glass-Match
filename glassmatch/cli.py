@@ -360,6 +360,13 @@ def _is_list_file(name: str) -> bool:
     return Path(name).suffix.lstrip(".").lower() in FILE_TYPES
 
 
+def _write_csv(path: str, data: bytes) -> None:
+    try:
+        Path(path).write_bytes(data)
+    except OSError as e:            # open in Excel, or no such folder
+        raise SystemExit(f"{path} cannot be written: {e.strerror}") from None
+
+
 def _alternatives_for_list(args, **settings) -> int:
     """`alternatives` for several names, or the names in files."""
     from glassmatch import goals as gm_goals
@@ -397,7 +404,7 @@ def _alternatives_for_list(args, **settings) -> int:
             blank = [c for c in top if (top[c] == "").all()]
             print("\n" + top.drop(columns=blank).to_string(index=False))
     if args.csv:
-        Path(args.csv).write_bytes(ml.to_csv(answer))
+        _write_csv(args.csv, ml.to_csv(answer))
         print(f"wrote everything to {args.csv}")
     for note in gm_goals.notes(settings["goals"]):
         print(note)
@@ -456,7 +463,7 @@ def cmd_alternatives(args) -> int:
     top = 15 if args.top is None else args.top
     t = r.table.head(top)
     if args.csv:
-        r.table.to_csv(args.csv, index=False)
+        _write_csv(args.csv, r.table.to_csv(index=False).encode("utf-8"))
         print(f"wrote {len(r.table)} rows to {args.csv}")
         return 0
     show = _goal_table(t) if goals else pd.DataFrame({
@@ -713,8 +720,9 @@ def cmd_audit(args) -> int:
             # command's own --csv output): a CSV without the prescription
             # columns is not a lens, and not a failure.
             try:
-                head = f.open(encoding="utf-8-sig").readline().lower()
-            except OSError:
+                text, _ = lens.file_text(f.read_bytes())
+                head = (text.splitlines() or [""])[0].lower()
+            except (OSError, UnicodeDecodeError):
                 head = ""
             cols = {c.strip() for c in head.split(",")}
             if not {"radius", "thickness"} <= cols:

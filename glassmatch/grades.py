@@ -64,6 +64,11 @@ def best(a: dict) -> bool:
     return all(g.worst == 0 for g in a.values())
 
 
+def within_class(a: dict) -> float:
+    """The most that can be gained without leaving a class: its second digit."""
+    return max(((g.change or 0) / 10 for g in a.values()), default=0.0)
+
+
 def change_text(a: dict, b: dict) -> str:
     """'52.3 to 2 (ISO 8424)' for each shared scale on which they differ."""
     return ", ".join(

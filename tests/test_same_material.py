@@ -218,3 +218,19 @@ def test_only_materials_without_a_verified_entry_are_counted_as_mirror_only(
     mirror = _mirrors(db)
     listed = {keys[g] for g in more.table["glass_id"] if mirror[g]}
     assert listed and r.hidden["mirror"] == len(listed)
+
+
+def test_a_thin_film_lends_no_transmission_to_the_bulk_crystal(shared):
+    """Absorption measured on a film, over 10 mm, is not the crystal's: one
+    ZnSe film (48 % in the visible) made bulk ZnSe (76 %) "disagree"."""
+    value, basis = shared.transmits("RII-ZNSE-CONNOLLY", None)
+    assert value == pytest.approx(76.3, abs=0.1) and "AMOTCHKINA" not in basis
+    swir = band.PRESETS[next(n for n in band.PRESETS if n.startswith("SWIR"))]
+    value, basis = shared.transmits("RII-SI-LI-293K", swir)
+    assert value == pytest.approx(54.7, abs=0.1) and "WANG" not in basis
+
+
+def test_a_silica_page_that_states_no_form_lends_no_transmission(db):
+    lent = {p for ps in alt.Shared(db).pages.values() for p in ps}
+    assert "RII-SIO2-FRANTA" in lent
+    assert not {"RII-SIO2-NYAKUCHENA", "RII-SIO2-GAO"} & lent

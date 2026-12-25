@@ -349,3 +349,14 @@ def test_app_offers_the_new_goals():
     t = next(d.value for d in app.dataframe if "trade_offs" in d.value.columns)
     assert t["gains"].str.contains("ISO/WD 13384").any()
     assert any("lower class resists better" in c.value for c in app.caption)
+
+
+def test_less_than_a_class_can_be_asked_of_a_glass_in_the_best_class(db):
+    """SR 1.2 is in the best class, but 1.0 changes the surface less."""
+    r = find_alternatives(db, "OHARA-BAH32", goals={"acid-resistant": 0.1},
+                          limits={"n": 0.1, "v": 20.0})
+    assert "best class" not in r.reason
+    met = r.table[r.table["goals"] == "met"]
+    assert len(met) and met["gains"].str.contains("1.2 to 1 ", regex=False).any()
+    whole = find_alternatives(db, "OHARA-BAH32", goals=["acid-resistant"])
+    assert "is in the best class" in whole.reason
