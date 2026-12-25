@@ -19,4 +19,4 @@ SUMITA,SUMITA Optical Glass Inc.,https://www.sumita-opt.co.jp/en/,Japanese optic
 TOPAS,TOPAS COC,https://github.com/nzhagen/zemaxglass/tree/master/src/ZemaxGlass/AGF_files,Third-party mirror via nzhagen/zemaxglass; vintage unknown.
 UMICORE,Umicore,https://github.com/nzhagen/zemaxglass/tree/master/src/ZemaxGlass/AGF_files,Third-party mirror via nzhagen/zemaxglass; vintage unknown.
 VITRON,VITRON Spezialwerkstoffe GmbH,https://www.vitron.de,IG glasses from the maker's own data sheets.
-ZEON,Zeon Corporation,https://github.com/nzhagen/zemaxglass/tree/master/src/ZemaxGlass/AGF_files,Third-party mirror via nzhagen/zemaxglass; vintage unknown.
+ZEON,Zeon Corporation,https://zeonsmi.com,"ZEONEX optical grades K22R, K26R, T62R and 360R from Zeon Specialty Materials' data sheets; every other entry is a third-party mirror via nzhagen/zemaxglass, vintage unknown."
