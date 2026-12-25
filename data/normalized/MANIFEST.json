@@ -18,8 +18,8 @@
       "sha256": "7d488df8a1ed7f8cffd883df33507d7f02a4f9e62821fea6aa687c732c7cf29d"
     },
     "material_properties.csv": {
-      "rows": 86,
-      "sha256": "17ca5427dd463464fe9737ab164659c5299099b9dd9169bc8ae502d34e0b10e0"
+      "rows": 88,
+      "sha256": "66e721dae2ee068293a654b0c51f053552c5482bdd195f59c81b68c7f42c97f7"
     },
     "nonlinear_n2.csv": {
       "rows": 177,
@@ -34,8 +34,8 @@
       "sha256": "d34e5b97e74f4698547c7b9c090f87448090a9a0a1585c418832a1f8aa00dbdb"
     },
     "sources.csv": {
-      "rows": 401,
-      "sha256": "bd0fc866ee59cf3e2559c050760d9e8e1241dae91d3cf01445b402bc008fa8fa"
+      "rows": 404,
+      "sha256": "a7eab1846cc1f9d326383d41efe72e48fc65b5e292b390a05afc51948827b839"
     },
     "spectral_nk.csv": {
       "rows": 143181,
@@ -59,7 +59,7 @@
     "manufacturers": 18,
     "materials": 2959,
     "obsolete": 1202,
-    "sources": 401,
+    "sources": 404,
     "verified_dispersion_fits": 2789
   }
 }

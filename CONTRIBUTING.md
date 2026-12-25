@@ -42,7 +42,12 @@ none) and is used only when all three are stated, with the temperature inside
 that range: at that wavelength, or linearly between two wavelengths of one
 source, never outside them or across a disputed one. Sources agree within 1 %
 for density, 5 % for CTE and hardness, and for dn/dT within 5 % or 0.5e-6/K,
-whichever is larger, with the same sign. Where good sources differ by more,
+whichever is larger, with the same sign. An `absorption_coefficient` row
+(1/cm) is a point at one `wavelength_um`, with its temperature (or `not
+stated`) and the sample and method in `conditions`; sources agree within 10 %.
+It is only shown: never spread over a band or turned into a transmission. An
+upper limit ("less than") is not a value and is not entered. Where good
+sources differ by more,
 the row carries both values with `disputed` = `yes`: it is shown in Glass
 Detail and `info`, and never scored or filtered on. `pytest
 tests/test_material_properties.py` refuses a row that breaks a rule. Never
