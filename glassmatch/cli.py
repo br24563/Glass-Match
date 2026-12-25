@@ -362,6 +362,7 @@ def _is_list_file(name: str) -> bool:
 
 def _alternatives_for_list(args, **settings) -> int:
     """`alternatives` for several names, or the names in files."""
+    from glassmatch import goals as gm_goals
     from glassmatch import material_list as ml
     entries = []
     for name in args.glass:
@@ -398,6 +399,8 @@ def _alternatives_for_list(args, **settings) -> int:
     if args.csv:
         Path(args.csv).write_bytes(ml.to_csv(answer))
         print(f"wrote everything to {args.csv}")
+    for note in gm_goals.notes(settings["goals"]):
+        print(note)
     print("Differences are alternative - original. Candidates to review, not "
           "equivalences: check the datasheet and melt data.")
     return int(bool(answer.problems) or any(f.result.table.empty for f in answer.found))
@@ -481,6 +484,8 @@ def cmd_alternatives(args) -> int:
     if "cheaper" in goals or r.table.get("trade_offs", pd.Series(dtype=str)
                                          ).str.contains("cost").any():
         print(gm_goals.COST_NOTE)
+    for note in gm_goals.notes(goals):
+        print(note)
     print("Differences are alternative - original. 'of': how many properties both "
           "have a value for;\nthe others are not scored. Candidates to review, not "
           "equivalences: check the datasheet and melt data.")
@@ -1016,8 +1021,12 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--but", nargs="+", metavar="GOAL", default=[],
                    help="only what improves on the original: lighter, cheaper, "
                         "clearer (transmission in the band), uv, low-cte, "
-                        "low-dndt, low-tg; several must all be met. GOAL=AMOUNT "
-                        "sets the least improvement, e.g. lighter=0.5 (g/cm3)")
+                        "low-dndt, low-tg, acid-resistant, alkali-resistant, "
+                        "climate-resistant, stain-resistant (by classes of one "
+                        "test; makers that test differently are unknown), "
+                        "easier-supply (as the makers state it); several must "
+                        "all be met. GOAL=AMOUNT sets the least improvement, "
+                        "e.g. lighter=0.5 (g/cm3) or acid-resistant=2 (classes)")
     p.add_argument("--maker", help="maker of the original, if the name is shared; "
                                   "for a list, of the names several makers share")
     p.add_argument("--band", default="auto",

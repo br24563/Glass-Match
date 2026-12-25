@@ -15,10 +15,26 @@ in the terms its source defines:
 
 Things the data does not hold (hygroscopic crystals, export control, lead
 time) are not guessed.
+
+"Easier supply" (glassmatch.goals) is a comparison of what the makers state,
+on the scales where two statements mean the same (grades()):
+
+* still made against no longer made, at any maker;
+* melt frequency, within CDGM (MA, A, B, C, D) and within HIKARI (A, B, C, D):
+  CDGM counts melts a year, HIKARI says "high" or "low", so not between them;
+* kept as a preferred glass against made on request ("inquiry", "special
+  order"), within SCHOTT and within OHARA, who state both.
+
+"Preferred", "standard" and "special" are otherwise flags each maker sets by
+its own rule, and two glasses that are both still made are not equal in
+supply: there the answer is unknown. Cost is not supply. A mirror of unknown
+date can say that a glass is gone, not that it is still made.
 """
 from __future__ import annotations
 
 import math
+
+from glassmatch.grades import Grade
 
 COST_CAUTION = 10.0
 FREQUENCY_MEANING = {
@@ -31,6 +47,41 @@ STATUS_TEXT = {
     "special": ("caution", "special production (catalog status: special)"),
     "melt": ("caution", "melted to order (catalog status: melt)"),
 }
+
+
+# Best first. "NEW" (CDGM) is no frequency.
+FREQUENCY_SCALE = {"CDGM": ("MA", "A", "B", "C", "D"), "HIKARI": ("A", "B", "C", "D")}
+# SCHOTT: preferred glasses are usually in stock, inquiry glasses are made to
+# order (Optical Glass 2020 pocket catalog, sections 9.1 and 9.2; the sheets of
+# its workbook). OHARA: the glasses its .agf marks preferred against those of its
+# special-order workbook.
+ON_REQUEST = {"SCHOTT": ("preferred", "inquiry"), "OHARA": ("preferred", "inquiry")}
+_MADE = ""          # the scale all makers share; it needs no name
+
+
+def grades(row) -> dict:
+    """{scale: Grade} of one summary row: what its maker states about supply."""
+    status, maker = str(row.get("status") or ""), str(row.get("manufacturer_id") or "")
+    if status == "obsolete":
+        return {_MADE: Grade(1, "no longer made")}
+    if row.get("data_tier") != "manufacturer":
+        return {}
+    out = {_MADE: Grade(0, "still made", silent=True)}
+    freq = str(row.get("production_frequency") or "").strip().upper()
+    scale = FREQUENCY_SCALE.get(maker, ())
+    if freq in scale:
+        out[maker] = Grade(scale.index(freq), freq, what="melt frequency ")
+    if status in ON_REQUEST.get(maker, ()):
+        rank = ON_REQUEST[maker].index(status)
+        out[maker] = Grade(rank, ("preferred glass", "on request")[rank])
+    return out
+
+
+def why_unknown(a: dict, b: dict) -> str:
+    """Why two materials' grades say nothing about each other."""
+    if not a or not b:
+        return "nothing stated by the maker itself"
+    return "the makers' statements cannot be compared"
 
 
 def supply_flags(row) -> list:

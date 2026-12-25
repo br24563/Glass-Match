@@ -108,7 +108,8 @@ materials, polymers, and moldables.
   density, CTE, dn/dT, T_g, supply and cost. Differences are flagged, missing
   data is named and never scored (`glassmatch alternatives SCHOTT-SF6`).
 - **Search by goal**: "like N-SF6 but lighter" - or cheaper, clearer, better in
-  the UV, lower in CTE, dn/dT or T_g - with what each result gains, what it
+  the UV, lower in CTE, dn/dT or T_g, more resistant to acid, alkali, humidity
+  or staining, or easier to get - with what each result gains, what it
   costs you elsewhere, and which are the best trade-offs
   (`glassmatch alternatives SCHOTT-N-SF6 --but lighter`).
 - **When nothing is close enough**, it says which one limit or goal to relax, to
@@ -253,7 +254,9 @@ on); `glassmatch search --columns/--where/--sort` does the same.
   cost, melt / production frequency.
 * **Per-maker scales** - abrasion, ISO grindability, climate / stain / acid /
   alkali / phosphate resistance. Shown and filterable, labelled "maker's own
-  scale"; not comparable across makers.
+  scale"; not comparable across makers. A search for a more durable glass
+  compares the resistance classes only where two makers state the same test
+  ([table](docs/VALIDATION.md#15-durability-and-supply-what-is-compared)).
 * **Calculated** (labelled; verified fits only, never extrapolated) - n_e,
   V_e, P_g,F, P_C,t, ΔP_g,F for every fit; n, dn/dλ, group index and GVD at a
   chosen wavelength; the internal UV edge (λ at 80 % / 5 %) and internal

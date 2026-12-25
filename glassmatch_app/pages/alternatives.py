@@ -7,7 +7,8 @@ import streamlit as st
 from glassmatch import material_list as ml
 from glassmatch.alternatives import PROPERTIES
 from glassmatch.band import PRESETS
-from glassmatch.goals import COST_NOTE, GOALS, LABELS
+from glassmatch.goals import (COST_NOTE, GOALS, LABELS, not_compared_heading,
+                              notes)
 
 AUTO = "Automatic (from the material)"
 _VISIBLE = next(iter(PRESETS))
@@ -97,7 +98,7 @@ def show(ctx, result, key: str, apply: bool = False):
                 "have a value for. Missing ones are not scored.")),
             "limits": st.column_config.TextColumn(
                 "limits", help="Inside or outside the index and V limits."),
-            "differs": "differs in", "not_compared": "not compared (no data)",
+            "differs": "differs in", "not_compared": not_compared_heading(result.goals),
             "best_trade_off": st.column_config.TextColumn("best", help=(
                 "★ best trade-off: nothing else listed gains as much and stays "
                 "as close to the original.")),
@@ -112,6 +113,8 @@ def show(ctx, result, key: str, apply: bool = False):
             "transmission_basis": "transmission basis"})
     if "cheaper" in result.goals:
         st.caption(COST_NOTE)
+    for note in notes(result.goals):
+        st.caption(note)
     st.caption("Differences are alternative minus original. These are candidates "
                "to review, **not** equivalences: check the maker's datasheet and "
                "melt data before substituting.")
@@ -184,6 +187,8 @@ def show_list(answer):
             key="alt_list_all",
             column_config={"closeness": num(format="%.1f"),
                            "Δn": num(format="%+.5f"), "ΔV": num(format="%+.2f")})
+        for note in notes(answer.found[0].result.goals):
+            st.caption(note)
     st.caption(answer.settings[0].upper() + answer.settings[1:] + ". Differences "
                "are alternative minus original. These are candidates to review, "
                "**not** equivalences: check the maker's datasheet and melt data "
@@ -232,7 +237,7 @@ def render(ctx):
         format_func=LABELS.get, placeholder="e.g. lighter",
         help="Lists only materials that improve on the original in all of "
              "these, with what each one costs you elsewhere. Those with no data "
-             "for a goal are listed last, as unknown.")
+             "for a goal, or tested in another way, are listed last, as unknown.")
     amounts = {}
     for col, name in zip(st.columns(max(4, len(goals))), goals):
         g = GOALS[name]

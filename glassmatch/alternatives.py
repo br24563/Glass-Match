@@ -43,7 +43,7 @@ import numpy as np
 import pandas as pd
 
 from glassmatch import band as gm_band
-from glassmatch import crossref
+from glassmatch import crossref, durability, supply
 from glassmatch import goals as gm_goals
 from glassmatch import relax as gm_relax
 
@@ -247,6 +247,10 @@ class Shared:
     def pages(self) -> dict:
         return _siblings(self.db, self.keys.to_dict(), self.usable)
 
+    @cached_property
+    def durability(self) -> dict:
+        return durability.grades(self.db)
+
     def index(self, triad) -> pd.DataFrame:
         if triad not in self._index:
             self._index[triad] = _index_table(self.db, self.summary, triad)
@@ -262,14 +266,19 @@ class Shared:
                 [p for p in self.pages.get(self.keys[g], []) if p != g])
         return self._transmits[g, triad]
 
-    def figure(self, g, metric: str, triad) -> float:
-        """One value, so that a goal costs no more than its own property."""
+    def figure(self, g, metric: str, triad):
+        """One value, so that a goal costs no more than its own property: a
+        number, or the grades of a property in goals.GRADED."""
         at = (g, metric, triad)
         if at not in self._figures:
             self._figures[at] = self._figure(*at)
         return self._figures[at]
 
-    def _figure(self, g, metric, triad) -> float:
+    def _figure(self, g, metric, triad):
+        if metric == "supply":
+            return supply.grades(self.summary.loc[g])
+        if metric in gm_goals.GRADED:
+            return self.durability.get(g, {}).get(metric, {})
         if metric == "transmission":
             return _number(self.transmits(g, triad)[0])
         if metric == "uv_edge":
@@ -377,7 +386,9 @@ def find_alternatives(db, glass_id: str, band="auto", limits: dict | None = None
             result.hidden[name] = int((pool & drop & (away <= 1 + 1e-9)).sum())
             pool &= ~drop
 
-    def figure(g, metric) -> float:
+    graded = gm_goals.GRADED if any(gm_goals.GOALS[n].graded for n in goals) else ()
+
+    def figure(g, metric):
         return shared.figure(g, metric, triad)
 
     def values(g) -> dict:
@@ -385,6 +396,7 @@ def find_alternatives(db, glass_id: str, band="auto", limits: dict | None = None
                 **{k: figure(g, k) for k in ("density", "cte", "tg", "dn_dt",
                                              "transmission", "relative_cost")},
                 "uv_edge": figure(g, "uv_edge") if goals else float("nan"),
+                **{k: figure(g, k) for k in graded},
                 "n_basis": index.at[g, "n_basis"],
                 "transmission_basis": shared.transmits(g, triad)[1]}
 
@@ -417,9 +429,12 @@ def find_alternatives(db, glass_id: str, band="auto", limits: dict | None = None
     states = {}
     if goals:
         lacking = [gm_goals.GOALS[n].label for n in goals
-                   if not np.isfinite(a[gm_goals.GOALS[n].metric])]
-        if lacking:
-            result.reason = (f"{gid} has no value for {', '.join(lacking)}, so "
+                   if not gm_goals.has_value(a[gm_goals.GOALS[n].metric])]
+        limit = [c for n in goals
+                 if (c := gm_goals.ceiling(n, a[gm_goals.GOALS[n].metric]))]
+        if lacking or limit:
+            why = ([f"has no value for {', '.join(lacking)}"] if lacking else []) + limit
+            result.reason = (f"{gid} {' and '.join(why)}, so "
                              "nothing can be shown to improve on it")
             result.suggestions = suggest()
             if not result.suggestions:
@@ -484,8 +499,9 @@ def find_alternatives(db, glass_id: str, band="auto", limits: dict | None = None
             "score": round(100.0 * score / weight, 1),
             "within_limits": bool(away[g] <= 1 + 1e-9), "n_compared": len(both),
             "differs": ", ".join(PROPERTIES[p][0] for p in beyond),
-            "not_compared": ", ".join(PROPERTIES[p][0] for p in PROPERTIES
-                                      if p not in both),
+            "not_compared": ", ".join(
+                [PROPERTIES[p][0] for p in PROPERTIES if p not in both]
+                + (gm_goals.not_comparable(goals, a, b) if graded else [])),
             "cross_reference": listed.get(g, ""),
             "supply": supply_text(s.to_dict()),
             "_away": away[g], "_key": keys[g]})

@@ -153,7 +153,8 @@ def suggest(near: pd.DataFrame, limits: dict, asked: dict, goals: dict, gain,
         fewer = 0
         if 0 < new < step:
             add("goal", {"goals": {**goals, name: new}},
-                f"Ask for a {g.label} improvement of only "
+                f"Ask for {'an' if g.label.startswith('a') else 'a'} {g.label} "
+                f"improvement of only "
                 f"{_amount(new, g.unit)} (now {step:g}{_times(step / new, 'as much')})",
                 ids[gains >= new], step / new, name)
             fewer = out[-1].n_materials

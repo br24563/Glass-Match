@@ -66,6 +66,27 @@ Relative cost is each maker's figure against its own reference glass, and only
 SCHOTT, OHARA and CDGM publish one: other makers' glasses are listed as
 *unknown*.
 
+For durability there are `acid-resistant`, `alkali-resistant` (detergent too),
+`climate-resistant` (humid air and water) and `stain-resistant`, and
+`easier-supply`:
+
+```text
+glassmatch alternatives SCHOTT-N-SK16 --but acid-resistant climate-resistant
+glassmatch alternatives SCHOTT-N-SK16 --but acid-resistant=3      # three classes
+glassmatch alternatives SCHOTT-BK7 --but easier-supply
+```
+
+- A lower class resists better: *53.3 to 2.2 (ISO 8424)* is an improvement. The
+  test is named because makers use different ones, and numbers from different
+  tests say nothing about each other. Such glasses are listed last, as
+  *unknown (tests differ)*: compare their datasheets, or ask the makers.
+- Durability classes that get worse by a class or more are among the
+  *trade-offs*, by kind of attack.
+- *Easier supply* is what the makers state, not stock or lead time: still made
+  against no longer made; CDGM's or HIKARI's melt frequency, each within that
+  maker; SCHOTT's or OHARA's glasses made on request against its preferred ones.
+  For a glass that is still made, another maker's is therefore *unknown*.
+
 **When nothing is found.** If no material is inside the limits and known to meet
 the goals, up to four changes are suggested, the smallest first. Each is one
 change that is enough by itself, with the value to set and what it adds:

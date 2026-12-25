@@ -53,6 +53,21 @@ the patch version, schema/format changes bump the minor version.
     met or failed. Only SCHOTT, OHARA and CDGM publish a relative cost, each
     against its own reference glass; the output says so.
 
+- **Goals for durability and supply**: `acid-resistant`, `alkali-resistant`,
+  `climate-resistant`, `stain-resistant` and `easier-supply`, wherever the other
+  goals work (one search, a list, what to relax, CSV, command line, app).
+  - Resistance classes are compared only within one test. Which maker's property
+    comes from which test was established from the makers' own descriptions and
+    is one table (`glassmatch/durability.py`, `docs/VALIDATION.md` section 15);
+    anything else is `unknown`, with both tests named. HOYA's `.agf` "climate"
+    class, for one, is its powder test in water.
+  - Gains and trade-offs give the classes and the test: *acid resistance 53.3 to
+    2.2 (ISO 8424)*. An attack that cannot be compared is named.
+  - Supply compares what makers state and only where it means the same: still made
+    or not; CDGM's or HIKARI's melt frequency; SCHOTT's or OHARA's on-request
+    glasses. It is not availability.
+  - Searches without these goals give the same results as before.
+
 - **What to relax when Find Alternatives finds nothing** (`glassmatch/relax.py`,
   command line and app). When no material is inside the limits and known to
   meet the goals, up to four single changes are suggested, the smallest
@@ -70,7 +85,8 @@ the patch version, schema/format changes bump the minor version.
   alternative, what differs, what makers state, and what to relax where there
   is none; then the first few alternatives to each. One CSV holds everything,
   with units, settings and data version. Unknown and shared names are
-  reported with the choices and do not stop the rest. Each answer is that of
+  reported with the choices and do not stop the rest. A damaged UTF-16 file is
+  refused with a reason. Each answer is that of
   a single search; 50 materials take about half the time of 50 searches.
 
 - **How well Find Alternatives recovers the makers' stated equivalents**

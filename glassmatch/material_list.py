@@ -112,7 +112,11 @@ def read_text(text: str) -> list:
 def read_file(name: str, data: bytes) -> list:
     """Entries of a file, by its extension: a lens file or a list."""
     fmt = Path(name).suffix.lstrip(".").lower()
-    text, _ = lens.file_text(data)
+    try:
+        text, _ = lens.file_text(data)
+    except UnicodeDecodeError:
+        raise ListError(f"{name} is damaged or cut short: it starts as UTF-16 "
+                        "text but does not read as such") from None
     if fmt not in LENS_TYPES:
         return read_text(text)
     try:
@@ -311,7 +315,8 @@ def everything(answer: ListAnswer) -> pd.DataFrame:
                    if r.goals else {}),
                 **{k: v for p, h in _HEADINGS.items()
                    for k, v in ((h, a[p]), (f"{h} difference", a[f"d_{p}"]))},
-                "differs in": a["differs"], "not compared (no data)": a["not_compared"],
+                "differs in": a["differs"],
+                gm_goals.not_compared_heading(r.goals): a["not_compared"],
                 "maker's cross-reference": a["cross_reference"], "supply": a["supply"],
                 "relative cost (maker's own scale)": a["relative_cost"],
                 "index basis": a["n_basis"],
