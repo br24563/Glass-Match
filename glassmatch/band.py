@@ -184,13 +184,10 @@ def measurement_temperature_c(name: str):
 
 def material_keys(db) -> dict:
     """glass_id -> material: literature pages of one crystal (different
-    authors, temperatures, rays) share their material; every other glass is
-    its own material."""
-    g = db.glasses
-    return {gid: (f"RII:{fam}" if mid == "RII" else gid)
-            for gid, mid, fam in zip(g["glass_id"].astype(str),
-                                     g["manufacturer_id"].astype(str),
-                                     g["glass_family"].astype(str))}
+    authors, temperatures, rays) share their material, as do other entries
+    known to be one (glassmatch.same_material, which has the rule)."""
+    from glassmatch.same_material import material_keys as keys
+    return keys(db)
 
 
 def room_temperature_mask(names):

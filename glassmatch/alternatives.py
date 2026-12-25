@@ -43,7 +43,7 @@ import numpy as np
 import pandas as pd
 
 from glassmatch import band as gm_band
-from glassmatch import crossref, durability, supply
+from glassmatch import crossref, durability, same_material, supply
 from glassmatch import goals as gm_goals
 from glassmatch import relax as gm_relax
 
@@ -204,12 +204,19 @@ def bands_with_index(db, glass_id: str) -> list:
 
 
 def _siblings(db, keys: dict, usable: pd.Series) -> dict:
-    """material -> its literature pages that can stand for it."""
+    """material -> its literature pages that can stand for it. Only those:
+    another entry of the material, such as a mirror's, is not used for it."""
     out = {}
-    for gid, key in keys.items():
-        if key != gid and usable.get(gid, False):
-            out.setdefault(key, []).append(gid)
+    for gid in _literature(db):
+        if usable.get(gid, False):
+            out.setdefault(keys[gid], []).append(gid)
     return out
+
+
+def _literature(db) -> list:
+    g = db.glasses
+    return list(g["glass_id"].astype(str)[g["manufacturer_id"].astype(str)
+                                          == same_material.LITERATURE])
 
 
 def _number(v) -> float:
@@ -256,14 +263,20 @@ class Shared:
             self._index[triad] = _index_table(self.db, self.summary, triad)
         return self._index[triad]
 
+    @cached_property
+    def literature(self) -> set:
+        return set(_literature(self.db))
+
     def transmits(self, g, triad) -> tuple:
-        """(internal transmittance over the band, basis); triad None: visible."""
+        """(internal transmittance over the band, basis); triad None: visible.
+        Literature pages answer for each other; no other entry gives or takes."""
         if (g, triad) not in self._transmits:
             lo_um, hi_um = ((0.4, 0.7) if triad is None
                             else (triad[0] / 1000.0, triad[2] / 1000.0))
             self._transmits[g, triad] = _transmission(
                 self.db, g, lo_um, hi_um, self.thickness_mm,
-                [p for p in self.pages.get(self.keys[g], []) if p != g])
+                [p for p in self.pages.get(self.keys[g], []) if p != g]
+                if g in self.literature else [])
         return self._transmits[g, triad]
 
     def figure(self, g, metric: str, triad):
@@ -376,14 +389,17 @@ def find_alternatives(db, glass_id: str, band="auto", limits: dict | None = None
     if not same_maker:
         could &= summary["manufacturer_id"] != summary.loc[gid, "manufacturer_id"]
     pool = could & (away <= far)
+    mirror = summary["data_tier"] == "unverified_mirror"
     left_out = {}
     for name, drop, on in (
             ("obsolete", summary["status"] == "obsolete", not include_obsolete),
-            ("mirror", summary["data_tier"] == "unverified_mirror",
-             not include_mirrors)):
+            ("mirror", mirror, not include_mirrors)):
         left_out[name] = drop & on
         if on:
-            result.hidden[name] = int((pool & drop & (away <= 1 + 1e-9)).sum())
+            near = pool & (away <= 1 + 1e-9)
+            # Materials, not entries, and none that is listed all the same.
+            result.hidden[name] = len(set(keys[near & drop])
+                                      - set(keys[near & ~drop]))
             pool &= ~drop
 
     graded = gm_goals.GRADED if any(gm_goals.GOALS[n].graded for n in goals) else ()
@@ -412,7 +428,8 @@ def find_alternatives(db, glass_id: str, band="auto", limits: dict | None = None
             **{k: left_out[k][at] for k in left_out}}, index=at)
 
         def name(g) -> str:
-            return (keys[g].removeprefix("RII:") if keys[g] != g else
+            return (keys[g].removeprefix("RII:")
+                    if same_material.is_compound(keys[g]) else
                     f"{summary.at[g, 'glass']} ({summary.at[g, 'manufacturer_id']})")
         return gm_relax.suggest(
             near, lim, dict(limits or {}), goals,
@@ -472,6 +489,12 @@ def find_alternatives(db, glass_id: str, band="auto", limits: dict | None = None
                 else f"limits {OUTSIDE_FACTOR:g} times wider")
         if not result.suggestions:
             result.reason += f"; {gm_relax.NOTHING_HELPS}"
+
+    # A verified entry stands for its material, unless only the mirror's
+    # figures are known to meet the goals.
+    verified = {(keys[g], states.get(g, "met")) for g in ids if not mirror[g]}
+    ids = [g for g in ids if not mirror[g]
+           or not verified & {(keys[g], "met"), (keys[g], states.get(g, "met"))}]
 
     listed = crossref.partners(db.equivalents, gid)
 
