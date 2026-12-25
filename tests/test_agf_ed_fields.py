@@ -11,9 +11,11 @@ A missing CTE is missing, not a reason to throw away a real measurement, and
 CTE(-30/+70) and CTE(20/+300) are different quantities that must never be
 collapsed into one property.
 """
+import pandas as pd
 import pytest
 
 from glassmatch.importers.agf import parse_agf_text
+from glassmatch.validation import validate_property_frame
 
 NM = "NM {name} 1 1 517642.251 {nd} 64.17 0 1\n"
 
@@ -83,3 +85,13 @@ def test_density_gate_follows_material_class(mc, ed, accepted):
 def test_dpgf_unaffected_by_the_decoupling():
     got = _props("ED 0.000000 8.200000 2.300000 -0.000600 0\n")
     assert got["dPgF"] == pytest.approx([-0.0006])
+
+
+def test_a_crystal_sized_cte_is_read():
+    """Halide crystals expand far more than glass (CsI about 49e-6/K); an
+    exported catalog must give the value back on import."""
+    got = _props("ED 49.000000 0.000000 4.500000 0.000000 0\n", "crystal")
+    assert got["cte"] == [49.0]
+    assert validate_property_frame(pd.DataFrame(
+        [{"glass_id": "TEST-TESTG", "property": "cte", "value": 49.0,
+          "unit": "1e-6/K", "source_id": "TEST-AGF"}])) == []

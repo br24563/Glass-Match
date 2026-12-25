@@ -22,7 +22,7 @@ All rows carry data_type='manufacturer' + caller-supplied source_id.
 """
 from __future__ import annotations
 
-from glassmatch.validation import (DEFAULT_DENSITY_RANGE,
+from glassmatch.validation import (CTE_RANGE, DEFAULT_DENSITY_RANGE,
                                    DENSITY_RANGES_BY_CLASS)
 
 FAMILY_GUESS = (
@@ -599,10 +599,10 @@ def _ed_block(cur: dict, nums: list, source_id: str) -> None:
     """
     gid = cur["glass_row"]["glass_id"]
     mclass = str(cur["glass_row"].get("material_class") or "oxide_glass")
-    if len(nums) >= 1 and 0 < nums[0] < 30:
+    if len(nums) >= 1 and CTE_RANGE[0] < nums[0] < CTE_RANGE[1]:
         cur["props"].append(_prop(gid, "cte", nums[0], "1e-6/K", "",
                                   source_id, ".agf ED record (CTE -30/+70)."))
-    if len(nums) >= 2 and 0 < nums[1] < 30:
+    if len(nums) >= 2 and CTE_RANGE[0] < nums[1] < CTE_RANGE[1]:
         cur["props"].append(_prop(gid, "cte_20_300", nums[1], "1e-6/K", "",
                                   source_id, ".agf ED record (CTE 20/+300)."))
     if len(nums) >= 3:
