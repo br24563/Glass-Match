@@ -6,6 +6,8 @@ the patch version, schema/format changes bump the minor version.
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-25 (data version 2026.12.25)
+
 ### Fixed - edited data in a running app
 - **Edited data files now show without restarting the app.** It kept the first data it had read: the fingerprint meant to refresh it was passed in an argument Streamlit leaves out of its cache key. The fingerprint is also taken once per page run, so files that change while a page is being built don't leave old results under the new data.
 
@@ -38,7 +40,7 @@ the patch version, schema/format changes bump the minor version.
 
 ### Crystal properties and dn/dT
 - Absorption coefficients measured at one laser line are recorded as points with their sample (CVD ZnSe and CVD ZnS at 10.6 µm, both disputed) and shown in Glass Detail and `info`; they never stand for a band. No new LWIR transmission value: docs/VALIDATION.md section 11 lists what was searched.
-- Density and CTE for more cubic crystals: of 230 current crystal entries, density now on 72 (was 45) and CTE on 59 (was 39). Sources whose terms forbid reproduction are not used.
+- Density and CTE for more cubic crystals: of 230 current crystal entries, density now on 79 (was 45) and CTE on 56 (was 39), with 12 more stated by axis. Sources whose terms forbid reproduction are not used.
 - Transcribed dn/dT for BaF2, SrF2, CaF2, Ge, Si, NaCl, KBr, KCl and LiF, each with wavelength, temperature and basis. `thermal.dn_dt` uses it at a stated wavelength or between two of one source.
 - Values on which good sources disagree are shown as disputed and never used.
 - Anisotropic crystals (sapphire, MgF2) show CTE parallel and perpendicular to c, and MgF2 dn/dT per ray, with the axis stated; an axis value is never used as an isotropic one. Quartz and fused silica are told apart page by page and get density (quartz), CTE and dn/dT (fused silica).
