@@ -308,3 +308,54 @@ def test_same_glass_type_agrees_across_makers(shipped):
         a = db.property_value("OHARA-S-BSL7", prop)
         b = db.property_value("SCHOTT-N-BK7", prop)
         assert a == pytest.approx(b, rel=tol), prop
+
+
+# SUMITA layout: a version line, then the header. The glass name stands in the
+# unlabelled column to the right of "GTYPE", which is the six-digit code.
+SUMITA_HEAD = ["No.", "GTYPE", None, "vd", "nD", "nd", "Tg", "At", "PF"]
+
+
+def _sumita(tmp_path, rows, head=SUMITA_HEAD):
+    return _book(tmp_path / "sumita.xlsx",
+                 {"Ver.14.02.01": [["Ver 14.02.01"], head] + rows})
+
+
+SUMITA_NAMES = {name_key(n): f"SUMITA-{n.upper()}" for n in ("K-CaFK95", "K-BOC30")}
+SUMITA_ROWS = [[1, 434950, "K-CaFK95", 95, 1.43422, 1.43425, 431, 450, "C"],
+               [2, "007262", "K-BOC30", 26.2, 2.0, 2.0072, 600, 640, None],
+               [3, 516641, "K-NEW1", 64.1, 1.5, 1.51633, 550, 590, "A"]]
+
+
+def test_sumita_transition_and_not_yield_point_is_tg(tmp_path):
+    df, rep = import_maker_xlsx(
+        _sumita(tmp_path, SUMITA_ROWS), "SUMITA", "T", SUMITA_NAMES,
+        catalog_nd_vd={"SUMITA-K-CAFK95": (1.43425, 95.0)})
+    tg = df[df["property"] == "tg"].set_index("glass_id")
+    assert tg["value"].to_dict() == {"SUMITA-K-CAFK95": 431, "SUMITA-K-BOC30": 600}
+    assert set(tg["unit"]) == {"C"}
+    assert "expansion curve" in tg["notes"].iloc[0]
+    assert set(df["property"]) == {"tg"}
+    assert not rep["nd_vd"] and rep["unmatched"] == ["Ver.14.02.01: K-NEW1"]
+    # A blank frequency means "ask", not "rare".
+    assert rep["attrs"] == {"SUMITA-K-CAFK95": {"production_frequency": "C"}}
+
+
+def test_sumita_name_column_must_stay_unlabelled(tmp_path):
+    head = [h or "Lot" for h in SUMITA_HEAD]
+    with pytest.raises(ValueError, match="GTYPE"):
+        import_maker_xlsx(_sumita(tmp_path, SUMITA_ROWS, head), "SUMITA", "T",
+                          SUMITA_NAMES)
+
+
+def test_shipped_sumita_transition_temperatures():
+    """The workbook gives T_g for 124 glasses; the moulded "(M)" entries and
+    the glasses it does not list stay without one."""
+    db = load_default_database()
+    s = db.summary_frame().set_index("glass_id")
+    p = db.properties
+    p = p[(p["property"] == "tg") & p["glass_id"].str.startswith("SUMITA-")]
+    assert len(p) == 124 and set(p["unit"]) == {"C"}
+    assert set(p["source_id"]) == {"SUMITA-XLSX-2026-11-26"}
+    assert s.loc["SUMITA-K-CAFK95", "tg"] == 431
+    pressed = s[(s["manufacturer_id"] == "SUMITA") & s["glass"].str.contains(r"\(M\)")]
+    assert len(pressed) and pressed["tg"].isna().all()

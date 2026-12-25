@@ -8,7 +8,7 @@ in the terms its source defines:
 * caution - inquiry / special / melt status (made on request or in
             campaigns); the lowest production frequency in the maker's own
             scale (CDGM "D": melted every 2+ years; HIKARI "D": least
-            frequent); relative cost >= 10 times the maker's reference glass
+            frequent; SUMITA "C": low); relative cost >= 10 times the maker's reference glass
             (the .agf / workbook figure, relative to N-BK7, S-BSL7, H-K9L ...
             as each maker defines it - not comparable across makers beyond
             that).
@@ -20,8 +20,10 @@ time) are not guessed.
 on the scales where two statements mean the same (grades()):
 
 * still made against no longer made, at any maker;
-* melt frequency, within CDGM (MA, A, B, C, D) and within HIKARI (A, B, C, D):
-  CDGM counts melts a year, HIKARI says "high" or "low", so not between them;
+* melt frequency, within CDGM (MA, A, B, C, D), within HIKARI (A, B, C, D) and
+  within SUMITA (A very high, B high, C low): CDGM counts melts a year, the
+  others say "high" or "low", so not between them. SUMITA leaves most glasses
+  without a letter and asks to be contacted; those are unknown;
 * kept as a preferred glass against made on request ("inquiry", "special
   order"), within SCHOTT and within OHARA, who state both.
 
@@ -40,6 +42,7 @@ COST_CAUTION = 10.0
 FREQUENCY_MEANING = {
     "CDGM": {"D": "melted every 2+ years (CDGM melt frequency D)"},
     "HIKARI": {"D": "least frequent production (HIKARI production frequency D)"},
+    "SUMITA": {"C": "low frequency of production (SUMITA production frequency C)"},
 }
 STATUS_TEXT = {
     "obsolete": ("high", "no longer produced (catalog status: obsolete)"),
@@ -50,7 +53,8 @@ STATUS_TEXT = {
 
 
 # Best first. "NEW" (CDGM) is no frequency.
-FREQUENCY_SCALE = {"CDGM": ("MA", "A", "B", "C", "D"), "HIKARI": ("A", "B", "C", "D")}
+FREQUENCY_SCALE = {"CDGM": ("MA", "A", "B", "C", "D"), "HIKARI": ("A", "B", "C", "D"),
+                   "SUMITA": ("A", "B", "C")}
 # SCHOTT: preferred glasses are usually in stock, inquiry glasses are made to
 # order (Optical Glass 2020 pocket catalog, sections 9.1 and 9.2; the sheets of
 # its workbook). OHARA: the glasses its .agf marks preferred against those of its

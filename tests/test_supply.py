@@ -17,6 +17,10 @@ def test_maker_scales_are_not_reinterpreted():
     # Frequency letters only mean something in the maker that defines them.
     assert supply_flags({"manufacturer_id": "SCHOTT", "production_frequency": "D"}) == []
     assert supply_flags({"manufacturer_id": "CDGM", "production_frequency": "B"}) == []
+    assert supply_flags({"manufacturer_id": "SUMITA", "production_frequency": "B"}) == []
+    [(level, text)] = supply_flags({"manufacturer_id": "SUMITA",
+                                    "production_frequency": "C"})
+    assert level == "caution" and "SUMITA" in text
     assert supply_flags({"relative_cost": 9.9}) == []
     assert supply_flags({"relative_cost": "n/a"}) == []
 

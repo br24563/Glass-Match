@@ -164,6 +164,15 @@ PROPERTY_SOURCES = [
               "2026-04-14, git blob e9204cd4) because HOYA's site refused "
               "connections on 2026-10-28. HOYA's current edition is dated "
               "2026-06-01."),
+    dict(sid="SUMITA-XLSX-2026-11-26", mfr="SUMITA", layout="SUMITA",
+         agf="SUMITA-AGF-2026-08-26",
+         path=OFFICIAL / "sumita" / "glassdata_ver14.02_cn.xlsx",
+         url="https://www.sumita-opt.co.jp/en/download/",
+         published="2026-11-26", accessed="2026-12-25",
+         note="SUMITA glass data workbook Ver. 14.02.01: T_g and production "
+              "frequency. No terms of reuse are stated on the site or in the "
+              "file (read 2026-12-25). SUMITA's data book (PDF, Ver. 14.01) is "
+              "locked against copying text; no value comes from it."),
 ]
 
 # Makers with no current public catalog: the mirror stays their only source.
@@ -492,6 +501,27 @@ def _correct_from_workbook(props, sell, nd_vd):
     return props, sell
 
 
+def _workbooks_only(norm, only) -> None:
+    """Replace the rows of the named workbooks and nothing else: the tables
+    are kept as text, so every other row stays as it is."""
+    glasses, props, sources = (
+        pd.read_csv(norm / f"{n}.csv", dtype=str, keep_default_na=False)
+        for n in ("glasses", "properties", "sources"))
+    props, rows, attrs, _ = _property_sources([glasses, props], only)
+    for gid, a in attrs.items():
+        glasses.loc[glasses["glass_id"] == gid, list(a)] = list(a.values())
+    sources = sources[~sources["source_id"].isin([r["source_id"] for r in rows])]
+    sources = pd.concat([sources, pd.DataFrame(rows)], ignore_index=True)
+    for name, frame, keys in (("glasses", glasses, None),
+                              ("properties", props, ["glass_id", "property"]),
+                              ("sources", sources, None)):
+        if keys:
+            frame = frame.sort_values(keys, kind="stable")
+        frame.to_csv(norm / f"{name}.csv", index=False, lineterminator="\n")
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "build_data_manifest.py")],
+                   check=True)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--all", action="store_true")
@@ -530,6 +560,10 @@ def main() -> None:
         jobs = [j for j in jobs if j["sid"] in args.only]
         mirrors = [(f, m) for f, m in mirrors
                    if f"{m}-AGF-NZHAGEN-MIRROR" in args.only]
+    books = [j for j in PROPERTY_SOURCES
+             if j["sid"] in args.only and Path(j["path"]).exists()]
+    if books and not jobs and not mirrors:
+        return _workbooks_only(norm, args.only)
     if not jobs and not mirrors:
         print("No staged catalogs found. Nothing to merge.")
         return

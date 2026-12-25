@@ -168,7 +168,8 @@ def _easier(a, b):
 
 def test_supply_order_of_each_scale():
     for maker, scale in (("CDGM", ["MA", "A", "B", "C", "D"]),
-                         ("HIKARI", ["A", "B", "C", "D"])):
+                         ("HIKARI", ["A", "B", "C", "D"]),
+                         ("SUMITA", ["A", "B", "C"])):
         steps = [_supply(manufacturer_id=maker, status="standard",
                          production_frequency=f) for f in scale]
         for i, a in enumerate(steps):
@@ -208,6 +209,20 @@ def test_statements_that_do_not_mean_the_same_are_unknown():
         assert g != g
         assert gm_goals.state({"easier-supply": 1}, {"supply": cdgm},
                               {"supply": other}).startswith("unknown: supply")
+
+
+def test_sumita_frequency_only_within_sumita_and_only_if_stated():
+    rare = _supply(manufacturer_id="SUMITA", status="standard", production_frequency="C")
+    often = _supply(manufacturer_id="SUMITA", status="standard", production_frequency="A")
+    assert _easier(rare, often) == 2
+    for other in (
+            _supply(manufacturer_id="HIKARI", status="standard",
+                    production_frequency="A"),
+            _supply(manufacturer_id="SUMITA", status="standard"),
+            _supply(manufacturer_id="SUMITA", status="standard",
+                    production_frequency="D")):         # SUMITA has no D
+        g = _easier(rare, other)
+        assert g != g
 
 
 def test_a_price_is_not_supply():
