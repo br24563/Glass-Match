@@ -361,7 +361,7 @@ def test_readme_database_table_matches_the_shipped_data():
         "verified dispersion curves": len(verified & gids),
         "archived non-dispersable": len(archived & gids),
         "with no curve": len(gids - set(sm["glass_id"].astype(str))),
-        "CC0 crystal pages": int(counts[_CRYSTAL_MAKER]),
+        "CC0 literature pages": int(counts[_CRYSTAL_MAKER]),
     }
     for phrase, want in actual.items():
         m = re.search(rf"([\d,]+) {re.escape(phrase)}", total_row)

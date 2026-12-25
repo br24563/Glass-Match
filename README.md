@@ -409,8 +409,8 @@ add a manufacturer without writing any Python. Release history is in
 | LZOS / Corning | 150 | nzhagen/zemaxglass mirror, vintage unknown (no public catalog found) — verify before design |
 | Vitron IG / NHG IRG2xx / Amorphous Materials AMTIR | 17 | Chalcogenide glasses, current, from the makers' own data sheets and NHG's workbook (2026-12-25) |
 | IR (generic/LightPath/Umicore) | 63 | LightPath BD-2 and BD6 from LightPath's data sheets; the other 61 from the nzhagen/zemaxglass mirror, hidden by default: chalcogenides, crystals and IR oxide glasses. IR mode applies |
-| Polymers (Zeon/Arton/Topas/Archer) + RPO moldables | 70 | Polymer/moldable classes |
-| **Total** | **2,978** | 2,806 verified dispersion curves · 21 archived non-dispersable · 151 with no curve · 232 CC0 crystal pages · 67k transmission rows · 143k tabulated n/k samples |
+| Polymers (Zeon/Arton/Topas/Archer) + RPO moldables | 70 | Polymer/moldable classes. The Zeon, Arton, Topas and Archer entries are mirrors, hidden by default; measured PMMA, PS, PC and E48R are among the literature pages |
+| **Total** | **2,983** | 2,811 verified dispersion curves · 21 archived non-dispersable · 151 with no curve · 237 CC0 literature pages · 67k transmission rows · 143k tabulated n/k samples |
 
 1,202 glasses are marked obsolete, from each catalog's own status field (or,
 for HIKARI, absence from the current catalog); the whole-database browse view hides

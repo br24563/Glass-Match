@@ -60,6 +60,8 @@ MIRROR_ENTRIES = {
     "INFRARED-SPINEL": ("RII:Magnesium aluminate (spinel)", _COMPOUND),
     "INFRARED-SRF2": ("RII:Strontium fluoride", _COMPOUND),
     "INFRARED-ZNSE": ("RII:Zinc selenide", _COMPOUND),
+    "ZEON-E48R": ("RII:Zeonex E48R", "the page measures the grade the mirror "
+                                   "names; n_d agrees to 0.001"),
     "INFRARED-CLRTR_OLD": ("INFRARED-CLEARTRAN",
                            "Cleartran, from an older data sheet"),
     "INFRARED-AMTIR1": ("AMI-AMTIR-1", "the maker's own glass name; the index "

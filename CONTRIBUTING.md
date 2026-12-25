@@ -171,7 +171,8 @@ tables, only when those PDFs change; needs `pypdf`), `python scripts/merge_agf.p
 `python scripts/merge_refractiveindex.py`, then `python scripts/merge_dndt.py`
 (the makers' measured dn/dT tables; check them with
 `python scripts/validate_dndt.py`), and last `python scripts/merge_chalcogenides.py`
-(data sheets of infrared glasses; needs `pypdf`). Each re-runs
+(data sheets of infrared glasses; needs `pypdf`), then
+`python scripts/merge_polymers.py` (measured polymer pages). Each re-runs
 `scripts/verify_ir_dispersion.py`, which needs both the catalog rows and the
 refractiveindex.info reference pages. Both merges keep the CSVs sorted, so the
 diff shows only what actually changed.

@@ -42870,6 +42870,12 @@ RII-DIAMOND-TAYLOR,n_at_reference,2.3943010160032006,,656.3,interpolated,RII-DIA
 RII-DIAMOND-TAYLOR,n_at_reference,2.376019533888133,,1000.0,interpolated,RII-DIAMOND-TAYLOR,Linear interpolation between tabulated samples near 1.0 um from the cited reference.
 RII-DIAMOND-TAYLOR,wl_max_um,1.689784,um,,literature,RII-DIAMOND-TAYLOR,Highest tabulated wavelength.
 RII-DIAMOND-TAYLOR,wl_min_um,0.1929754,um,,literature,RII-DIAMOND-TAYLOR,Lowest tabulated wavelength.
+RII-E48R-SULTANOVA,wl_min_um,0.4368,um,,literature,RII-E48R-SULTANOVA,Lowest wavelength the cited fit is valid over.
+RII-E48R-SULTANOVA,wl_max_um,1.052,um,,literature,RII-E48R-SULTANOVA,Highest wavelength the cited fit is valid over.
+RII-E48R-SULTANOVA,n_at_reference,1.5377218667457375,,486.1,calculated,RII-E48R-SULTANOVA,Evaluated from the refractiveindex.info formula 2 1-term Sellmeier fit; not a tabulated value.
+RII-E48R-SULTANOVA,n_at_reference,1.5305139316499854,,587.6,calculated,RII-E48R-SULTANOVA,Evaluated from the refractiveindex.info formula 2 1-term Sellmeier fit; not a tabulated value.
+RII-E48R-SULTANOVA,n_at_reference,1.5274745170041768,,656.3,calculated,RII-E48R-SULTANOVA,Evaluated from the refractiveindex.info formula 2 1-term Sellmeier fit; not a tabulated value.
+RII-E48R-SULTANOVA,n_at_reference,1.5206187058279372,,1000.0,calculated,RII-E48R-SULTANOVA,Evaluated from the refractiveindex.info formula 2 1-term Sellmeier fit; not a tabulated value.
 RII-GAAS-ADACHI,n_at_reference,4.185892768959436,,486.1,interpolated,RII-GAAS-ADACHI,Linear interpolation between tabulated samples near 0.4861 um from the cited reference.
 RII-GAAS-ADACHI,n_at_reference,3.7851147659063624,,587.6,interpolated,RII-GAAS-ADACHI,Linear interpolation between tabulated samples near 0.5876 um from the cited reference.
 RII-GAAS-ADACHI,n_at_reference,3.6930434146341464,,656.3,interpolated,RII-GAAS-ADACHI,Linear interpolation between tabulated samples near 0.6563 um from the cited reference.
@@ -43447,6 +43453,30 @@ RII-NACL-QUERRY,n_at_reference,1.5,,10000.0,interpolated,RII-NACL-QUERRY,Linear 
 RII-NACL-QUERRY,n_at_reference,1.4820161901481226,,12000.0,interpolated,RII-NACL-QUERRY,Linear interpolation between tabulated samples near 12.0 um from the cited reference.
 RII-NACL-QUERRY,wl_max_um,166.6667,um,,literature,RII-NACL-QUERRY,Highest tabulated wavelength.
 RII-NACL-QUERRY,wl_min_um,0.22,um,,literature,RII-NACL-QUERRY,Lowest tabulated wavelength.
+RII-PC-SULTANOVA,wl_min_um,0.4368,um,,literature,RII-PC-SULTANOVA,Lowest wavelength the cited fit is valid over.
+RII-PC-SULTANOVA,wl_max_um,1.052,um,,literature,RII-PC-SULTANOVA,Highest wavelength the cited fit is valid over.
+RII-PC-SULTANOVA,n_at_reference,1.599604383013915,,486.1,calculated,RII-PC-SULTANOVA,Evaluated from the refractiveindex.info formula 2 1-term Sellmeier fit; not a tabulated value.
+RII-PC-SULTANOVA,n_at_reference,1.5847585719604393,,587.6,calculated,RII-PC-SULTANOVA,Evaluated from the refractiveindex.info formula 2 1-term Sellmeier fit; not a tabulated value.
+RII-PC-SULTANOVA,n_at_reference,1.5786052146114866,,656.3,calculated,RII-PC-SULTANOVA,Evaluated from the refractiveindex.info formula 2 1-term Sellmeier fit; not a tabulated value.
+RII-PC-SULTANOVA,n_at_reference,1.5649508007508908,,1000.0,calculated,RII-PC-SULTANOVA,Evaluated from the refractiveindex.info formula 2 1-term Sellmeier fit; not a tabulated value.
+RII-PMMA-BEADIE,wl_min_um,0.42,um,,literature,RII-PMMA-BEADIE,Lowest wavelength the cited fit is valid over.
+RII-PMMA-BEADIE,wl_max_um,1.62,um,,literature,RII-PMMA-BEADIE,Highest wavelength the cited fit is valid over.
+RII-PMMA-BEADIE,n_at_reference,1.4983657244204382,,486.1,calculated,RII-PMMA-BEADIE,Evaluated from the refractiveindex.info formula 3 Polynomial fit; not a tabulated value.
+RII-PMMA-BEADIE,n_at_reference,1.4925258261424659,,587.6,calculated,RII-PMMA-BEADIE,Evaluated from the refractiveindex.info formula 3 Polynomial fit; not a tabulated value.
+RII-PMMA-BEADIE,n_at_reference,1.4900659704496255,,656.3,calculated,RII-PMMA-BEADIE,Evaluated from the refractiveindex.info formula 3 Polynomial fit; not a tabulated value.
+RII-PMMA-BEADIE,n_at_reference,1.4841071147326261,,1000.0,calculated,RII-PMMA-BEADIE,Evaluated from the refractiveindex.info formula 3 Polynomial fit; not a tabulated value.
+RII-PMMA-SULTANOVA,wl_min_um,0.4368,um,,literature,RII-PMMA-SULTANOVA,Lowest wavelength the cited fit is valid over.
+RII-PMMA-SULTANOVA,wl_max_um,1.052,um,,literature,RII-PMMA-SULTANOVA,Highest wavelength the cited fit is valid over.
+RII-PMMA-SULTANOVA,n_at_reference,1.4971075977699912,,486.1,calculated,RII-PMMA-SULTANOVA,Evaluated from the refractiveindex.info formula 2 1-term Sellmeier fit; not a tabulated value.
+RII-PMMA-SULTANOVA,n_at_reference,1.4906163634505356,,587.6,calculated,RII-PMMA-SULTANOVA,Evaluated from the refractiveindex.info formula 2 1-term Sellmeier fit; not a tabulated value.
+RII-PMMA-SULTANOVA,n_at_reference,1.4878775474346289,,656.3,calculated,RII-PMMA-SULTANOVA,Evaluated from the refractiveindex.info formula 2 1-term Sellmeier fit; not a tabulated value.
+RII-PMMA-SULTANOVA,n_at_reference,1.4816962677237104,,1000.0,calculated,RII-PMMA-SULTANOVA,Evaluated from the refractiveindex.info formula 2 1-term Sellmeier fit; not a tabulated value.
+RII-PS-SULTANOVA,wl_min_um,0.4368,um,,literature,RII-PS-SULTANOVA,Lowest wavelength the cited fit is valid over.
+RII-PS-SULTANOVA,wl_max_um,1.052,um,,literature,RII-PS-SULTANOVA,Highest wavelength the cited fit is valid over.
+RII-PS-SULTANOVA,n_at_reference,1.605787231342864,,486.1,calculated,RII-PS-SULTANOVA,Evaluated from the refractiveindex.info formula 2 1-term Sellmeier fit; not a tabulated value.
+RII-PS-SULTANOVA,n_at_reference,1.591626271017726,,587.6,calculated,RII-PS-SULTANOVA,Evaluated from the refractiveindex.info formula 2 1-term Sellmeier fit; not a tabulated value.
+RII-PS-SULTANOVA,n_at_reference,1.5857446352776388,,656.3,calculated,RII-PS-SULTANOVA,Evaluated from the refractiveindex.info formula 2 1-term Sellmeier fit; not a tabulated value.
+RII-PS-SULTANOVA,n_at_reference,1.5726677676716987,,1000.0,calculated,RII-PS-SULTANOVA,Evaluated from the refractiveindex.info formula 2 1-term Sellmeier fit; not a tabulated value.
 RII-SI-ASPNES,n_at_reference,4.382926315789474,,486.1,interpolated,RII-SI-ASPNES,Linear interpolation between tabulated samples near 0.4861 um from the cited reference.
 RII-SI-ASPNES,n_at_reference,3.9766268656716415,,587.6,interpolated,RII-SI-ASPNES,Linear interpolation between tabulated samples near 0.5876 um from the cited reference.
 RII-SI-ASPNES,n_at_reference,3.8416611570247934,,656.3,interpolated,RII-SI-ASPNES,Linear interpolation between tabulated samples near 0.6563 um from the cited reference.

@@ -6,6 +6,10 @@ the patch version, schema/format changes bump the minor version.
 
 ## [Unreleased]
 
+### Optical polymers
+- Measured PMMA (two), polystyrene, polycarbonate and Zeonex E48R pages from refractiveindex.info, with dispersion (`scripts/merge_polymers.py`). The mirror's E48R is linked to the measured one.
+- No maker's polymer data is added: each maker's terms forbid reuse, are unclear or could not be read; see docs/VALIDATION.md section 18.
+
 ### Fixed (code review)
 - The absorption of a thin film no longer stands for the bulk crystal's: one ZnSe film made bulk ZnSe's visible transmission "missing" (now 76.3 %) and lowered the NIR one (87.9 to 96.4 %); one silicon film did the same in the SWIR (now 54.7 %). No list of alternatives changes.
 - A goal of less than one class (`acid-resistant=0.1`) works for a glass that is already in the best class, by the second digit.

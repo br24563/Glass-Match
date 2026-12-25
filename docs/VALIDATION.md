@@ -736,8 +736,8 @@ Best on the tuning part: index and V weights doubled.
 
 | Setting | Pairs | Inside limits | Top 1 | Top 3 | Top 1 in maker | Top 3 in maker | List: median | mean | longest |
 |---|---|---|---|---|---|---|---|---|---|
-| default | 486 | 482 (99.2%) | 99 (20.4%) | 296 (60.9%) | 412 (84.8%) | 472 (97.1%) | 12 | 16.7 | 43 |
-| index and V weights doubled | 486 | 482 (99.2%) | 105 (21.6%) | 295 (60.7%) | 415 (85.4%) | 474 (97.5%) | 12 | 16.7 | 43 |
+| default | 486 | 482 (99.2%) | 99 (20.4%) | 296 (60.9%) | 412 (84.8%) | 472 (97.1%) | 12 | 16.8 | 43 |
+| index and V weights doubled | 486 | 482 (99.2%) | 105 (21.6%) | 295 (60.7%) | 415 (85.4%) | 474 (97.5%) | 12 | 16.8 | 43 |
 
 **V limit 2 against the default**
 
@@ -745,10 +745,10 @@ Best on the tuning part: index and V weights doubled.
 |---|---|---|---|---|---|---|---|
 | held back | glass code match only (CDGM-PDF-2026-09) | 197 | 0 (0.0%) | 161 (81.7%) | 162 (82.2%) | 15.8 | 12.6 |
 | held back | glass code match only, in brackets (CDGM-PDF-2026-09) | 12 | 0 (0.0%) | 5 (41.7%) | 5 (41.7%) | 20.3 | 16.9 |
-| held back | in comparative table (OHARA-XREF-WEB-2026-12-24) | 110 | 0 (0.0%) | 94 (85.5%) | 94 (85.5%) | 17.3 | 14.5 |
+| held back | in comparative table (OHARA-XREF-WEB-2026-12-24) | 110 | 0 (0.0%) | 94 (85.5%) | 94 (85.5%) | 17.4 | 14.5 |
 | held back | in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24) | 25 | 0 (0.0%) | 20 (80.0%) | 20 (80.0%) | 21.6 | 17.8 |
 | held back | similar glass (HIKARI-XLSX-2025-06-01) | 172 | 0 (0.0%) | 160 (93.0%) | 160 (93.0%) | 13.3 | 10.9 |
-| held back | similar glass (OHARA-XREF-SHEET-2026-01) | 32 | 0 (0.0%) | 30 (93.8%) | 31 (96.9%) | 13.9 | 11.9 |
+| held back | similar glass (OHARA-XREF-SHEET-2026-01) | 32 | 0 (0.0%) | 30 (93.8%) | 31 (96.9%) | 14 | 11.9 |
 | tuning | glass code match only (CDGM-PDF-2026-09) | 582 | 0 (0.0%) | 440 (75.6%) | 445 (76.5%) | 18.6 | 15.5 |
 | tuning | glass code match only, in brackets (CDGM-PDF-2026-09) | 26 | 0 (0.0%) | 13 (50.0%) | 13 (50.0%) | 21.5 | 17.3 |
 | tuning | in comparative table (OHARA-XREF-WEB-2026-12-24) | 382 | 0 (0.0%) | 298 (78.0%) | 300 (78.5%) | 19.4 | 16.3 |
@@ -857,7 +857,8 @@ entries state and never on a close index:
 3. 30 third-party mirror entries linked by hand, each with its evidence: 21 to
    a crystal's literature pages, 2 to OHARA's and SUMITA's own glass (same name,
    same dispersion coefficients), 1 to CDGM's by name, 4 to another mirror entry, and
-   AMTIR1 and BD2 to their makers' own entries (§17), which came later than the
+   AMTIR1 and BD2 to their makers' own entries (§17), and E48R to its measured
+   page (§18); the last three came later than the
    figures below.
 
 Originals that were offered their own material, of 273 with another entry of it:
@@ -944,6 +945,38 @@ copying for commercial purposes without permission. Each is quoted in
 `sources.csv`. The mirror entries of these makers are unchanged and stay hidden. Two of them,
 `INFRARED-AMTIR1` and `LIGHTPATH-BD2`, repeat a maker's entry and are linked to it in
 `same_material.py` (§16), so neither is offered as an alternative to the other.
+
+## 18. Optical polymers
+
+Until now every plastic came from a third-party mirror of unknown date and was
+hidden by default. `scripts/merge_polymers.py` adds five entries that are not:
+measured pages of refractiveindex.info (CC0) for PMMA (two samples),
+polystyrene, polycarbonate and Zeonex E48R (Sultanova et al. 2009, 0.44-1.05 µm;
+Beadie et al. 2015, 0.42-1.62 µm). They are the properties of a compound or a
+measured sample, not of a maker's current grade.
+
+**What they cannot do.** None has density, CTE, T_g, dn/dT or a transmission
+spectrum. Like other literature pages they store n at set wavelengths rather
+than n_d and V_d, so Find Alternatives compares them at 0.7-1 µm unless a band
+is given (`--band 486:588:656` for the visible lines).
+
+**The pages disagree.** V_d worked out from their coefficients is 53.2 and 59.3
+for the two PMMA samples (n_d 1.4906 and 1.4925), and 51.8 for E48R, against 56
+in the mirror's catalog entry (n_d agrees to 0.001). One-term fits are a likely
+part of this. Each page is stored as published.
+
+**No maker's polymer data is added** (terms read 2026-12-25):
+
+| Maker | Reason |
+|---|---|
+| Zeon Corporation (ZEONEX, ZEONOR) | reuse needs permission: the company's Japanese site (zeon.co.jp) forbids secondary use, such as reproduction or diversion, without it. The US subsidiary's site (zeonsmi.com), which carries the grade sheets, states no terms of reuse either way (its "Terms of Sale" are for customers); that silence is too unclear to set against the parent's prohibition. Adding the grades is easy if Zeon agrees |
+| TOPAS, JSR (ARTON), Mitsui Chemicals (APEL), Osaka Gas Chemicals (OKP), Mitsubishi Chemical, Röhm (PLEXIGLAS) | reuse needs written permission |
+| Mitsubishi Gas Chemical (Iupizeta), Teijin, Covestro | personal or non-commercial use only |
+| Kuraray, Asahi Kasei, Sumitomo Chemical, Denka, Trinseo, SABIC, INEOS Styrolution | no terms of reuse found or readable; nothing was taken |
+
+The mirror's polymer entries are unchanged and stay hidden. Its `E48R` is linked
+to the measured E48R page in `same_material.py` (§16).
+*Pinned by* `tests/test_polymer_pages.py`.
 
 ## Not validated
 
