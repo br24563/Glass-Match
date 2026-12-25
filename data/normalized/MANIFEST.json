@@ -15,7 +15,7 @@
     },
     "glasses.csv": {
       "rows": 2983,
-      "sha256": "41cacda04e4739139677d86d08f8f4d449e62413c06a54dfe7f38c989c46323e"
+      "sha256": "1f3687b39bc3c30b9e8db2d0c6a55c5392ec9def92e03c57cb8b5e9c74882418"
     },
     "manufacturers.csv": {
       "rows": 21,
@@ -30,16 +30,16 @@
       "sha256": "27c70fb7066d0a388a6b7959676067f892e8b28ee48888960710c2bb687593e2"
     },
     "properties.csv": {
-      "rows": 61536,
-      "sha256": "60a445c5a2313f626921a2024b0b84322cdc23854004f9a8b47c77aa9a488f28"
+      "rows": 61660,
+      "sha256": "80c5473247c5dbcdb224ffadedd796b60fd25160dcbcfd24efb096f375be5590"
     },
     "sellmeier.csv": {
       "rows": 2832,
       "sha256": "553bf408ee389abc7a9a27cb2a87846c22472e2827eba724e4fc6591a103625c"
     },
     "sources.csv": {
-      "rows": 416,
-      "sha256": "168f4b808cd49ca4d6e06639527ea534a70472fcf5a1a2c38c52ce00731abd65"
+      "rows": 417,
+      "sha256": "83fb5155c653cd9f57594fa4e3d5d624a4a3f18f1bcfe44d558880d5ac05dddc"
     },
     "spectral_nk.csv": {
       "rows": 143219,
@@ -63,7 +63,7 @@
     "manufacturers": 21,
     "materials": 2983,
     "obsolete": 1202,
-    "sources": 416,
+    "sources": 417,
     "verified_dispersion_fits": 2811
   }
 }

@@ -1,8 +1,8 @@
 pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,source_id,listed,within_limits,rank,rank_in_maker,n_listed,n_inside,variants_only,d_n,d_v,n_over,v_over,cause,findable
-0,CDGM-D-FK61,HOYA-M-FCD1,as stated,held back,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,17,2,22,22,True,0.0001,-0.05161,0.01,0.0172,,True
+0,CDGM-D-FK61,HOYA-M-FCD1,as stated,held back,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,16,2,22,22,True,0.0001,-0.05161,0.01,0.0172,,True
 0,HOYA-M-FCD1,CDGM-D-FK61,reverse,held back,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,21,8,22,22,False,-0.0001,0.05161,0.01,0.0172,,True
 1,CDGM-D-FK61A,HOYA-M-FCD1,as stated,held back,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,11,2,22,22,True,0.0001,-0.04542,0.01,0.01514,,True
-1,HOYA-M-FCD1,CDGM-D-FK61A,reverse,held back,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,10,2,22,22,True,-0.0001,0.04542,0.01,0.01514,,True
+1,HOYA-M-FCD1,CDGM-D-FK61A,reverse,held back,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,9,2,22,22,True,-0.0001,0.04542,0.01,0.01514,,True
 2,CDGM-D-FK61B,HOYA-M-FCD1,as stated,held back,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,17,2,22,22,True,0.0001,-0.1411,0.01,0.04703,,True
 2,HOYA-M-FCD1,CDGM-D-FK61B,reverse,held back,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,19,6,22,22,False,-0.0001,0.1411,0.01,0.04703,,True
 3,CDGM-D-K9,OHARA-L-BSL7,as stated,held back,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,OHARA,CDGM-PDF-2026-09,True,True,4,1,32,32,False,0,0.006177,0,0.002059,,True
@@ -16,7 +16,7 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 7,CDGM-D-LAF53,HOYA-M-NBF1,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,2,1,19,19,False,0,0.004051,0,0.00135,,True
 7,HOYA-M-NBF1,CDGM-D-LAF53,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,3,1,19,19,False,0,-0.004051,0,0.00135,,True
 8,CDGM-D-LAF53,OHARA-L-LAM60,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,OHARA,CDGM-PDF-2026-09,True,True,11,2,19,19,True,-0.000102,-0.03037,0.0102,0.01012,,True
-8,OHARA-L-LAM60,CDGM-D-LAF53,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,CDGM,CDGM-PDF-2026-09,True,True,7,1,19,19,False,0.000102,0.03037,0.0102,0.01012,,True
+8,OHARA-L-LAM60,CDGM-D-LAF53,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,CDGM,CDGM-PDF-2026-09,True,True,6,1,19,19,False,0.000102,0.03037,0.0102,0.01012,,True
 9,CDGM-D-LAF79,HOYA-M-LAF81,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,2,1,8,8,False,0,-0.008021,0,0.002674,,True
 9,HOYA-M-LAF81,CDGM-D-LAF79,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,2,1,8,8,False,0,0.008021,0,0.002674,,True
 10,CDGM-D-LAF79,OHARA-L-LAM69,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,OHARA,CDGM-PDF-2026-09,True,True,4,1,8,8,False,0,0.000135,0,4.5e-05,,True
@@ -32,13 +32,13 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 15,CDGM-D-LAK6,SCHOTT-P-LAK35,as stated,held back,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,SCHOTT,CDGM-PDF-2026-09,True,True,12,1,35,35,False,-0.00034,0.07176,0.034,0.02392,,True
 15,SCHOTT-P-LAK35,CDGM-D-LAK6,reverse,held back,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,CDGM,CDGM-PDF-2026-09,True,True,13,2,36,36,False,0.00034,-0.07176,0.034,0.02392,,True
 16,CDGM-D-QK3L,SCHOTT-N-FK5,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,SCHOTT,CDGM-PDF-2026-09,True,True,7,2,11,11,False,0,-0.03049,0,0.01016,,True
-16,SCHOTT-N-FK5,CDGM-D-QK3L,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,CDGM,CDGM-PDF-2026-09,True,True,7,3,11,11,True,0,0.03049,0,0.01016,,True
-17,CDGM-D-ZF10,HOYA-M-FD80,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,14,4,19,19,False,0,0.08232,0,0.02744,,True
+16,SCHOTT-N-FK5,CDGM-D-QK3L,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,CDGM,CDGM-PDF-2026-09,True,True,8,3,11,11,True,0,0.03049,0,0.01016,,True
+17,CDGM-D-ZF10,HOYA-M-FD80,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,13,4,19,19,False,0,0.08232,0,0.02744,,True
 17,HOYA-M-FD80,CDGM-D-ZF10,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,5,1,21,21,False,0,-0.08232,0,0.02744,,True
 18,CDGM-D-ZF10,OHARA-L-TIM28,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,OHARA,CDGM-PDF-2026-09,True,True,3,1,19,19,False,0.000549,-0.05428,0.0549,0.01809,,True
-18,OHARA-L-TIM28,CDGM-D-ZF10,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,CDGM,CDGM-PDF-2026-09,True,True,3,1,24,24,False,-0.000549,0.05428,0.0549,0.01809,,True
+18,OHARA-L-TIM28,CDGM-D-ZF10,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,CDGM,CDGM-PDF-2026-09,True,True,2,1,24,24,False,-0.000549,0.05428,0.0549,0.01809,,True
 19,CDGM-D-ZF10,SCHOTT-P-SF8,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,SCHOTT,CDGM-PDF-2026-09,True,True,4,1,19,19,False,0,0.1723,0,0.05744,,True
-19,SCHOTT-P-SF8,CDGM-D-ZF10,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,CDGM,CDGM-PDF-2026-09,True,True,5,2,21,21,False,0,-0.1723,0,0.05744,,True
+19,SCHOTT-P-SF8,CDGM-D-ZF10,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,CDGM,CDGM-PDF-2026-09,True,True,4,2,21,21,False,0,-0.1723,0,0.05744,,True
 20,CDGM-D-ZK2,HOYA-M-BACD12,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,4,1,54,54,False,0,0.07831,0,0.0261,,True
 20,HOYA-M-BACD12,CDGM-D-ZK2,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,3,1,54,54,False,0,-0.07831,0,0.0261,,True
 21,CDGM-D-ZK2,OHARA-L-BAL42,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,OHARA,CDGM-PDF-2026-09,True,True,2,1,54,54,False,-4e-06,0.004008,0.0004,0.001336,,True
@@ -71,10 +71,10 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 34,HOYA-M-TAFD51,CDGM-D-ZLAF61,reverse,tuning,"glass code match only, in brackets (CDGM-PDF-2026-09)",CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,4,2,6,6,False,0.00161,0.004541,0.161,0.001514,,True
 35,CDGM-D-ZLAF67,HOYA-M-TAFD307,as stated,tuning,"glass code match only, in brackets (CDGM-PDF-2026-09)",CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,2,1,13,13,False,-0.00183,0.0211,0.183,0.007034,,True
 35,HOYA-M-TAFD307,CDGM-D-ZLAF67,reverse,tuning,"glass code match only, in brackets (CDGM-PDF-2026-09)",CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,4,2,13,13,False,0.00183,-0.0211,0.183,0.007034,,True
-36,CDGM-D-ZLAF81,HOYA-MC-NBFD135,as stated,tuning,"glass code match only, in brackets (CDGM-PDF-2026-09)",CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,7,1,43,43,False,-0.00046,-0.07944,0.046,0.02648,,True
-36,HOYA-MC-NBFD135,CDGM-D-ZLAF81,reverse,tuning,"glass code match only, in brackets (CDGM-PDF-2026-09)",CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,8,1,43,43,False,0.00046,0.07944,0.046,0.02648,,True
+36,CDGM-D-ZLAF81,HOYA-MC-NBFD135,as stated,tuning,"glass code match only, in brackets (CDGM-PDF-2026-09)",CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,6,1,43,43,False,-0.00046,-0.07944,0.046,0.02648,,True
+36,HOYA-MC-NBFD135,CDGM-D-ZLAF81,reverse,tuning,"glass code match only, in brackets (CDGM-PDF-2026-09)",CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,7,1,43,43,False,0.00046,0.07944,0.046,0.02648,,True
 37,CDGM-D-ZLAF81,SCHOTT-P-LASF50,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,SCHOTT,CDGM-PDF-2026-09,True,True,11,1,43,43,False,-0.0002,-0.5394,0.02,0.1798,,True
-37,SCHOTT-P-LASF50,CDGM-D-ZLAF81,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,CDGM,CDGM-PDF-2026-09,True,True,12,1,41,41,False,0.0002,0.5394,0.02,0.1798,,True
+37,SCHOTT-P-LASF50,CDGM-D-ZLAF81,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,CDGM,CDGM-PDF-2026-09,True,True,11,1,41,41,False,0.0002,0.5394,0.02,0.1798,,True
 38,CDGM-D-ZLAF85A,HOYA-M-TAFD305,as stated,tuning,"glass code match only, in brackets (CDGM-PDF-2026-09)",CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,2,1,23,23,False,-0.00087,-0.00819,0.087,0.00273,,True
 38,HOYA-M-TAFD305,CDGM-D-ZLAF85A,reverse,tuning,"glass code match only, in brackets (CDGM-PDF-2026-09)",CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,4,2,23,23,False,0.00087,0.00819,0.087,0.00273,,True
 39,CDGM-D-ZLAF85L,OHARA-L-LAH85V,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,OHARA,CDGM-PDF-2026-09,True,True,4,1,23,23,False,0.0003,-0.201,0.03,0.06701,,True
@@ -85,7 +85,7 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 41,HOYA-M-PCD4,CDGM-D-ZPK1A,reverse,tuning,"glass code match only, in brackets (CDGM-PDF-2026-09)",CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,13,3,15,15,False,0.00206,-0.02147,0.206,0.007156,,True
 42,CDGM-D-ZPK3,HOYA-M-PCD51,as stated,held back,"glass code match only, in brackets (CDGM-PDF-2026-09)",CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,8,4,26,26,False,-0.00218,-0.2754,0.218,0.0918,,True
 42,HOYA-M-PCD51,CDGM-D-ZPK3,reverse,held back,"glass code match only, in brackets (CDGM-PDF-2026-09)",CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,7,2,23,23,False,0.00218,0.2754,0.218,0.0918,,True
-43,CDGM-D-ZPK5,HOYA-FCD515,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,8,2,22,22,True,2e-05,0.278,0.002,0.09266,,True
+43,CDGM-D-ZPK5,HOYA-FCD515,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,7,2,22,22,True,2e-05,0.278,0.002,0.09266,,True
 43,HOYA-FCD515,CDGM-D-ZPK5,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,6,2,21,21,True,-2e-05,-0.278,0.002,0.09266,,True
 44,CDGM-F1,HOYA-F5,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,False,False,,,14,14,False,0,2e-06,0,6.667e-07,obsolete,False
 44,HOYA-F5,CDGM-F1,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,False,False,,,14,14,False,0,-2e-06,0,6.667e-07,obsolete,False
@@ -215,7 +215,7 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 106,OHARA-S-FPL51,CDGM-H-FK61,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,CDGM,CDGM-PDF-2026-09,True,True,4,1,22,22,False,1e-06,0.06695,0.0001,0.02232,,True
 107,CDGM-H-FK61,SCHOTT-N-PK52A,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,SCHOTT,CDGM-PDF-2026-09,True,True,2,1,22,22,False,0,-0.002838,0,0.000946,,True
 107,SCHOTT-N-PK52A,CDGM-H-FK61,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,CDGM,CDGM-PDF-2026-09,True,True,1,1,22,22,False,0,0.002838,0,0.000946,,True
-108,CDGM-H-FK61B,HOYA-FCD1B,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,11,3,22,22,True,0.0001,-0.04542,0.01,0.01514,,True
+108,CDGM-H-FK61B,HOYA-FCD1B,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,10,3,22,22,True,0.0001,-0.04542,0.01,0.01514,,True
 108,HOYA-FCD1B,CDGM-H-FK61B,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,4,1,22,22,False,-0.0001,0.04542,0.01,0.01514,,True
 109,CDGM-H-FK61B,OHARA-S-FPL51,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,OHARA,CDGM-PDF-2026-09,True,True,7,1,22,22,False,-1e-06,-0.05953,0.0001,0.01984,,True
 109,OHARA-S-FPL51,CDGM-H-FK61B,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,CDGM,CDGM-PDF-2026-09,True,True,7,4,22,22,True,1e-06,0.05953,0.0001,0.01984,,True
@@ -266,13 +266,13 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 132,CDGM-H-K9L,OHARA-S-BSL7,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,OHARA,CDGM-PDF-2026-09,True,True,5,1,31,31,False,-0.00047,-0.05671,0.047,0.0189,,True
 132,OHARA-S-BSL7,CDGM-H-K9L,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,CDGM,CDGM-PDF-2026-09,True,True,12,4,32,32,True,0.00047,0.05671,0.047,0.0189,,True
 133,CDGM-H-K9L,SCHOTT-N-BK7,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,SCHOTT,CDGM-PDF-2026-09,True,True,7,1,31,31,False,0,-0.02873,0,0.009577,,True
-133,SCHOTT-N-BK7,CDGM-H-K9L,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,CDGM,CDGM-PDF-2026-09,True,True,12,4,32,32,True,0,0.02873,0,0.009577,,True
+133,SCHOTT-N-BK7,CDGM-H-K9L,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,CDGM,CDGM-PDF-2026-09,True,True,11,4,32,32,True,0,0.02873,0,0.009577,,True
 134,CDGM-H-K9L*,HOYA-BSC7,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,3,1,31,31,False,0,0.001268,0,0.0004227,,True
 134,HOYA-BSC7,CDGM-H-K9L*,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,8,4,31,31,True,0,-0.001268,0,0.0004227,,True
 135,CDGM-H-K9L*,OHARA-S-BSL7,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,OHARA,CDGM-PDF-2026-09,True,True,5,1,31,31,False,-0.00047,-0.05671,0.047,0.0189,,True
 135,OHARA-S-BSL7,CDGM-H-K9L*,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,CDGM,CDGM-PDF-2026-09,True,True,13,5,32,32,True,0.00047,0.05671,0.047,0.0189,,True
 136,CDGM-H-K9L*,SCHOTT-N-BK7,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,SCHOTT,CDGM-PDF-2026-09,True,True,7,1,31,31,False,0,-0.02873,0,0.009577,,True
-136,SCHOTT-N-BK7,CDGM-H-K9L*,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,CDGM,CDGM-PDF-2026-09,True,True,13,5,32,32,True,0,0.02873,0,0.009577,,True
+136,SCHOTT-N-BK7,CDGM-H-K9L*,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,CDGM,CDGM-PDF-2026-09,True,True,12,5,32,32,True,0,0.02873,0,0.009577,,True
 137,CDGM-H-K9LA,HOYA-BSC7,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,9,1,31,31,False,0,0.001305,0,0.000435,,True
 137,HOYA-BSC7,CDGM-H-K9LA,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,12,5,31,31,True,0,-0.001305,0,0.000435,,True
 138,CDGM-H-K9LA,OHARA-S-BSL7,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,OHARA,CDGM-PDF-2026-09,True,True,7,2,31,31,False,-0.00047,-0.05667,0.047,0.01889,,True
@@ -280,7 +280,7 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 139,CDGM-H-K9LA,SCHOTT-N-BK7,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,SCHOTT,CDGM-PDF-2026-09,True,True,4,2,31,31,True,0,-0.02869,0,0.009565,,True
 139,SCHOTT-N-BK7,CDGM-H-K9LA,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,CDGM,CDGM-PDF-2026-09,True,True,6,2,32,32,True,0,0.02869,0,0.009565,,True
 140,CDGM-H-K9LGT,SCHOTT-N-BK7HT,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,SCHOTT,CDGM-PDF-2026-09,True,True,8,2,31,31,True,0,-0.02873,0,0.009577,,True
-140,SCHOTT-N-BK7HT,CDGM-H-K9LGT,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,CDGM,CDGM-PDF-2026-09,True,True,11,3,32,32,True,0,0.02873,0,0.009577,,True
+140,SCHOTT-N-BK7HT,CDGM-H-K9LGT,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,CDGM,CDGM-PDF-2026-09,True,True,10,3,32,32,True,0,0.02873,0,0.009577,,True
 141,CDGM-H-KF6,HOYA-E-CF6,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,3,1,5,5,False,0,0.000751,0,0.0002503,,True
 141,HOYA-E-CF6,CDGM-H-KF6,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,2,1,5,5,False,0,-0.000751,0,0.0002503,,True
 142,CDGM-H-KF6,OHARA-S-NSL36,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,OHARA,CDGM-PDF-2026-09,True,True,2,1,5,5,False,-3e-06,0.2817,0.0003,0.09388,,True
@@ -302,7 +302,7 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 150,CDGM-H-LAF3B,HOYA-LAF2,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,2,1,9,9,False,0,-2.7e-05,0,9e-06,,True
 150,HOYA-LAF2,CDGM-H-LAF3B,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,2,1,9,9,False,0,2.7e-05,0,9e-06,,True
 151,CDGM-H-LAF3B,OHARA-S-LAM2,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,OHARA,CDGM-PDF-2026-09,True,True,3,1,9,9,False,-3e-06,-0.1136,0.0003,0.03787,,True
-151,OHARA-S-LAM2,CDGM-H-LAF3B,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,CDGM,CDGM-PDF-2026-09,True,True,3,1,9,9,False,3e-06,0.1136,0.0003,0.03787,,True
+151,OHARA-S-LAM2,CDGM-H-LAF3B,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,CDGM,CDGM-PDF-2026-09,True,True,2,1,9,9,False,3e-06,0.1136,0.0003,0.03787,,True
 152,CDGM-H-LAF3B,SCHOTT-N-LAF2,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,SCHOTT,CDGM-PDF-2026-09,True,True,1,1,9,9,False,-3e-05,-0.05003,0.003,0.01668,,True
 152,SCHOTT-N-LAF2,CDGM-H-LAF3B,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,CDGM,CDGM-PDF-2026-09,True,True,1,1,9,9,False,3e-05,0.05003,0.003,0.01668,,True
 153,CDGM-H-LAF4,HOYA-E-LAF7,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,6,1,9,9,False,0,0.05073,0,0.01691,,True
@@ -334,7 +334,7 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 166,CDGM-H-LAF54,HOYA-NBFD12,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,1,1,42,42,False,-1.9e-05,0.08671,0.0019,0.0289,,True
 166,HOYA-NBFD12,CDGM-H-LAF54,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,2,1,43,43,False,1.9e-05,-0.08671,0.0019,0.0289,,True
 167,CDGM-H-LAF54,OHARA-S-LAH52,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,OHARA,CDGM-PDF-2026-09,True,True,4,2,42,42,True,-3e-06,-0.02829,0.0003,0.009429,,True
-167,OHARA-S-LAH52,CDGM-H-LAF54,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,CDGM,CDGM-PDF-2026-09,True,True,3,1,41,41,False,3e-06,0.02829,0.0003,0.009429,,True
+167,OHARA-S-LAH52,CDGM-H-LAF54,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,CDGM,CDGM-PDF-2026-09,True,True,2,1,41,41,False,3e-06,0.02829,0.0003,0.009429,,True
 168,CDGM-H-LAF54,SCHOTT-N-LAF36,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,SCHOTT,CDGM-PDF-2026-09,True,True,5,1,42,42,False,1e-06,0.1167,0.0001,0.0389,,True
 168,SCHOTT-N-LAF36,CDGM-H-LAF54,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,CDGM,CDGM-PDF-2026-09,True,True,3,1,43,43,False,-1e-06,-0.1167,0.0001,0.0389,,True
 169,CDGM-H-LAF55,OHARA-S-LAM55,as stated,held back,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,OHARA,CDGM-PDF-2026-09,True,True,1,1,5,3,False,1e-06,-0.005296,0.0001,0.001765,,True
@@ -396,15 +396,15 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 197,CDGM-H-LAK59A,OHARA-S-LAL9,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,OHARA,CDGM-PDF-2026-09,True,True,3,1,33,33,False,2e-06,0.007269,0.0002,0.002423,,True
 197,OHARA-S-LAL9,CDGM-H-LAK59A,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,CDGM,CDGM-PDF-2026-09,True,True,6,1,33,33,False,-2e-06,-0.007269,0.0002,0.002423,,True
 198,CDGM-H-LAK59A,SCHOTT-N-LAK9,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,SCHOTT,CDGM-PDF-2026-09,True,True,4,1,33,33,False,0,-0.1053,0,0.0351,,True
-198,SCHOTT-N-LAK9,CDGM-H-LAK59A,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,CDGM,CDGM-PDF-2026-09,True,True,12,3,33,33,False,0,0.1053,0,0.0351,,True
+198,SCHOTT-N-LAK9,CDGM-H-LAK59A,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,CDGM,CDGM-PDF-2026-09,True,True,11,3,33,33,False,0,0.1053,0,0.0351,,True
 199,CDGM-H-LAK5A,HOYA-LAC12,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,2,1,13,13,False,0,0.00503,0,0.001677,,True
 199,HOYA-LAC12,CDGM-H-LAK5A,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,2,1,13,13,False,0,-0.00503,0,0.001677,,True
 200,CDGM-H-LAK5A,OHARA-S-LAL12,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,OHARA,CDGM-PDF-2026-09,True,True,3,1,13,13,False,0,-0.1738,0,0.05792,,True
 200,OHARA-S-LAL12,CDGM-H-LAK5A,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,CDGM,CDGM-PDF-2026-09,True,True,5,2,13,13,False,0,0.1738,0,0.05792,,True
 201,CDGM-H-LAK5A,SCHOTT-N-LAK12,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,SCHOTT,CDGM-PDF-2026-09,True,True,5,1,13,13,False,0,-0.315,0,0.105,,True
-201,SCHOTT-N-LAK12,CDGM-H-LAK5A,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,CDGM,CDGM-PDF-2026-09,True,True,5,1,13,13,False,0,0.315,0,0.105,,True
+201,SCHOTT-N-LAK12,CDGM-H-LAK5A,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,CDGM,CDGM-PDF-2026-09,True,True,4,1,13,13,False,0,0.315,0,0.105,,True
 202,CDGM-H-LAK61,HOYA-TAC2,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,5,1,12,12,False,0,-0.02669,0,0.008895,,True
-202,HOYA-TAC2,CDGM-H-LAK61,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,3,1,12,12,False,0,0.02669,0,0.008895,,True
+202,HOYA-TAC2,CDGM-H-LAK61,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,2,1,12,12,False,0,0.02669,0,0.008895,,True
 203,CDGM-H-LAK61,OHARA-S-LAL61,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,OHARA,CDGM-PDF-2026-09,True,True,1,1,12,12,False,-1e-06,-0.000184,0.0001,6.133e-05,,True
 203,OHARA-S-LAL61,CDGM-H-LAK61,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,CDGM,CDGM-PDF-2026-09,True,True,2,1,12,12,False,1e-06,0.000184,0.0001,6.133e-05,,True
 204,CDGM-H-LAK6A,HOYA-LAC13,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,2,1,37,37,False,0,-0.04044,0,0.01348,,True
@@ -420,7 +420,7 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 209,CDGM-H-LAK7A,SCHOTT-N-LAK8,as stated,held back,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,SCHOTT,CDGM-PDF-2026-09,True,True,2,1,10,10,False,0,-0.002974,0,0.0009913,,True
 209,SCHOTT-N-LAK8,CDGM-H-LAK7A,reverse,held back,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,CDGM,CDGM-PDF-2026-09,True,True,2,1,10,10,False,0,0.002974,0,0.0009913,,True
 210,CDGM-H-LAK8A,HOYA-LAC10,as stated,held back,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,5,1,12,12,False,0,0.006143,0,0.002048,,True
-210,HOYA-LAC10,CDGM-H-LAK8A,reverse,held back,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,5,2,12,12,True,0,-0.006143,0,0.002048,,True
+210,HOYA-LAC10,CDGM-H-LAK8A,reverse,held back,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,4,2,12,12,True,0,-0.006143,0,0.002048,,True
 211,CDGM-H-LAK8A,OHARA-S-LAL10,as stated,held back,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,OHARA,CDGM-PDF-2026-09,True,True,3,1,12,12,False,-5e-06,-0.1133,0.0005,0.03776,,True
 211,OHARA-S-LAL10,CDGM-H-LAK8A,reverse,held back,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,CDGM,CDGM-PDF-2026-09,True,True,4,2,12,12,True,5e-06,0.1133,0.0005,0.03776,,True
 212,CDGM-H-LAK8A,SCHOTT-N-LAK10,as stated,held back,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,SCHOTT,CDGM-PDF-2026-09,True,True,1,1,12,12,False,3e-05,0.2761,0.003,0.09205,,True
@@ -465,7 +465,7 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 231,OHARA-S-TIL2,CDGM-H-QF8,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,CDGM,CDGM-PDF-2026-09,True,True,3,1,17,17,False,0,0.00288,0,0.00096,,True
 232,CDGM-H-QK3L,HOYA-FC5,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,6,1,11,11,False,0,-0.000487,0,0.0001623,,True
 232,HOYA-FC5,CDGM-H-QK3L,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,5,2,11,11,True,0,0.000487,0,0.0001623,,True
-233,CDGM-H-QK3L,OHARA-S-FSL5,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,OHARA,CDGM-PDF-2026-09,True,True,10,2,11,11,False,0,-0.2042,0,0.06808,,True
+233,CDGM-H-QK3L,OHARA-S-FSL5,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,OHARA,CDGM-PDF-2026-09,True,True,9,2,11,11,False,0,-0.2042,0,0.06808,,True
 233,OHARA-S-FSL5,CDGM-H-QK3L,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,CDGM,CDGM-PDF-2026-09,True,True,9,3,11,11,True,0,0.2042,0,0.06808,,True
 234,CDGM-H-QK3L,SCHOTT-N-FK5,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,SCHOTT,CDGM-PDF-2026-09,True,True,5,2,11,11,False,0,-0.03049,0,0.01016,,True
 234,SCHOTT-N-FK5,CDGM-H-QK3L,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,CDGM,CDGM-PDF-2026-09,True,True,6,2,11,11,True,0,0.03049,0,0.01016,,True
@@ -511,7 +511,7 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 254,HOYA-BAFD8,CDGM-H-ZBAF21,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,2,1,9,9,False,-1e-05,0.001564,0.001,0.0005213,,True
 255,CDGM-H-ZBAF21,OHARA-S-BAH28,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,OHARA,CDGM-PDF-2026-09,True,True,3,1,9,9,False,1e-05,-0.03596,0.001,0.01199,,True
 255,OHARA-S-BAH28,CDGM-H-ZBAF21,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,CDGM,CDGM-PDF-2026-09,True,True,3,1,9,9,False,-1e-05,0.03596,0.001,0.01199,,True
-256,CDGM-H-ZBAF4,SCHOTT-N-BASF2,as stated,held back,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,SCHOTT,CDGM-PDF-2026-09,True,True,3,1,7,7,False,0.0002,0.5157,0.02,0.1719,,True
+256,CDGM-H-ZBAF4,SCHOTT-N-BASF2,as stated,held back,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,SCHOTT,CDGM-PDF-2026-09,True,True,2,1,7,7,False,0.0002,0.5157,0.02,0.1719,,True
 256,SCHOTT-N-BASF2,CDGM-H-ZBAF4,reverse,held back,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,CDGM,CDGM-PDF-2026-09,True,True,1,1,7,7,False,-0.0002,-0.5157,0.02,0.1719,,True
 257,CDGM-H-ZBAF50,HOYA-BACED5,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,4,1,12,12,False,0,0.007735,0,0.002578,,True
 257,HOYA-BACED5,CDGM-H-ZBAF50,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,4,1,12,12,False,0,-0.007735,0,0.002578,,True
@@ -536,7 +536,7 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 267,CDGM-H-ZF10,OHARA-S-TIM28,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,OHARA,CDGM-PDF-2026-09,True,True,9,2,21,21,False,1e-06,-0.08512,0.0001,0.02837,,True
 267,OHARA-S-TIM28,CDGM-H-ZF10,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,CDGM,CDGM-PDF-2026-09,True,True,6,1,19,19,False,-1e-06,0.08512,0.0001,0.02837,,True
 268,CDGM-H-ZF10,SCHOTT-N-SF8,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,SCHOTT,CDGM-PDF-2026-09,True,True,7,2,21,21,False,1e-05,0.1494,0.001,0.04981,,True
-268,SCHOTT-N-SF8,CDGM-H-ZF10,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,CDGM,CDGM-PDF-2026-09,True,True,3,1,22,22,False,-1e-05,-0.1494,0.001,0.04981,,True
+268,SCHOTT-N-SF8,CDGM-H-ZF10,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,CDGM,CDGM-PDF-2026-09,True,True,2,1,22,22,False,-1e-05,-0.1494,0.001,0.04981,,True
 269,CDGM-H-ZF11,HOYA-E-FD15,as stated,held back,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,2,1,12,12,False,1e-05,-0.00045,0.001,0.00015,,True
 269,HOYA-E-FD15,CDGM-H-ZF11,reverse,held back,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,2,1,11,11,False,-1e-05,0.00045,0.001,0.00015,,True
 270,CDGM-H-ZF11,OHARA-S-TIM35,as stated,held back,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,OHARA,CDGM-PDF-2026-09,True,True,4,1,12,12,False,7e-06,0.07741,0.0007,0.0258,,True
@@ -548,7 +548,7 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 273,CDGM-H-ZF12,OHARA-S-TIH14,as stated,held back,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,OHARA,CDGM-PDF-2026-09,True,True,2,1,16,16,False,1e-06,-0.0901,0.0001,0.03003,,True
 273,OHARA-S-TIH14,CDGM-H-ZF12,reverse,held back,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,CDGM,CDGM-PDF-2026-09,True,True,1,1,16,16,False,-1e-06,0.0901,0.0001,0.03003,,True
 274,CDGM-H-ZF12,SCHOTT-N-SF14,as stated,held back,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,SCHOTT,CDGM-PDF-2026-09,True,True,5,1,16,16,False,0,-0.07799,0,0.026,,True
-274,SCHOTT-N-SF14,CDGM-H-ZF12,reverse,held back,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,CDGM,CDGM-PDF-2026-09,True,True,4,1,16,16,False,0,0.07799,0,0.026,,True
+274,SCHOTT-N-SF14,CDGM-H-ZF12,reverse,held back,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,CDGM,CDGM-PDF-2026-09,True,True,3,1,16,16,False,0,0.07799,0,0.026,,True
 275,CDGM-H-ZF13,HOYA-FD110,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,4,1,15,15,False,0,-4.5e-05,0,1.5e-05,,True
 275,HOYA-FD110,CDGM-H-ZF13,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,2,1,15,15,False,0,4.5e-05,0,1.5e-05,,True
 276,CDGM-H-ZF13,OHARA-S-TIH11,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,OHARA,CDGM-PDF-2026-09,True,True,3,1,15,15,False,3e-06,-0.0366,0.0003,0.0122,,True
@@ -587,24 +587,24 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 292,HOYA-E-FD13,CDGM-H-ZF50,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,1,1,6,6,False,0,6.3e-05,0,2.1e-05,,True
 293,CDGM-H-ZF50,OHARA-S-TIH13,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,OHARA,CDGM-PDF-2026-09,True,True,5,2,6,6,False,-1e-06,0.0293,0.0001,0.009765,,True
 293,OHARA-S-TIH13,CDGM-H-ZF50,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,CDGM,CDGM-PDF-2026-09,True,True,3,1,6,6,False,1e-06,-0.0293,0.0001,0.009765,,True
-294,CDGM-H-ZF52,HOYA-FDS90,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,10,3,25,25,True,0,-0.004497,0,0.001499,,True
-294,HOYA-FDS90,CDGM-H-ZF52,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,8,3,25,25,True,0,0.004497,0,0.001499,,True
-295,CDGM-H-ZF52,OHARA-S-TIH53,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,OHARA,CDGM-PDF-2026-09,True,True,7,3,25,25,False,0,-0.006557,0,0.002186,,True
+294,CDGM-H-ZF52,HOYA-FDS90,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,9,3,25,25,True,0,-0.004497,0,0.001499,,True
+294,HOYA-FDS90,CDGM-H-ZF52,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,7,3,25,25,True,0,0.004497,0,0.001499,,True
+295,CDGM-H-ZF52,OHARA-S-TIH53,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,OHARA,CDGM-PDF-2026-09,True,True,5,3,25,25,False,0,-0.006557,0,0.002186,,True
 295,OHARA-S-TIH53,CDGM-H-ZF52,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,CDGM,CDGM-PDF-2026-09,True,True,3,1,25,25,False,0,0.006557,0,0.002186,,True
 296,CDGM-H-ZF52,SCHOTT-N-SF57,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,SCHOTT,CDGM-PDF-2026-09,True,True,16,3,25,25,True,0,-0.004497,0,0.001499,,True
-296,SCHOTT-N-SF57,CDGM-H-ZF52,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,CDGM,CDGM-PDF-2026-09,True,True,14,2,25,25,True,0,0.004497,0,0.001499,,True
+296,SCHOTT-N-SF57,CDGM-H-ZF52,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,CDGM,CDGM-PDF-2026-09,True,True,12,2,25,25,True,0,0.004497,0,0.001499,,True
 297,CDGM-H-ZF52A,HOYA-FDS90,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,15,3,25,25,True,-1e-05,-0.01124,0.001,0.003745,,True
 297,HOYA-FDS90,CDGM-H-ZF52A,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,14,4,25,25,True,1e-05,0.01124,0.001,0.003745,,True
 298,CDGM-H-ZF52A,OHARA-S-TIH53,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,OHARA,CDGM-PDF-2026-09,True,True,10,3,25,25,False,-1e-05,-0.0133,0.001,0.004432,,True
-298,OHARA-S-TIH53,CDGM-H-ZF52A,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,CDGM,CDGM-PDF-2026-09,True,True,11,4,25,25,True,1e-05,0.0133,0.001,0.004432,,True
+298,OHARA-S-TIH53,CDGM-H-ZF52A,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,CDGM,CDGM-PDF-2026-09,True,True,9,4,25,25,True,1e-05,0.0133,0.001,0.004432,,True
 299,CDGM-H-ZF52A,SCHOTT-N-SF57,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,SCHOTT,CDGM-PDF-2026-09,True,True,16,3,25,25,True,-1e-05,-0.01124,0.001,0.003745,,True
-299,SCHOTT-N-SF57,CDGM-H-ZF52A,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,CDGM,CDGM-PDF-2026-09,True,True,11,1,25,25,False,1e-05,0.01124,0.001,0.003745,,True
-300,CDGM-H-ZF52GT,HOYA-FDS90-SG,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,7,2,25,25,True,0,-0.004497,0,0.001499,,True
+299,SCHOTT-N-SF57,CDGM-H-ZF52A,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,CDGM,CDGM-PDF-2026-09,True,True,9,1,25,25,False,1e-05,0.01124,0.001,0.003745,,True
+300,CDGM-H-ZF52GT,HOYA-FDS90-SG,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,6,2,25,25,True,0,-0.004497,0,0.001499,,True
 300,HOYA-FDS90-SG,CDGM-H-ZF52GT,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,6,2,25,25,True,0,0.004497,0,0.001499,,True
 301,CDGM-H-ZF52GT,OHARA-S-TIH53W,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,OHARA,CDGM-PDF-2026-09,True,True,2,1,25,25,False,0,-0.006557,0,0.002186,,True
 301,OHARA-S-TIH53W,CDGM-H-ZF52GT,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,CDGM,CDGM-PDF-2026-09,True,True,3,2,25,25,True,0,0.006557,0,0.002186,,True
 302,CDGM-H-ZF52GT,SCHOTT-N-SF57HTULTRA,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,SCHOTT,CDGM-PDF-2026-09,True,True,12,1,25,25,False,0,-0.004497,0,0.001499,,True
-302,SCHOTT-N-SF57HTULTRA,CDGM-H-ZF52GT,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,CDGM,CDGM-PDF-2026-09,True,True,10,1,25,25,False,0,0.004497,0,0.001499,,True
+302,SCHOTT-N-SF57HTULTRA,CDGM-H-ZF52GT,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,CDGM,CDGM-PDF-2026-09,True,True,8,1,25,25,False,0,0.004497,0,0.001499,,True
 303,CDGM-H-ZF6,HOYA-E-FD4,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,1,1,16,16,False,0,-4.7e-05,0,1.567e-05,,True
 303,HOYA-E-FD4,CDGM-H-ZF6,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,1,1,16,16,False,0,4.7e-05,0,1.567e-05,,True
 304,CDGM-H-ZF6,OHARA-S-TIH4,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,OHARA,CDGM-PDF-2026-09,True,True,3,1,16,16,False,-1e-06,-0.01796,0.0001,0.005986,,True
@@ -660,9 +660,9 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 329,CDGM-H-ZK10L,SCHOTT-N-SK10,as stated,held back,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,SCHOTT,CDGM-PDF-2026-09,True,True,3,1,23,23,False,-2e-05,0.06651,0.002,0.02217,,True
 329,SCHOTT-N-SK10,CDGM-H-ZK10L,reverse,held back,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,CDGM,CDGM-PDF-2026-09,True,True,3,1,21,21,False,2e-05,-0.06651,0.002,0.02217,,True
 330,CDGM-H-ZK11,HOYA-BACD18,as stated,held back,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,4,1,10,10,False,0,0.003447,0,0.001149,,True
-330,HOYA-BACD18,CDGM-H-ZK11,reverse,held back,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,3,1,10,10,False,0,-0.003447,0,0.001149,,True
+330,HOYA-BACD18,CDGM-H-ZK11,reverse,held back,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,2,1,10,10,False,0,-0.003447,0,0.001149,,True
 331,CDGM-H-ZK11,OHARA-S-BSM18,as stated,held back,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,OHARA,CDGM-PDF-2026-09,True,True,3,1,10,10,False,-1e-06,-0.06652,0.0001,0.02217,,True
-331,OHARA-S-BSM18,CDGM-H-ZK11,reverse,held back,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,CDGM,CDGM-PDF-2026-09,True,True,3,1,10,10,False,1e-06,0.06652,0.0001,0.02217,,True
+331,OHARA-S-BSM18,CDGM-H-ZK11,reverse,held back,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,CDGM,CDGM-PDF-2026-09,True,True,2,1,10,10,False,1e-06,0.06652,0.0001,0.02217,,True
 332,CDGM-H-ZK11,SCHOTT-N-SK18,as stated,held back,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,SCHOTT,CDGM-PDF-2026-09,False,False,,,10,10,False,0,-0.02296,0,0.007652,obsolete,False
 332,SCHOTT-N-SK18,CDGM-H-ZK11,reverse,held back,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,CDGM,CDGM-PDF-2026-09,True,True,6,1,11,11,False,0,0.02296,0,0.007652,,True
 333,CDGM-H-ZK14,HOYA-BACD14,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,2,1,23,23,False,0,0.09621,0,0.03207,,True
@@ -693,14 +693,14 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 345,HOYA-BACD5,CDGM-H-ZK3,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,4,1,53,53,False,0,0.003571,0,0.00119,,True
 346,CDGM-H-ZK3,OHARA-S-BAL35,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,OHARA,CDGM-PDF-2026-09,True,True,8,2,53,53,False,0,-0.1185,0,0.03952,,True
 346,OHARA-S-BAL35,CDGM-H-ZK3,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,CDGM,CDGM-PDF-2026-09,True,True,9,2,53,53,True,0,0.1185,0,0.03952,,True
-347,CDGM-H-ZK3,SCHOTT-N-SK5,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,SCHOTT,CDGM-PDF-2026-09,True,True,5,1,53,53,False,0,0.01643,0,0.005476,,True
+347,CDGM-H-ZK3,SCHOTT-N-SK5,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,SCHOTT,CDGM-PDF-2026-09,True,True,4,1,53,53,False,0,0.01643,0,0.005476,,True
 347,SCHOTT-N-SK5,CDGM-H-ZK3,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,CDGM,CDGM-PDF-2026-09,True,True,7,2,53,53,True,0,-0.01643,0,0.005476,,True
 348,CDGM-H-ZK3A,HOYA-BACD5,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,5,1,53,53,False,0,-0.0031,0,0.001033,,True
-348,HOYA-BACD5,CDGM-H-ZK3A,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,6,2,53,53,True,0,0.0031,0,0.001033,,True
+348,HOYA-BACD5,CDGM-H-ZK3A,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,5,2,53,53,True,0,0.0031,0,0.001033,,True
 349,CDGM-H-ZK3A,OHARA-S-BAL35,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,OHARA,CDGM-PDF-2026-09,True,True,2,1,53,53,False,0,-0.1181,0,0.03936,,True
 349,OHARA-S-BAL35,CDGM-H-ZK3A,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,CDGM,CDGM-PDF-2026-09,True,True,1,1,53,53,False,0,0.1181,0,0.03936,,True
 350,CDGM-H-ZK3A,SCHOTT-N-SK5,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,SCHOTT,CDGM-PDF-2026-09,True,True,3,1,53,53,False,0,0.0169,0,0.005633,,True
-350,SCHOTT-N-SK5,CDGM-H-ZK3A,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,CDGM,CDGM-PDF-2026-09,True,True,3,1,53,53,False,0,-0.0169,0,0.005633,,True
+350,SCHOTT-N-SK5,CDGM-H-ZK3A,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,CDGM,CDGM-PDF-2026-09,True,True,2,1,53,53,False,0,-0.0169,0,0.005633,,True
 351,CDGM-H-ZK4,HOYA-BACD3,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,False,False,,,30,30,False,2e-06,0.008003,0.0002,0.002668,obsolete,False
 351,HOYA-BACD3,CDGM-H-ZK4,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,1,1,31,31,False,-2e-06,-0.008003,0.0002,0.002668,,True
 352,CDGM-H-ZK4,SCHOTT-SK3,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,SCHOTT,CDGM-PDF-2026-09,False,False,,,30,30,False,0,0.06551,0,0.02184,obsolete,False
@@ -735,7 +735,7 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 366,SCHOTT-N-SK16,CDGM-H-ZK9A,reverse,held back,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,CDGM,CDGM-PDF-2026-09,True,True,5,2,29,29,False,2e-06,0.04824,0.0002,0.01608,,True
 367,CDGM-H-ZK9B,HOYA-BACD16,as stated,held back,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,6,1,31,31,False,0,0.01066,0,0.003552,,True
 367,HOYA-BACD16,CDGM-H-ZK9B,reverse,held back,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,5,2,32,32,False,0,-0.01066,0,0.003552,,True
-368,CDGM-H-ZK9B,OHARA-S-BSM16,as stated,held back,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,OHARA,CDGM-PDF-2026-09,True,True,5,1,31,31,False,1e-06,-0.04976,0.0001,0.01659,,True
+368,CDGM-H-ZK9B,OHARA-S-BSM16,as stated,held back,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,OHARA,CDGM-PDF-2026-09,True,True,4,1,31,31,False,1e-06,-0.04976,0.0001,0.01659,,True
 368,OHARA-S-BSM16,CDGM-H-ZK9B,reverse,held back,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,CDGM,CDGM-PDF-2026-09,True,True,1,1,29,29,False,-1e-06,0.04976,0.0001,0.01659,,True
 369,CDGM-H-ZK9B,SCHOTT-N-SK16,as stated,held back,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,SCHOTT,CDGM-PDF-2026-09,True,True,1,1,31,31,False,0,-0.01934,0,0.006448,,True
 369,SCHOTT-N-SK16,CDGM-H-ZK9B,reverse,held back,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,CDGM,CDGM-PDF-2026-09,True,True,1,1,29,29,False,0,0.01934,0,0.006448,,True
@@ -746,7 +746,7 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 372,CDGM-H-ZLAF4LA,HOYA-TAFD35,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,2,2,6,6,True,0,-0.00034,0,0.0001133,,True
 372,HOYA-TAFD35,CDGM-H-ZLAF4LA,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,4,2,6,6,True,0,0.00034,0,0.0001133,,True
 373,CDGM-H-ZLAF4LB,HOYA-TAFD35,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,3,2,6,6,True,0,-0.03239,0,0.0108,,True
-373,HOYA-TAFD35,CDGM-H-ZLAF4LB,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,3,1,6,6,False,0,0.03239,0,0.0108,,True
+373,HOYA-TAFD35,CDGM-H-ZLAF4LB,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,2,1,6,6,False,0,0.03239,0,0.0108,,True
 374,CDGM-H-ZLAF50D,HOYA-TAF3,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,8,2,20,20,True,0.0002,-0.07502,0.02,0.02501,,True
 374,HOYA-TAF3,CDGM-H-ZLAF50D,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,8,3,21,21,False,-0.0002,0.07502,0.02,0.02501,,True
 375,CDGM-H-ZLAF50D,OHARA-S-LAH65VS,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,OHARA,CDGM-PDF-2026-09,True,True,7,2,20,20,False,0,-0.04748,0,0.01583,,True
@@ -762,7 +762,7 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 380,CDGM-H-ZLAF51,HOYA-NBFD3,as stated,held back,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,1,1,41,41,False,0,0.004752,0,0.001584,,True
 380,HOYA-NBFD3,CDGM-H-ZLAF51,reverse,held back,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,1,1,41,41,False,0,-0.004752,0,0.001584,,True
 381,CDGM-H-ZLAF51,OHARA-S-LAH63,as stated,held back,"glass code match only, in brackets (CDGM-PDF-2026-09)",CDGM,OHARA,OHARA,CDGM-PDF-2026-09,True,True,2,1,41,41,False,-0.000102,-0.0491,0.0102,0.01637,,True
-381,OHARA-S-LAH63,CDGM-H-ZLAF51,reverse,held back,"glass code match only, in brackets (CDGM-PDF-2026-09)",CDGM,OHARA,CDGM,CDGM-PDF-2026-09,True,True,2,1,42,42,False,0.000102,0.0491,0.0102,0.01637,,True
+381,OHARA-S-LAH63,CDGM-H-ZLAF51,reverse,held back,"glass code match only, in brackets (CDGM-PDF-2026-09)",CDGM,OHARA,CDGM,CDGM-PDF-2026-09,True,True,1,1,42,42,False,0.000102,0.0491,0.0102,0.01637,,True
 382,CDGM-H-ZLAF52,HOYA-NBFD13,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,11,5,43,43,True,1e-06,-0.2154,0.0001,0.0718,,True
 382,HOYA-NBFD13,CDGM-H-ZLAF52,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,7,1,43,43,False,-1e-06,0.2154,0.0001,0.0718,,True
 383,CDGM-H-ZLAF52,OHARA-S-LAH53V,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,OHARA,CDGM-PDF-2026-09,True,True,1,1,43,43,False,0,-0.0156,0,0.005199,,True
@@ -770,10 +770,10 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 384,CDGM-H-ZLAF52,SCHOTT-N-LASF43,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,SCHOTT,CDGM-PDF-2026-09,True,True,22,4,43,43,False,1e-06,-0.3354,0.0001,0.1118,,True
 384,SCHOTT-N-LASF43,CDGM-H-ZLAF52,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,CDGM,CDGM-PDF-2026-09,True,True,10,1,43,43,False,-1e-06,0.3354,0.0001,0.1118,,True
 385,CDGM-H-ZLAF52A,HOYA-NBFD13,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,15,5,43,43,True,0,-0.2869,0,0.09563,,True
-385,HOYA-NBFD13,CDGM-H-ZLAF52A,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,16,2,43,43,False,0,0.2869,0,0.09563,,True
+385,HOYA-NBFD13,CDGM-H-ZLAF52A,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,15,2,43,43,False,0,0.2869,0,0.09563,,True
 386,CDGM-H-ZLAF52A,OHARA-S-LAH53V,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,OHARA,CDGM-PDF-2026-09,True,True,5,2,43,43,True,-1e-06,-0.0871,0.0001,0.02903,,True
 386,OHARA-S-LAH53V,CDGM-H-ZLAF52A,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,CDGM,CDGM-PDF-2026-09,True,True,6,2,43,43,False,1e-06,0.0871,0.0001,0.02903,,True
-387,CDGM-H-ZLAF52A,SCHOTT-N-LASF43,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,SCHOTT,CDGM-PDF-2026-09,True,True,29,4,43,43,False,0,-0.4069,0,0.1356,,True
+387,CDGM-H-ZLAF52A,SCHOTT-N-LASF43,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,SCHOTT,CDGM-PDF-2026-09,True,True,28,4,43,43,False,0,-0.4069,0,0.1356,,True
 387,SCHOTT-N-LASF43,CDGM-H-ZLAF52A,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,CDGM,CDGM-PDF-2026-09,True,True,19,3,43,43,False,0,0.4069,0,0.1356,,True
 388,CDGM-H-ZLAF53B,HOYA-NBFD10,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,2,1,11,11,False,0,0.1294,0,0.04315,,True
 388,HOYA-NBFD10,CDGM-H-ZLAF53B,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,3,2,11,11,True,0,-0.1294,0,0.04315,,True
@@ -804,7 +804,7 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 401,CDGM-H-ZLAF68B,HOYA-TAFD30,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,8,3,11,11,False,-4e-06,0.003125,0.0004,0.001042,,True
 401,HOYA-TAFD30,CDGM-H-ZLAF68B,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,CDGM,CDGM-PDF-2026-09,True,True,8,3,11,11,False,4e-06,-0.003125,0.0004,0.001042,,True
 402,CDGM-H-ZLAF68B,OHARA-S-LAH58,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,OHARA,CDGM-PDF-2026-09,True,True,1,1,11,11,False,-7e-06,-0.04177,0.0007,0.01392,,True
-402,OHARA-S-LAH58,CDGM-H-ZLAF68B,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,CDGM,CDGM-PDF-2026-09,True,True,3,1,11,11,False,7e-06,0.04177,0.0007,0.01392,,True
+402,OHARA-S-LAH58,CDGM-H-ZLAF68B,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,OHARA,CDGM,CDGM-PDF-2026-09,True,True,2,1,11,11,False,7e-06,0.04177,0.0007,0.01392,,True
 403,CDGM-H-ZLAF68B,SCHOTT-N-LASF31A,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,SCHOTT,CDGM-PDF-2026-09,True,True,2,1,11,11,False,-4e-06,-0.04688,0.0004,0.01562,,True
 403,SCHOTT-N-LASF31A,CDGM-H-ZLAF68B,reverse,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,SCHOTT,CDGM,CDGM-PDF-2026-09,True,True,4,1,11,11,False,4e-06,0.04688,0.0004,0.01562,,True
 404,CDGM-H-ZLAF68C,HOYA-TAFD30,as stated,tuning,glass code match only (CDGM-PDF-2026-09),CDGM,HOYA,HOYA,CDGM-PDF-2026-09,True,True,7,2,11,11,False,0,-0.03746,0,0.01249,,True
@@ -1164,7 +1164,7 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 581,HIKARI-J-LAF05,OHARA-S-LAM55,as stated,held back,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,OHARA,HIKARI-XLSX-2025-06-01,True,True,2,1,5,3,False,1e-06,-0.009824,0.0001,0.003275,,True
 581,OHARA-S-LAM55,HIKARI-J-LAF05,reverse,held back,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,2,1,5,3,False,-1e-06,0.009824,0.0001,0.003275,,True
 582,HIKARI-J-LAF2,CDGM-H-LAF3B,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,CDGM,HIKARI-XLSX-2025-06-01,True,True,1,1,9,9,False,0,0.09003,0,0.03001,,True
-582,CDGM-H-LAF3B,HIKARI-J-LAF2,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,HIKARI,HIKARI-XLSX-2025-06-01,True,True,5,1,9,9,False,0,-0.09003,0,0.03001,,True
+582,CDGM-H-LAF3B,HIKARI-J-LAF2,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,HIKARI,HIKARI-XLSX-2025-06-01,True,True,4,1,9,9,False,0,-0.09003,0,0.03001,,True
 583,HIKARI-J-LAF2,HOYA-LAF2,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HOYA,HIKARI-XLSX-2025-06-01,True,True,2,1,9,9,False,0,0.09,0,0.03,,True
 583,HOYA-LAF2,HIKARI-J-LAF2,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,4,1,9,9,False,0,-0.09,0,0.03,,True
 584,HIKARI-J-LAF2,OHARA-S-LAM2,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,OHARA,HIKARI-XLSX-2025-06-01,True,True,3,1,9,9,False,-3e-06,-0.02357,0.0003,0.007856,,True
@@ -1196,7 +1196,7 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 597,HIKARI-J-LAK01,SCHOTT-N-LAK21,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,SCHOTT,SCHOTT,HIKARI-XLSX-2025-06-01,True,True,5,1,7,7,False,0.00049,-0.1,0.049,0.03333,,True
 597,SCHOTT-N-LAK21,HIKARI-J-LAK01,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,SCHOTT,HIKARI,HIKARI-XLSX-2025-06-01,True,True,3,1,7,7,False,-0.00049,0.1,0.049,0.03333,,True
 598,HIKARI-J-LAK011,CDGM-H-LAK61,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,CDGM,HIKARI-XLSX-2025-06-01,True,True,2,1,12,12,False,0,-0.1333,0,0.04444,,True
-598,CDGM-H-LAK61,HIKARI-J-LAK011,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,HIKARI,HIKARI-XLSX-2025-06-01,True,True,4,1,12,12,False,0,0.1333,0,0.04444,,True
+598,CDGM-H-LAK61,HIKARI-J-LAK011,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,HIKARI,HIKARI-XLSX-2025-06-01,True,True,3,1,12,12,False,0,0.1333,0,0.04444,,True
 599,HIKARI-J-LAK011,HOYA-TAC2,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HOYA,HIKARI-XLSX-2025-06-01,True,True,1,1,12,12,False,0,-0.16,0,0.05333,,True
 599,HOYA-TAC2,HIKARI-J-LAK011,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,1,1,12,12,False,0,0.16,0,0.05333,,True
 600,HIKARI-J-LAK011,OHARA-S-LAL61,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,OHARA,HIKARI-XLSX-2025-06-01,True,True,5,2,12,12,True,-1e-06,-0.1335,0.0001,0.0445,,True
@@ -1223,9 +1223,9 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 610,OHARA-S-LAL12,HIKARI-J-LAK12,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,2,1,13,13,False,0,0.008805,0,0.002935,,True
 611,HIKARI-J-LAK12,SCHOTT-N-LAK12,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,SCHOTT,SCHOTT,HIKARI-XLSX-2025-06-01,True,True,5,1,13,13,False,0,-0.15,0,0.05,,True
 611,SCHOTT-N-LAK12,HIKARI-J-LAK12,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,SCHOTT,HIKARI,HIKARI-XLSX-2025-06-01,True,True,2,1,13,13,False,0,0.15,0,0.05,,True
-612,HIKARI-J-LAK13,CDGM-H-LAK6A,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,CDGM,HIKARI-XLSX-2025-06-01,True,True,5,1,36,36,False,0,0.1704,0,0.05681,,True
+612,HIKARI-J-LAK13,CDGM-H-LAK6A,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,CDGM,HIKARI-XLSX-2025-06-01,True,True,4,1,36,36,False,0,0.1704,0,0.05681,,True
 612,CDGM-H-LAK6A,HIKARI-J-LAK13,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,HIKARI,HIKARI-XLSX-2025-06-01,True,True,7,2,37,37,False,0,-0.1704,0,0.05681,,True
-613,HIKARI-J-LAK13,HOYA-LAC13,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HOYA,HIKARI-XLSX-2025-06-01,True,True,11,4,36,36,False,0,0.13,0,0.04333,,True
+613,HIKARI-J-LAK13,HOYA-LAC13,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HOYA,HIKARI-XLSX-2025-06-01,True,True,10,4,36,36,False,0,0.13,0,0.04333,,True
 613,HOYA-LAC13,HIKARI-J-LAK13,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,6,1,37,37,False,0,-0.13,0,0.04333,,True
 614,HIKARI-J-LAK13,OHARA-S-LAL13,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,OHARA,HIKARI-XLSX-2025-06-01,True,True,1,1,36,36,False,1e-06,-0.004673,0.0001,0.001558,,True
 614,OHARA-S-LAL13,HIKARI-J-LAK13,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,3,1,36,36,False,-1e-06,0.004673,0.0001,0.001558,,True
@@ -1250,7 +1250,7 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 624,HIKARI-J-LAK7,HOYA-LAC7,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HOYA,HIKARI-XLSX-2025-06-01,True,True,3,1,16,16,False,0,-0.17,0,0.05667,,True
 624,HOYA-LAC7,HIKARI-J-LAK7,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,2,1,16,16,False,0,0.17,0,0.05667,,True
 625,HIKARI-J-LAK7,OHARA-S-LAL7,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,OHARA,HIKARI-XLSX-2025-06-01,True,True,2,1,16,16,False,-3e-06,-0.01935,0.0003,0.006448,,True
-625,OHARA-S-LAL7,HIKARI-J-LAK7,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,2,1,16,16,False,3e-06,0.01935,0.0003,0.006448,,True
+625,OHARA-S-LAL7,HIKARI-J-LAK7,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,1,1,16,16,False,3e-06,0.01935,0.0003,0.006448,,True
 626,HIKARI-J-LAK7,SCHOTT-N-LAK7,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,SCHOTT,SCHOTT,HIKARI-XLSX-2025-06-01,True,True,7,1,16,16,False,0,-0.05,0,0.01667,,True
 626,SCHOTT-N-LAK7,HIKARI-J-LAK7,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,SCHOTT,HIKARI,HIKARI-XLSX-2025-06-01,True,True,4,1,16,16,False,0,0.05,0,0.01667,,True
 627,HIKARI-J-LAK7R,CDGM-H-LAK50A,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,CDGM,HIKARI-XLSX-2025-06-01,True,True,3,1,16,16,False,0,-0.2169,0,0.07231,,True
@@ -1266,7 +1266,7 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 632,HIKARI-J-LAK8,HOYA-LAC8,as stated,held back,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HOYA,HIKARI-XLSX-2025-06-01,True,True,3,1,10,10,False,0,-0.02,0,0.006667,,True
 632,HOYA-LAC8,HIKARI-J-LAK8,reverse,held back,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,6,1,10,10,False,0,0.02,0,0.006667,,True
 633,HIKARI-J-LAK8,OHARA-S-LAL8,as stated,held back,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,OHARA,HIKARI-XLSX-2025-06-01,True,True,6,1,10,10,False,-5e-06,-0.09294,0.0005,0.03098,,True
-633,OHARA-S-LAL8,HIKARI-J-LAK8,reverse,held back,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,7,1,10,10,False,5e-06,0.09294,0.0005,0.03098,,True
+633,OHARA-S-LAL8,HIKARI-J-LAK8,reverse,held back,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,6,1,10,10,False,5e-06,0.09294,0.0005,0.03098,,True
 634,HIKARI-J-LAK8,SCHOTT-N-LAK8,as stated,held back,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,SCHOTT,SCHOTT,HIKARI-XLSX-2025-06-01,True,True,1,1,10,10,False,0,-0.13,0,0.04333,,True
 634,SCHOTT-N-LAK8,HIKARI-J-LAK8,reverse,held back,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,SCHOTT,HIKARI,HIKARI-XLSX-2025-06-01,True,True,1,1,10,10,False,0,0.13,0,0.04333,,True
 635,HIKARI-J-LASF01,CDGM-H-LAF52,as stated,held back,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,CDGM,HIKARI-XLSX-2025-06-01,True,True,2,1,10,10,False,0,0.01716,0,0.00572,,True
@@ -1288,7 +1288,7 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 643,HIKARI-J-LASF013,CDGM-H-ZLAF51,as stated,held back,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,CDGM,HIKARI-XLSX-2025-06-01,True,True,3,1,42,42,False,0.0001,0.02525,0.01,0.008416,,True
 643,CDGM-H-ZLAF51,HIKARI-J-LASF013,reverse,held back,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,HIKARI,HIKARI-XLSX-2025-06-01,True,True,4,1,41,41,False,-0.0001,-0.02525,0.01,0.008416,,True
 644,HIKARI-J-LASF013,HOYA-NBFD3,as stated,held back,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HOYA,HIKARI-XLSX-2025-06-01,True,True,4,1,42,42,False,0.0001,0.03,0.01,0.01,,True
-644,HOYA-NBFD3,HIKARI-J-LASF013,reverse,held back,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,3,1,41,41,False,-0.0001,-0.03,0.01,0.01,,True
+644,HOYA-NBFD3,HIKARI-J-LASF013,reverse,held back,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,2,1,41,41,False,-0.0001,-0.03,0.01,0.01,,True
 645,HIKARI-J-LASF013,OHARA-S-LAH63,as stated,held back,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,OHARA,HIKARI-XLSX-2025-06-01,True,True,2,1,42,42,False,-2e-06,-0.02385,0.0002,0.00795,,True
 645,OHARA-S-LAH63,HIKARI-J-LASF013,reverse,held back,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,3,1,42,42,False,2e-06,0.02385,0.0002,0.00795,,True
 646,HIKARI-J-LASF014,CDGM-H-LAF10LA,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,CDGM,HIKARI-XLSX-2025-06-01,True,True,1,1,10,10,False,0,0.1417,0,0.04724,,True
@@ -1305,7 +1305,7 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 651,HOYA-TAF3,HIKARI-J-LASF015,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,1,1,21,21,False,-0.0002,0.1,0.02,0.03333,,True
 652,HIKARI-J-LASF015,OHARA-S-LAH65VS,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,OHARA,HIKARI-XLSX-2025-06-01,True,True,7,2,20,20,False,0,-0.07247,0,0.02416,,True
 652,OHARA-S-LAH65VS,HIKARI-J-LASF015,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,5,2,20,20,True,0,0.07247,0,0.02416,,True
-653,HIKARI-J-LASF015,SCHOTT-N-LASF44,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,SCHOTT,SCHOTT,HIKARI-XLSX-2025-06-01,True,True,10,1,20,20,False,0.0002,-0.1,0.02,0.03333,,True
+653,HIKARI-J-LASF015,SCHOTT-N-LASF44,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,SCHOTT,SCHOTT,HIKARI-XLSX-2025-06-01,True,True,9,1,20,20,False,0.0002,-0.1,0.02,0.03333,,True
 653,SCHOTT-N-LASF44,HIKARI-J-LASF015,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,SCHOTT,HIKARI,HIKARI-XLSX-2025-06-01,True,True,5,1,21,21,False,-0.0002,0.1,0.02,0.03333,,True
 654,HIKARI-J-LASF015HS,CDGM-H-ZLAF50E,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,CDGM,HIKARI-XLSX-2025-06-01,True,True,5,2,20,20,True,0,-0.02551,0,0.008504,,True
 654,CDGM-H-ZLAF50E,HIKARI-J-LASF015HS,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,HIKARI,HIKARI-XLSX-2025-06-01,True,True,7,2,20,20,True,0,0.02551,0,0.008504,,True
@@ -1313,7 +1313,7 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 655,HOYA-TAF3,HIKARI-J-LASF015HS,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,2,2,21,21,True,-0.0002,0.1,0.02,0.03333,,True
 656,HIKARI-J-LASF015HS,OHARA-S-LAH65VS,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,OHARA,HIKARI-XLSX-2025-06-01,True,True,6,1,20,20,False,0,-0.07247,0,0.02416,,True
 656,OHARA-S-LAH65VS,HIKARI-J-LASF015HS,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,4,1,20,20,False,0,0.07247,0,0.02416,,True
-657,HIKARI-J-LASF015HS,SCHOTT-N-LASF44,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,SCHOTT,SCHOTT,HIKARI-XLSX-2025-06-01,True,True,10,1,20,20,False,0.0002,-0.1,0.02,0.03333,,True
+657,HIKARI-J-LASF015HS,SCHOTT-N-LASF44,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,SCHOTT,SCHOTT,HIKARI-XLSX-2025-06-01,True,True,9,1,20,20,False,0.0002,-0.1,0.02,0.03333,,True
 657,SCHOTT-N-LASF44,HIKARI-J-LASF015HS,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,SCHOTT,HIKARI,HIKARI-XLSX-2025-06-01,True,True,6,2,21,21,True,-0.0002,0.1,0.02,0.03333,,True
 658,HIKARI-J-LASF016,CDGM-H-LAF50B,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,CDGM,HIKARI-XLSX-2025-06-01,True,True,3,1,31,31,False,0,-0.021,0,0.007001,,True
 658,CDGM-H-LAF50B,HIKARI-J-LASF016,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,HIKARI,HIKARI-XLSX-2025-06-01,True,True,4,1,31,31,False,0,0.021,0,0.007001,,True
@@ -1343,7 +1343,7 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 670,OHARA-S-LAH71,HIKARI-J-LASF021HS,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,5,2,12,12,True,1e-06,0.07988,0.0001,0.02663,,True
 671,HIKARI-J-LASF021HS,SCHOTT-N-LASF9HT,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,SCHOTT,SCHOTT,HIKARI-XLSX-2025-06-01,True,True,3,1,12,12,False,-1e-05,-0.18,0.001,0.06,,True
 671,SCHOTT-N-LASF9HT,HIKARI-J-LASF021HS,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,SCHOTT,HIKARI,HIKARI-XLSX-2025-06-01,True,True,4,2,12,12,True,1e-05,0.18,0.001,0.06,,True
-672,HIKARI-J-LASF03,CDGM-H-ZLAF52A,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,CDGM,HIKARI-XLSX-2025-06-01,True,True,18,3,43,43,False,0,0.04689,0,0.01563,,True
+672,HIKARI-J-LASF03,CDGM-H-ZLAF52A,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,CDGM,HIKARI-XLSX-2025-06-01,True,True,17,3,43,43,False,0,0.04689,0,0.01563,,True
 672,CDGM-H-ZLAF52A,HIKARI-J-LASF03,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,HIKARI,HIKARI-XLSX-2025-06-01,True,True,19,2,43,43,False,0,-0.04689,0,0.01563,,True
 673,HIKARI-J-LASF03,HOYA-NBFD13,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HOYA,HIKARI-XLSX-2025-06-01,True,True,2,1,43,43,False,0,-0.24,0,0.08,,True
 673,HOYA-NBFD13,HIKARI-J-LASF03,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,2,1,43,43,False,0,0.24,0,0.08,,True
@@ -1356,7 +1356,7 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 677,HIKARI-J-LASF05,HOYA-TAFD5F,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HOYA,HIKARI-XLSX-2025-06-01,True,True,2,1,11,11,False,0,-0.01,0,0.003333,,True
 677,HOYA-TAFD5F,HIKARI-J-LASF05,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,3,2,11,11,True,0,0.01,0,0.003333,,True
 678,HIKARI-J-LASF05,HOYA-TAFD5G,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HOYA,HIKARI-XLSX-2025-06-01,True,True,3,2,11,11,True,0,-0.01,0,0.003333,,True
-678,HOYA-TAFD5G,HIKARI-J-LASF05,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,6,1,11,11,False,0,0.01,0,0.003333,,True
+678,HOYA-TAFD5G,HIKARI-J-LASF05,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,5,1,11,11,False,0,0.01,0,0.003333,,True
 679,HIKARI-J-LASF05,OHARA-S-LAH55VS,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,OHARA,HIKARI-XLSX-2025-06-01,True,True,8,2,11,11,True,-1e-06,0.01368,0.0001,0.00456,,True
 679,OHARA-S-LAH55VS,HIKARI-J-LASF05,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,8,2,11,11,True,1e-06,-0.01368,0.0001,0.00456,,True
 680,HIKARI-J-LASF05,SCHOTT-N-LASF41,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,SCHOTT,SCHOTT,HIKARI-XLSX-2025-06-01,True,True,7,1,11,11,False,0.0002,0.4,0.02,0.1333,,True
@@ -1366,13 +1366,13 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 682,HIKARI-J-LASF05HS,HOYA-TAFD5F,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HOYA,HIKARI-XLSX-2025-06-01,True,True,2,1,11,11,False,0,-0.01,0,0.003333,,True
 682,HOYA-TAFD5F,HIKARI-J-LASF05HS,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,2,1,11,11,False,0,0.01,0,0.003333,,True
 683,HIKARI-J-LASF05HS,HOYA-TAFD5G,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HOYA,HIKARI-XLSX-2025-06-01,True,True,4,2,11,11,True,0,-0.01,0,0.003333,,True
-683,HOYA-TAFD5G,HIKARI-J-LASF05HS,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,7,2,11,11,True,0,0.01,0,0.003333,,True
+683,HOYA-TAFD5G,HIKARI-J-LASF05HS,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,6,2,11,11,True,0,0.01,0,0.003333,,True
 684,HIKARI-J-LASF05HS,OHARA-S-LAH55VS,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,OHARA,HIKARI-XLSX-2025-06-01,True,True,6,1,11,11,False,-1e-06,0.01368,0.0001,0.00456,,True
 684,OHARA-S-LAH55VS,HIKARI-J-LASF05HS,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,7,1,11,11,False,1e-06,-0.01368,0.0001,0.00456,,True
 685,HIKARI-J-LASF05HS,SCHOTT-N-LASF41,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,SCHOTT,SCHOTT,HIKARI-XLSX-2025-06-01,True,True,8,1,11,11,False,0.0002,0.4,0.02,0.1333,,True
 685,SCHOTT-N-LASF41,HIKARI-J-LASF05HS,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,SCHOTT,HIKARI,HIKARI-XLSX-2025-06-01,True,True,6,2,9,9,True,-0.0002,-0.4,0.02,0.1333,,True
 686,HIKARI-J-LASF08A,CDGM-H-ZLAF68C,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,CDGM,HIKARI-XLSX-2025-06-01,True,True,6,1,11,11,False,0,0.1575,0,0.05249,,True
-686,CDGM-H-ZLAF68C,HIKARI-J-LASF08A,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,HIKARI,HIKARI-XLSX-2025-06-01,True,True,6,1,11,11,False,0,-0.1575,0,0.05249,,True
+686,CDGM-H-ZLAF68C,HIKARI-J-LASF08A,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,HIKARI,HIKARI-XLSX-2025-06-01,True,True,5,1,11,11,False,0,-0.1575,0,0.05249,,True
 687,HIKARI-J-LASF08A,HOYA-TAFD30,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HOYA,HIKARI-XLSX-2025-06-01,True,True,1,1,11,11,False,0,0.12,0,0.04,,True
 687,HOYA-TAFD30,HIKARI-J-LASF08A,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,1,1,11,11,False,0,-0.12,0,0.04,,True
 688,HIKARI-J-LASF08A,OHARA-S-LAH58,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,OHARA,HIKARI-XLSX-2025-06-01,True,True,4,1,11,11,False,-3e-06,0.07511,0.0003,0.02504,,True
@@ -1490,7 +1490,7 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 744,HIKARI-J-PSK03,OHARA-S-PHM53,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,OHARA,HIKARI-XLSX-2025-06-01,True,True,1,1,13,13,False,1e-06,0.003648,0.0001,0.001216,,True
 744,OHARA-S-PHM53,HIKARI-J-PSK03,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,2,1,13,13,False,-1e-06,-0.003648,0.0001,0.001216,,True
 745,HIKARI-J-PSKH1,CDGM-H-ZPK5,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,CDGM,HIKARI-XLSX-2025-06-01,True,True,8,2,26,26,True,-0.00039,0.442,0.039,0.1473,,True
-745,CDGM-H-ZPK5,HIKARI-J-PSKH1,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,HIKARI,HIKARI-XLSX-2025-06-01,True,True,7,2,22,22,True,0.00039,-0.442,0.039,0.1473,,True
+745,CDGM-H-ZPK5,HIKARI-J-PSKH1,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,HIKARI,HIKARI-XLSX-2025-06-01,True,True,6,2,22,22,True,0.00039,-0.442,0.039,0.1473,,True
 746,HIKARI-J-PSKH1,HOYA-FCD515,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HOYA,HIKARI-XLSX-2025-06-01,True,True,2,1,26,26,False,-0.00037,0.72,0.037,0.24,,True
 746,HOYA-FCD515,HIKARI-J-PSKH1,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,2,2,21,21,True,0.00037,-0.72,0.037,0.24,,True
 747,HIKARI-J-PSKH1,OHARA-S-FPM2,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,OHARA,HIKARI-XLSX-2025-06-01,True,True,3,1,26,26,False,0.00203,-0.1643,0.203,0.05476,,True
@@ -1501,20 +1501,20 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 749,HOYA-PCD51,HIKARI-J-PSKH4,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,4,1,26,26,False,0,0,0,0,,True
 750,HIKARI-J-SF03,CDGM-H-ZF52,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,CDGM,HIKARI-XLSX-2025-06-01,True,True,13,2,25,25,True,0,-0.0155,0,0.005168,,True
 750,CDGM-H-ZF52,HIKARI-J-SF03,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,HIKARI,HIKARI-XLSX-2025-06-01,True,True,15,2,25,25,True,0,0.0155,0,0.005168,,True
-751,HIKARI-J-SF03,HOYA-FDS90,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HOYA,HIKARI-XLSX-2025-06-01,True,True,10,3,25,25,True,0,-0.02,0,0.006667,,True
+751,HIKARI-J-SF03,HOYA-FDS90,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HOYA,HIKARI-XLSX-2025-06-01,True,True,9,3,25,25,True,0,-0.02,0,0.006667,,True
 751,HOYA-FDS90,HIKARI-J-SF03,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,15,2,25,25,True,0,0.02,0,0.006667,,True
 752,HIKARI-J-SF03,OHARA-S-TIH53,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,OHARA,HIKARI-XLSX-2025-06-01,True,True,12,3,25,25,False,0,-0.02206,0,0.007353,,True
 752,OHARA-S-TIH53,HIKARI-J-SF03,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,14,1,25,25,False,0,0.02206,0,0.007353,,True
 753,HIKARI-J-SF03,SCHOTT-N-SF57,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,SCHOTT,SCHOTT,HIKARI-XLSX-2025-06-01,True,True,16,3,25,25,True,0,-0.02,0,0.006667,,True
-753,SCHOTT-N-SF57,HIKARI-J-SF03,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,SCHOTT,HIKARI,HIKARI-XLSX-2025-06-01,True,True,4,1,25,25,False,0,0.02,0,0.006667,,True
+753,SCHOTT-N-SF57,HIKARI-J-SF03,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,SCHOTT,HIKARI,HIKARI-XLSX-2025-06-01,True,True,3,1,25,25,False,0,0.02,0,0.006667,,True
 754,HIKARI-J-SF03HS,CDGM-H-ZF52GT,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,CDGM,HIKARI-XLSX-2025-06-01,True,True,9,2,25,25,True,0,-0.0155,0,0.005168,,True
 754,CDGM-H-ZF52GT,HIKARI-J-SF03HS,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,HIKARI,HIKARI-XLSX-2025-06-01,True,True,9,1,25,25,False,0,0.0155,0,0.005168,,True
 755,HIKARI-J-SF03HS,HOYA-FDS90-SG,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HOYA,HIKARI-XLSX-2025-06-01,True,True,6,2,25,25,True,0,-0.02,0,0.006667,,True
 755,HOYA-FDS90-SG,HIKARI-J-SF03HS,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,9,1,25,25,False,0,0.02,0,0.006667,,True
 756,HIKARI-J-SF03HS,OHARA-S-TIH53W,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,OHARA,HIKARI-XLSX-2025-06-01,True,True,3,1,25,25,False,0,-0.02206,0,0.007353,,True
 756,OHARA-S-TIH53W,HIKARI-J-SF03HS,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,9,1,25,25,False,0,0.02206,0,0.007353,,True
-757,HIKARI-J-SF03HS,SCHOTT-N-SF57HT,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,SCHOTT,SCHOTT,HIKARI-XLSX-2025-06-01,True,True,12,3,25,25,True,0,-0.02,0,0.006667,,True
-757,SCHOTT-N-SF57HT,HIKARI-J-SF03HS,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,SCHOTT,HIKARI,HIKARI-XLSX-2025-06-01,True,True,5,2,25,25,True,0,0.02,0,0.006667,,True
+757,HIKARI-J-SF03HS,SCHOTT-N-SF57HT,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,SCHOTT,SCHOTT,HIKARI-XLSX-2025-06-01,True,True,11,3,25,25,True,0,-0.02,0,0.006667,,True
+757,SCHOTT-N-SF57HT,HIKARI-J-SF03HS,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,SCHOTT,HIKARI,HIKARI-XLSX-2025-06-01,True,True,4,2,25,25,True,0,0.02,0,0.006667,,True
 758,HIKARI-J-SF1,CDGM-H-ZF3,as stated,held back,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,CDGM,HIKARI-XLSX-2025-06-01,True,True,2,1,11,11,False,0,-0.07089,0,0.02363,,True
 758,CDGM-H-ZF3,HIKARI-J-SF1,reverse,held back,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,HIKARI,HIKARI-XLSX-2025-06-01,True,True,2,1,11,11,False,0,0.07089,0,0.02363,,True
 759,HIKARI-J-SF1,HOYA-E-FD1,as stated,held back,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HOYA,HIKARI-XLSX-2025-06-01,True,True,1,1,11,11,False,0,-0.07,0,0.02333,,True
@@ -1538,7 +1538,7 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 768,HIKARI-J-SF11,CDGM-H-ZF13,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,CDGM,HIKARI-XLSX-2025-06-01,True,True,2,2,15,15,True,0,0.08004,0,0.02668,,True
 768,CDGM-H-ZF13,HIKARI-J-SF11,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,HIKARI,HIKARI-XLSX-2025-06-01,True,True,2,1,15,15,False,0,-0.08004,0,0.02668,,True
 769,HIKARI-J-SF11,HOYA-FD110,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HOYA,HIKARI-XLSX-2025-06-01,True,True,7,1,15,15,False,0,0.08,0,0.02667,,True
-769,HOYA-FD110,HIKARI-J-SF11,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,5,1,15,15,False,0,-0.08,0,0.02667,,True
+769,HOYA-FD110,HIKARI-J-SF11,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,4,1,15,15,False,0,-0.08,0,0.02667,,True
 770,HIKARI-J-SF11,OHARA-S-TIH11,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,OHARA,HIKARI-XLSX-2025-06-01,True,True,4,1,15,15,False,3e-06,0.04345,0.0003,0.01448,,True
 770,OHARA-S-TIH11,HIKARI-J-SF11,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,3,1,15,15,False,-3e-06,-0.04345,0.0003,0.01448,,True
 771,HIKARI-J-SF11,SCHOTT-N-SF11,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,SCHOTT,SCHOTT,HIKARI-XLSX-2025-06-01,True,True,3,1,15,15,False,0,0.04,0,0.01333,,True
@@ -1556,7 +1556,7 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 777,HIKARI-J-SF14,OHARA-S-TIH14,as stated,held back,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,OHARA,HIKARI-XLSX-2025-06-01,True,True,3,1,16,16,False,1e-06,-0.06211,0.0001,0.0207,,True
 777,OHARA-S-TIH14,HIKARI-J-SF14,reverse,held back,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,3,1,16,16,False,-1e-06,0.06211,0.0001,0.0207,,True
 778,HIKARI-J-SF14,SCHOTT-N-SF14,as stated,held back,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,SCHOTT,SCHOTT,HIKARI-XLSX-2025-06-01,True,True,5,1,16,16,False,0,-0.05,0,0.01667,,True
-778,SCHOTT-N-SF14,HIKARI-J-SF14,reverse,held back,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,SCHOTT,HIKARI,HIKARI-XLSX-2025-06-01,True,True,3,1,16,16,False,0,0.05,0,0.01667,,True
+778,SCHOTT-N-SF14,HIKARI-J-SF14,reverse,held back,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,SCHOTT,HIKARI,HIKARI-XLSX-2025-06-01,True,True,2,1,16,16,False,0,0.05,0,0.01667,,True
 779,HIKARI-J-SF15,CDGM-H-ZF11,as stated,held back,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,CDGM,HIKARI-XLSX-2025-06-01,True,True,1,1,11,11,False,-1e-05,-0.07955,0.001,0.02652,,True
 779,CDGM-H-ZF11,HIKARI-J-SF15,reverse,held back,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,HIKARI,HIKARI-XLSX-2025-06-01,True,True,1,1,12,12,False,1e-05,0.07955,0.001,0.02652,,True
 780,HIKARI-J-SF15,HOYA-E-FD15,as stated,held back,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HOYA,HIKARI-XLSX-2025-06-01,True,True,2,1,11,11,False,0,-0.08,0,0.02667,,True
@@ -1584,7 +1584,7 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 791,HIKARI-J-SF4,OHARA-S-TIH4,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,OHARA,HIKARI-XLSX-2025-06-01,True,True,4,1,16,16,False,-1e-06,-0.05791,0.0001,0.0193,,True
 791,OHARA-S-TIH4,HIKARI-J-SF4,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,3,1,16,16,False,1e-06,0.05791,0.0001,0.0193,,True
 792,HIKARI-J-SF4,SCHOTT-N-SF4,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,SCHOTT,SCHOTT,HIKARI-XLSX-2025-06-01,True,True,10,2,16,16,False,-7e-05,-0.19,0.007,0.06333,,True
-792,SCHOTT-N-SF4,HIKARI-J-SF4,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,SCHOTT,HIKARI,HIKARI-XLSX-2025-06-01,True,True,6,1,16,16,False,7e-05,0.19,0.007,0.06333,,True
+792,SCHOTT-N-SF4,HIKARI-J-SF4,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,SCHOTT,HIKARI,HIKARI-XLSX-2025-06-01,True,True,5,1,16,16,False,7e-05,0.19,0.007,0.06333,,True
 793,HIKARI-J-SF5,CDGM-H-ZF2,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,CDGM,HIKARI-XLSX-2025-06-01,True,True,1,1,8,8,False,0,-0.01881,0,0.006271,,True
 793,CDGM-H-ZF2,HIKARI-J-SF5,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,HIKARI,HIKARI-XLSX-2025-06-01,True,True,1,1,8,8,False,0,0.01881,0,0.006271,,True
 794,HIKARI-J-SF5,HOYA-E-FD5,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HOYA,HIKARI-XLSX-2025-06-01,True,True,2,1,8,8,False,0,-0.02,0,0.006667,,True
@@ -1658,14 +1658,14 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 828,HIKARI-J-SK14,HOYA-BACD14,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HOYA,HIKARI-XLSX-2025-06-01,True,True,3,1,23,23,False,0,0.01,0,0.003333,,True
 828,HOYA-BACD14,HIKARI-J-SK14,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,2,1,23,23,False,0,-0.01,0,0.003333,,True
 829,HIKARI-J-SK14,OHARA-S-BSM14,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,OHARA,HIKARI-XLSX-2025-06-01,True,True,5,1,23,23,False,2e-06,-0.04892,0.0002,0.01631,,True
-829,OHARA-S-BSM14,HIKARI-J-SK14,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,5,1,23,23,False,-2e-06,0.04892,0.0002,0.01631,,True
+829,OHARA-S-BSM14,HIKARI-J-SK14,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,4,1,23,23,False,-2e-06,0.04892,0.0002,0.01631,,True
 830,HIKARI-J-SK14,SCHOTT-N-SK14,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,SCHOTT,SCHOTT,HIKARI-XLSX-2025-06-01,True,True,2,1,23,23,False,0,-0.09,0,0.03,,True
 830,SCHOTT-N-SK14,HIKARI-J-SK14,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,SCHOTT,HIKARI,HIKARI-XLSX-2025-06-01,True,True,2,1,23,23,False,0,0.09,0,0.03,,True
 831,HIKARI-J-SK15,CDGM-H-ZK21,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,CDGM,HIKARI-XLSX-2025-06-01,True,True,2,1,28,28,False,0,0.000667,0,0.0002223,,True
 831,CDGM-H-ZK21,HIKARI-J-SK15,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,HIKARI,HIKARI-XLSX-2025-06-01,True,True,2,1,28,28,False,0,-0.000667,0,0.0002223,,True
 832,HIKARI-J-SK15,HOYA-BACD15,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HOYA,HIKARI-XLSX-2025-06-01,True,True,1,1,28,28,False,0,0,0,0,,True
 832,HOYA-BACD15,HIKARI-J-SK15,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,1,1,28,28,False,0,0,0,0,,True
-833,HIKARI-J-SK15,OHARA-S-BSM15,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,OHARA,HIKARI-XLSX-2025-06-01,True,True,4,1,28,28,False,2e-06,0.04576,0.0002,0.01525,,True
+833,HIKARI-J-SK15,OHARA-S-BSM15,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,OHARA,HIKARI-XLSX-2025-06-01,True,True,5,1,28,28,False,2e-06,0.04576,0.0002,0.01525,,True
 833,OHARA-S-BSM15,HIKARI-J-SK15,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,9,2,28,28,False,-2e-06,-0.04576,0.0002,0.01525,,True
 834,HIKARI-J-SK16,CDGM-H-ZK9B,as stated,held back,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,CDGM,HIKARI-XLSX-2025-06-01,True,True,4,2,29,29,False,0,0.08934,0,0.02978,,True
 834,CDGM-H-ZK9B,HIKARI-J-SK16,reverse,held back,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,HIKARI,HIKARI-XLSX-2025-06-01,True,True,3,1,31,31,False,0,-0.08934,0,0.02978,,True
@@ -1674,13 +1674,13 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 836,HIKARI-J-SK16,OHARA-S-BSM16,as stated,held back,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,OHARA,HIKARI-XLSX-2025-06-01,True,True,6,1,29,29,False,1e-06,0.03958,0.0001,0.01319,,True
 836,OHARA-S-BSM16,HIKARI-J-SK16,reverse,held back,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,4,1,29,29,False,-1e-06,-0.03958,0.0001,0.01319,,True
 837,HIKARI-J-SK16,SCHOTT-N-SK16,as stated,held back,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,SCHOTT,SCHOTT,HIKARI-XLSX-2025-06-01,True,True,5,1,29,29,False,0,0.07,0,0.02333,,True
-837,SCHOTT-N-SK16,HIKARI-J-SK16,reverse,held back,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,SCHOTT,HIKARI,HIKARI-XLSX-2025-06-01,True,True,4,1,29,29,False,0,-0.07,0,0.02333,,True
+837,SCHOTT-N-SK16,HIKARI-J-SK16,reverse,held back,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,SCHOTT,HIKARI,HIKARI-XLSX-2025-06-01,True,True,3,1,29,29,False,0,-0.07,0,0.02333,,True
 838,HIKARI-J-SK18,CDGM-H-ZK11,as stated,held back,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,CDGM,HIKARI-XLSX-2025-06-01,True,True,2,1,10,10,False,0,0.1066,0,0.03552,,True
 838,CDGM-H-ZK11,HIKARI-J-SK18,reverse,held back,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,HIKARI,HIKARI-XLSX-2025-06-01,True,True,2,1,10,10,False,0,-0.1066,0,0.03552,,True
 839,HIKARI-J-SK18,HOYA-BACD18,as stated,held back,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HOYA,HIKARI-XLSX-2025-06-01,True,True,4,1,10,10,False,0,0.11,0,0.03667,,True
-839,HOYA-BACD18,HIKARI-J-SK18,reverse,held back,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,4,1,10,10,False,0,-0.11,0,0.03667,,True
+839,HOYA-BACD18,HIKARI-J-SK18,reverse,held back,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,3,1,10,10,False,0,-0.11,0,0.03667,,True
 840,HIKARI-J-SK18,OHARA-S-BSM18,as stated,held back,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,OHARA,HIKARI-XLSX-2025-06-01,True,True,3,1,10,10,False,-1e-06,0.04003,0.0001,0.01334,,True
-840,OHARA-S-BSM18,HIKARI-J-SK18,reverse,held back,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,4,1,10,10,False,1e-06,-0.04003,0.0001,0.01334,,True
+840,OHARA-S-BSM18,HIKARI-J-SK18,reverse,held back,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,3,1,10,10,False,1e-06,-0.04003,0.0001,0.01334,,True
 841,HIKARI-J-SK2,CDGM-H-ZK50,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,CDGM,HIKARI-XLSX-2025-06-01,True,True,5,2,26,26,True,0,-0.08549,0,0.0285,,True
 841,CDGM-H-ZK50,HIKARI-J-SK2,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,HIKARI,HIKARI-XLSX-2025-06-01,True,True,6,1,26,26,False,0,0.08549,0,0.0285,,True
 842,HIKARI-J-SK2,HOYA-BACD2,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HOYA,HIKARI-XLSX-2025-06-01,True,True,4,1,26,26,False,0,-0.02,0,0.006667,,True
@@ -1692,7 +1692,7 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 845,HIKARI-J-SK4,CDGM-H-ZK6,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,CDGM,HIKARI-XLSX-2025-06-01,True,True,4,1,42,42,False,0,0.03708,0,0.01236,,True
 845,CDGM-H-ZK6,HIKARI-J-SK4,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,CDGM,HIKARI,HIKARI-XLSX-2025-06-01,True,True,3,1,42,42,False,0,-0.03708,0,0.01236,,True
 846,HIKARI-J-SK4,HOYA-BACD4,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HOYA,HIKARI-XLSX-2025-06-01,True,True,3,1,42,42,False,0,0.04,0,0.01333,,True
-846,HOYA-BACD4,HIKARI-J-SK4,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,3,1,42,42,False,0,-0.04,0,0.01333,,True
+846,HOYA-BACD4,HIKARI-J-SK4,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,HOYA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,2,1,42,42,False,0,-0.04,0,0.01333,,True
 847,HIKARI-J-SK4,OHARA-S-BSM4,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,OHARA,HIKARI-XLSX-2025-06-01,False,False,,,42,42,False,-4e-06,0.1769,0.0004,0.05898,obsolete,False
 847,OHARA-S-BSM4,HIKARI-J-SK4,reverse,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,OHARA,HIKARI,HIKARI-XLSX-2025-06-01,True,True,4,1,43,43,False,4e-06,-0.1769,0.0004,0.05898,,True
 848,HIKARI-J-SK4,SCHOTT-N-SK4,as stated,tuning,similar glass (HIKARI-XLSX-2025-06-01),HIKARI,SCHOTT,SCHOTT,HIKARI-XLSX-2025-06-01,True,True,1,1,42,42,False,0,0.09,0,0.03,,True
@@ -1727,14 +1727,14 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 862,HOYA-M-BACD5N,OHARA-L-BAL35,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,3,1,53,53,False,0,-0.0974,0,0.03247,,True
 863,OHARA-L-BAL35,SCHOTT-P-SK58A,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,SCHOTT,OHARA-XREF-WEB-2026-12-24,True,True,6,1,53,53,False,0,-0.002601,0,0.000867,,True
 863,SCHOTT-P-SK58A,OHARA-L-BAL35,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,5,1,53,53,False,0,0.002601,0,0.000867,,True
-864,OHARA-L-BAL35,SUMITA-K-SK5,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SUMITA,SUMITA,OHARA-XREF-WEB-2026-12-24,True,True,16,2,53,53,True,0,0.0474,0,0.0158,,True
-864,SUMITA-K-SK5,OHARA-L-BAL35,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SUMITA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,16,4,53,53,False,0,-0.0474,0,0.0158,,True
+864,OHARA-L-BAL35,SUMITA-K-SK5,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SUMITA,SUMITA,OHARA-XREF-WEB-2026-12-24,True,True,22,4,53,53,False,0,0.0474,0,0.0158,,True
+864,SUMITA-K-SK5,OHARA-L-BAL35,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SUMITA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,17,4,53,53,False,0,-0.0474,0,0.0158,,True
 865,OHARA-L-BAL35P,HOYA-M-BACD5N,as stated,tuning,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,2,1,53,53,False,-0.00295,0.256,0.295,0.08533,,True
 865,HOYA-M-BACD5N,OHARA-L-BAL35P,reverse,tuning,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,5,2,53,53,False,0.00295,-0.256,0.295,0.08533,,True
 866,OHARA-L-BAL35P,SUMITA-K-PSK100,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SUMITA,SUMITA,OHARA-XREF-WEB-2026-12-24,True,True,27,7,53,53,False,-0.00038,-0.294,0.038,0.098,,True
 866,SUMITA-K-PSK100,OHARA-L-BAL35P,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SUMITA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,14,3,53,53,False,0.00038,0.294,0.038,0.098,,True
 867,OHARA-L-BAL42,HIKARI-Q-SK52S,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,HIKARI,OHARA-XREF-WEB-2026-12-24,True,True,20,2,54,54,False,-0.000266,0.1243,0.0266,0.04144,,True
-867,HIKARI-Q-SK52S,OHARA-L-BAL42,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,12,1,54,54,False,0.000266,-0.1243,0.0266,0.04144,,True
+867,HIKARI-Q-SK52S,OHARA-L-BAL42,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,13,1,54,54,False,0.000266,-0.1243,0.0266,0.04144,,True
 868,OHARA-L-BAL42,HOYA-M-BACD12,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,6,1,54,54,False,4e-06,0.07431,0.0004,0.02477,,True
 868,HOYA-M-BACD12,OHARA-L-BAL42,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,4,1,54,54,False,-4e-06,-0.07431,0.0004,0.02477,,True
 869,OHARA-L-BAL42P,HOYA-M-BACD12,as stated,tuning,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,11,1,55,55,False,-0.0028,0.2117,0.28,0.07057,,True
@@ -1745,12 +1745,12 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 871,SCHOTT-P-SK57,OHARA-L-BAL43,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,4,1,55,55,False,-0.001271,0.09698,0.1271,0.03233,,True
 872,OHARA-L-BAL43,SCHOTT-P-SK57Q1,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,SCHOTT,OHARA-XREF-WEB-2026-12-24,True,True,2,1,55,55,False,0.000271,-0.197,0.0271,0.06566,,True
 872,SCHOTT-P-SK57Q1,OHARA-L-BAL43,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,3,1,55,55,False,-0.000271,0.197,0.0271,0.06566,,True
-873,OHARA-L-BAL43,SUMITA-K-CSK120,as stated,tuning,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,SUMITA,SUMITA,OHARA-XREF-WEB-2026-12-24,True,True,5,1,55,55,False,0.001271,-0.09698,0.1271,0.03233,,True
+873,OHARA-L-BAL43,SUMITA-K-CSK120,as stated,tuning,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,SUMITA,SUMITA,OHARA-XREF-WEB-2026-12-24,True,True,6,1,55,55,False,0.001271,-0.09698,0.1271,0.03233,,True
 873,SUMITA-K-CSK120,OHARA-L-BAL43,reverse,tuning,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,SUMITA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,6,1,55,55,False,-0.001271,0.09698,0.1271,0.03233,,True
 874,OHARA-L-BSL7,SCHOTT-P-BK7,as stated,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,SCHOTT,OHARA-XREF-WEB-2026-12-24,True,True,1,1,32,32,False,7e-05,-0.005129,0.007,0.00171,,True
 874,SCHOTT-P-BK7,OHARA-L-BSL7,reverse,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,1,1,32,32,False,-7e-05,0.005129,0.007,0.00171,,True
-875,OHARA-L-BSL7,SUMITA-K-BK7,as stated,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SUMITA,SUMITA,OHARA-XREF-WEB-2026-12-24,True,True,11,3,32,32,False,0,0.03487,0,0.01162,,True
-875,SUMITA-K-BK7,OHARA-L-BSL7,reverse,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SUMITA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,19,3,32,32,False,0,-0.03487,0,0.01162,,True
+875,OHARA-L-BSL7,SUMITA-K-BK7,as stated,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SUMITA,SUMITA,OHARA-XREF-WEB-2026-12-24,True,True,12,3,32,32,False,0,0.03487,0,0.01162,,True
+875,SUMITA-K-BK7,OHARA-L-BSL7,reverse,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SUMITA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,21,4,32,32,False,0,-0.03487,0,0.01162,,True
 876,OHARA-L-BSL7,SUMITA-K-PBK40,as stated,held back,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,SUMITA,SUMITA,OHARA-XREF-WEB-2026-12-24,True,True,8,1,32,32,False,0.00127,-0.5651,0.127,0.1884,,True
 876,SUMITA-K-PBK40,OHARA-L-BSL7,reverse,held back,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,SUMITA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,4,1,37,37,False,-0.00127,0.5651,0.127,0.1884,,True
 877,OHARA-L-LAH53,HIKARI-Q-LASF03S,as stated,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,HIKARI,OHARA-XREF-WEB-2026-12-24,True,True,11,1,43,43,False,-0.000209,-0.1673,0.0209,0.05577,,True
@@ -1759,16 +1759,16 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 878,HOYA-MC-NBFD130,OHARA-L-LAH53,reverse,held back,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,5,1,43,43,False,0.000149,0.1773,0.0149,0.0591,,True
 879,OHARA-L-LAH53,SCHOTT-P-LASF47,as stated,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,SCHOTT,OHARA-XREF-WEB-2026-12-24,True,True,10,1,43,43,False,-0.000149,-0.007302,0.0149,0.002434,,True
 879,SCHOTT-P-LASF47,OHARA-L-LAH53,reverse,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,9,2,43,43,True,0.000149,0.007302,0.0149,0.002434,,True
-880,OHARA-L-LAH53,SUMITA-K-LASFN1,as stated,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SUMITA,SUMITA,OHARA-XREF-WEB-2026-12-24,True,True,26,7,43,43,False,-0.000149,-0.2073,0.0149,0.0691,,True
-880,SUMITA-K-LASFN1,OHARA-L-LAH53,reverse,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SUMITA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,9,1,43,43,False,0.000149,0.2073,0.0149,0.0691,,True
+880,OHARA-L-LAH53,SUMITA-K-LASFN1,as stated,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SUMITA,SUMITA,OHARA-XREF-WEB-2026-12-24,True,True,28,7,43,43,False,-0.000149,-0.2073,0.0149,0.0691,,True
+880,SUMITA-K-LASFN1,OHARA-L-LAH53,reverse,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SUMITA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,10,1,43,43,False,0.000149,0.2073,0.0149,0.0691,,True
 881,OHARA-L-LAH84,SCHOTT-P-LASF50,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,SCHOTT,OHARA-XREF-WEB-2026-12-24,True,True,4,1,42,42,False,0.00025,-0.0885,0.025,0.0295,,True
 881,SCHOTT-P-LASF50,OHARA-L-LAH84,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,3,1,41,41,False,-0.00025,0.0885,0.025,0.0295,,True
 882,OHARA-L-LAH84,SCHOTT-P-LASF51,as stated,tuning,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,SCHOTT,SCHOTT,OHARA-XREF-WEB-2026-12-24,True,True,5,2,42,42,False,0.00165,0.3815,0.165,0.1272,,True
-882,SCHOTT-P-LASF51,OHARA-L-LAH84,reverse,tuning,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,SCHOTT,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,5,1,34,34,False,-0.00165,-0.3815,0.165,0.1272,,True
+882,SCHOTT-P-LASF51,OHARA-L-LAH84,reverse,tuning,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,SCHOTT,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,4,1,34,34,False,-0.00165,-0.3815,0.165,0.1272,,True
 883,OHARA-L-LAH84,SUMITA-K-VC89,as stated,tuning,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,SUMITA,SUMITA,OHARA-XREF-WEB-2026-12-24,True,True,8,2,42,42,True,0.00165,0.4515,0.165,0.1505,,True
-883,SUMITA-K-VC89,OHARA-L-LAH84,reverse,tuning,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,SUMITA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,6,1,34,34,False,-0.00165,-0.4515,0.165,0.1505,,True
-884,OHARA-L-LAH85V,HIKARI-Q-LASFH58S,as stated,tuning,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,HIKARI,HIKARI,OHARA-XREF-WEB-2026-12-24,True,True,12,1,23,23,False,-0.00292,-0.2584,0.292,0.08612,,True
-884,HIKARI-Q-LASFH58S,OHARA-L-LAH85V,reverse,tuning,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,HIKARI,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,14,1,23,23,False,0.00292,0.2584,0.292,0.08612,,True
+883,SUMITA-K-VC89,OHARA-L-LAH84,reverse,tuning,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,SUMITA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,3,1,34,34,False,-0.00165,-0.4515,0.165,0.1505,,True
+884,OHARA-L-LAH85V,HIKARI-Q-LASFH58S,as stated,tuning,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,HIKARI,HIKARI,OHARA-XREF-WEB-2026-12-24,True,True,13,1,23,23,False,-0.00292,-0.2584,0.292,0.08612,,True
+884,HIKARI-Q-LASFH58S,OHARA-L-LAH85V,reverse,tuning,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,HIKARI,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,13,1,23,23,False,0.00292,0.2584,0.292,0.08612,,True
 885,OHARA-L-LAH85V,HOYA-M-TAFD305,as stated,tuning,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,8,4,23,23,True,-0.00265,-0.2784,0.265,0.09279,,True
 885,HOYA-M-TAFD305,OHARA-L-LAH85V,reverse,tuning,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,11,1,23,23,False,0.00265,0.2784,0.265,0.09279,,True
 886,OHARA-L-LAH85V,HOYA-M-TAFD315,as stated,tuning,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,6,2,23,23,True,-0.00265,-0.3084,0.265,0.1028,,True
@@ -1781,7 +1781,7 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 889,SUMITA-K-VC99,OHARA-L-LAH85V,reverse,tuning,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,SUMITA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,15,1,24,24,False,0.0034,-1.222,0.34,0.4072,,True
 890,OHARA-L-LAH91,HOYA-M-TAF101,as stated,held back,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,1,1,37,37,False,0.00352,0.1431,0.352,0.0477,,True
 890,HOYA-M-TAF101,OHARA-L-LAH91,reverse,held back,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,9,1,32,32,False,-0.00352,-0.1431,0.352,0.0477,,True
-891,OHARA-L-LAH91,SUMITA-K-LAFK50T,as stated,held back,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,SUMITA,SUMITA,OHARA-XREF-WEB-2026-12-24,True,True,7,1,37,37,False,0.0015,0.7031,0.15,0.2344,,True
+891,OHARA-L-LAH91,SUMITA-K-LAFK50T,as stated,held back,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,SUMITA,SUMITA,OHARA-XREF-WEB-2026-12-24,True,True,8,2,37,37,False,0.0015,0.7031,0.15,0.2344,,True
 891,SUMITA-K-LAFK50T,OHARA-L-LAH91,reverse,held back,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,SUMITA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,6,1,33,33,False,-0.0015,-0.7031,0.15,0.2344,,True
 892,OHARA-L-LAH94,HOYA-M-TAFD307,as stated,tuning,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,False,False,,,6,6,False,0.02102,0.1222,2.102,0.04074,outside the index limit,True
 892,HOYA-M-TAFD307,OHARA-L-LAH94,reverse,tuning,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,False,False,,,13,13,False,-0.02102,-0.1222,2.102,0.04074,outside the index limit,True
@@ -1794,22 +1794,22 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 896,OHARA-L-LAL13,SCHOTT-P-LAK35,as stated,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,SCHOTT,OHARA-XREF-WEB-2026-12-24,True,True,8,1,36,36,False,0,0.0142,0,0.004734,,True
 896,SCHOTT-P-LAK35,OHARA-L-LAL13,reverse,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,3,1,36,36,False,0,-0.0142,0,0.004734,,True
 897,OHARA-L-LAL13,SUMITA-K-VC80,as stated,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SUMITA,SUMITA,OHARA-XREF-WEB-2026-12-24,True,True,6,1,36,36,False,0.00034,-0.0858,0.034,0.0286,,True
-897,SUMITA-K-VC80,OHARA-L-LAL13,reverse,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SUMITA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,9,1,35,35,False,-0.00034,0.0858,0.034,0.0286,,True
+897,SUMITA-K-VC80,OHARA-L-LAL13,reverse,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SUMITA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,7,1,35,35,False,-0.00034,0.0858,0.034,0.0286,,True
 898,OHARA-L-LAL15,HIKARI-Q-LAK53S,as stated,held back,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,HIKARI,HIKARI,OHARA-XREF-WEB-2026-12-24,True,True,2,1,35,35,False,0.00039,0.3694,0.039,0.1231,,True
 898,HIKARI-Q-LAK53S,OHARA-L-LAL15,reverse,held back,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,HIKARI,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,7,1,37,37,False,-0.00039,-0.3694,0.039,0.1231,,True
-899,OHARA-L-LAM60,HIKARI-Q-LAF010S,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,HIKARI,OHARA-XREF-WEB-2026-12-24,True,True,8,3,19,19,False,-0.000198,-0.04558,0.0198,0.01519,,True
-899,HIKARI-Q-LAF010S,OHARA-L-LAM60,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,12,2,19,19,True,0.000198,0.04558,0.0198,0.01519,,True
+899,OHARA-L-LAM60,HIKARI-Q-LAF010S,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,HIKARI,OHARA-XREF-WEB-2026-12-24,True,True,7,3,19,19,False,-0.000198,-0.04558,0.0198,0.01519,,True
+899,HIKARI-Q-LAF010S,OHARA-L-LAM60,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,11,2,19,19,True,0.000198,0.04558,0.0198,0.01519,,True
 900,OHARA-L-LAM60,HOYA-M-NBF1,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,1,1,19,19,False,0.000102,0.03442,0.0102,0.01147,,True
 900,HOYA-M-NBF1,OHARA-L-LAM60,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,11,1,19,19,False,-0.000102,-0.03442,0.0102,0.01147,,True
-901,OHARA-L-LAM60,SUMITA-K-LAFN5,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SUMITA,SUMITA,OHARA-XREF-WEB-2026-12-24,True,True,6,1,19,19,False,-0.000198,-0.09558,0.0198,0.03186,,True
+901,OHARA-L-LAM60,SUMITA-K-LAFN5,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SUMITA,SUMITA,OHARA-XREF-WEB-2026-12-24,True,True,11,1,19,19,False,-0.000198,-0.09558,0.0198,0.03186,,True
 901,SUMITA-K-LAFN5,OHARA-L-LAM60,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SUMITA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,6,2,19,19,True,0.000198,0.09558,0.0198,0.03186,,True
 902,OHARA-L-LAM69,HOYA-M-LAF81,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,1,1,8,8,False,0,-0.008156,0,0.002719,,True
 902,HOYA-M-LAF81,OHARA-L-LAM69,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,4,1,8,8,False,0,0.008156,0,0.002719,,True
 903,OHARA-L-TIM28,HOYA-M-FD80,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,14,4,24,24,False,-0.000549,0.1366,0.0549,0.04553,,True
 903,HOYA-M-FD80,OHARA-L-TIM28,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,4,1,21,21,False,0.000549,-0.1366,0.0549,0.04553,,True
 904,OHARA-L-TIM28,SCHOTT-P-SF8,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,SCHOTT,OHARA-XREF-WEB-2026-12-24,True,True,6,1,24,24,False,-0.000549,0.2266,0.0549,0.07553,,True
-904,SCHOTT-P-SF8,OHARA-L-TIM28,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,6,1,21,21,False,0.000549,-0.2266,0.0549,0.07553,,True
-905,OHARA-L-TIM28,SUMITA-K-SFLD8,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SUMITA,SUMITA,OHARA-XREF-WEB-2026-12-24,True,True,12,2,24,24,False,-0.000549,0.0766,0.0549,0.02553,,True
+904,SCHOTT-P-SF8,OHARA-L-TIM28,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,5,1,21,21,False,0.000549,-0.2266,0.0549,0.07553,,True
+905,OHARA-L-TIM28,SUMITA-K-SFLD8,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SUMITA,SUMITA,OHARA-XREF-WEB-2026-12-24,True,True,13,2,24,24,False,-0.000549,0.0766,0.0549,0.02553,,True
 905,SUMITA-K-SFLD8,OHARA-L-TIM28,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SUMITA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,8,2,21,21,False,0.000549,-0.0766,0.0549,0.02553,,True
 906,OHARA-PBM2R,SCHOTT-F2G12,as stated,tuning,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,SCHOTT,OHARA-XREF-SHEET-2026-01,True,True,11,5,21,21,False,0.00068,0.1523,0.068,0.05075,,True
 906,SCHOTT-F2G12,OHARA-PBM2R,reverse,tuning,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,OHARA,OHARA-XREF-SHEET-2026-01,True,True,4,1,21,21,False,-0.00068,-0.1523,0.068,0.05075,,True
@@ -1854,7 +1854,7 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 926,OHARA-S-BAL35,HIKARI-J-SK5,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,HIKARI,OHARA-XREF-WEB-2026-12-24,True,True,7,1,53,53,False,0,0.08498,0,0.02833,,True
 926,HIKARI-J-SK5,OHARA-S-BAL35,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,8,2,53,53,False,0,-0.08498,0,0.02833,,True
 927,OHARA-S-BAL35,HOYA-BACD5,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,6,1,53,53,False,0,0.115,0,0.03833,,True
-927,HOYA-BACD5,OHARA-S-BAL35,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,7,1,53,53,False,0,-0.115,0,0.03833,,True
+927,HOYA-BACD5,OHARA-S-BAL35,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,6,1,53,53,False,0,-0.115,0,0.03833,,True
 928,OHARA-S-BAL35,SCHOTT-N-SK5,as stated,tuning,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,SCHOTT,OHARA-XREF-SHEET-2026-01,True,True,4,2,53,53,True,0,0.135,0,0.04499,,True
 928,SCHOTT-N-SK5,OHARA-S-BAL35,reverse,tuning,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,OHARA,OHARA-XREF-SHEET-2026-01,True,True,6,1,53,53,False,0,-0.135,0,0.04499,,True
 929,OHARA-S-BAL35,SCHOTT-N-SK5,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,SCHOTT,OHARA-XREF-WEB-2026-12-24,True,True,4,2,53,53,True,0,0.135,0,0.04499,,True
@@ -1885,16 +1885,16 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 941,HOYA-E-BACD10,OHARA-S-BSM10,reverse,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,3,1,23,23,False,-1e-06,0.1427,0.0001,0.04757,,True
 942,OHARA-S-BSM10,SCHOTT-N-SK10,as stated,held back,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,SCHOTT,OHARA-XREF-SHEET-2026-01,True,True,5,1,20,20,False,-1.9e-05,-0.07272,0.0019,0.02424,,True
 942,SCHOTT-N-SK10,OHARA-S-BSM10,reverse,held back,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,OHARA,OHARA-XREF-SHEET-2026-01,True,True,5,1,21,21,False,1.9e-05,0.07272,0.0019,0.02424,,True
-943,OHARA-S-BSM14,HIKARI-J-SK14,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,HIKARI,OHARA-XREF-WEB-2026-12-24,True,True,5,1,23,23,False,-2e-06,0.04892,0.0002,0.01631,,True
+943,OHARA-S-BSM14,HIKARI-J-SK14,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,HIKARI,OHARA-XREF-WEB-2026-12-24,True,True,4,1,23,23,False,-2e-06,0.04892,0.0002,0.01631,,True
 943,HIKARI-J-SK14,OHARA-S-BSM14,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,5,1,23,23,False,2e-06,-0.04892,0.0002,0.01631,,True
-944,OHARA-S-BSM14,HOYA-BACD14,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,4,1,23,23,False,-2e-06,0.05892,0.0002,0.01964,,True
+944,OHARA-S-BSM14,HOYA-BACD14,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,3,1,23,23,False,-2e-06,0.05892,0.0002,0.01964,,True
 944,HOYA-BACD14,OHARA-S-BSM14,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,3,1,23,23,False,2e-06,-0.05892,0.0002,0.01964,,True
 945,OHARA-S-BSM14,SCHOTT-N-SK14,as stated,tuning,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,SCHOTT,OHARA-XREF-SHEET-2026-01,True,True,2,1,23,23,False,-2e-06,-0.04108,0.0002,0.01369,,True
 945,SCHOTT-N-SK14,OHARA-S-BSM14,reverse,tuning,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,OHARA,OHARA-XREF-SHEET-2026-01,True,True,1,1,23,23,False,2e-06,0.04108,0.0002,0.01369,,True
 946,OHARA-S-BSM14,SCHOTT-N-SK14,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,SCHOTT,OHARA-XREF-WEB-2026-12-24,True,True,2,1,23,23,False,-2e-06,-0.04108,0.0002,0.01369,,True
 946,SCHOTT-N-SK14,OHARA-S-BSM14,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,1,1,23,23,False,2e-06,0.04108,0.0002,0.01369,,True
 947,OHARA-S-BSM15,HIKARI-J-SK15,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,HIKARI,OHARA-XREF-WEB-2026-12-24,True,True,9,2,28,28,False,-2e-06,-0.04576,0.0002,0.01525,,True
-947,HIKARI-J-SK15,OHARA-S-BSM15,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,4,1,28,28,False,2e-06,0.04576,0.0002,0.01525,,True
+947,HIKARI-J-SK15,OHARA-S-BSM15,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,5,1,28,28,False,2e-06,0.04576,0.0002,0.01525,,True
 948,OHARA-S-BSM15,HOYA-BACD15,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,7,1,28,28,False,-2e-06,-0.04576,0.0002,0.01525,,True
 948,HOYA-BACD15,OHARA-S-BSM15,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,4,1,28,28,False,2e-06,0.04576,0.0002,0.01525,,True
 949,OHARA-S-BSM15,SCHOTT-N-SK15,as stated,tuning,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,SCHOTT,OHARA-XREF-SHEET-2026-01,True,True,2,1,28,28,False,-3.2e-05,-0.1458,0.0032,0.04859,,True
@@ -1907,7 +1907,7 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 952,SCHOTT-N-SK16,OHARA-S-BSM16,reverse,held back,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,OHARA,OHARA-XREF-SHEET-2026-01,True,True,6,1,29,29,False,1e-06,-0.03042,0.0001,0.01014,,True
 953,OHARA-S-BSM16,SCHOTT-N-SK16,as stated,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,SCHOTT,OHARA-XREF-WEB-2026-12-24,True,True,2,1,29,29,False,-1e-06,0.03042,0.0001,0.01014,,True
 953,SCHOTT-N-SK16,OHARA-S-BSM16,reverse,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,6,1,29,29,False,1e-06,-0.03042,0.0001,0.01014,,True
-954,OHARA-S-BSM18,HIKARI-J-SK18,as stated,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,HIKARI,OHARA-XREF-WEB-2026-12-24,True,True,4,1,10,10,False,1e-06,-0.04003,0.0001,0.01334,,True
+954,OHARA-S-BSM18,HIKARI-J-SK18,as stated,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,HIKARI,OHARA-XREF-WEB-2026-12-24,True,True,3,1,10,10,False,1e-06,-0.04003,0.0001,0.01334,,True
 954,HIKARI-J-SK18,OHARA-S-BSM18,reverse,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,3,1,10,10,False,-1e-06,0.04003,0.0001,0.01334,,True
 955,OHARA-S-BSM18,HOYA-BACD18,as stated,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,1,1,10,10,False,1e-06,0.06997,0.0001,0.02332,,True
 955,HOYA-BACD18,OHARA-S-BSM18,reverse,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,1,1,10,10,False,-1e-06,-0.06997,0.0001,0.02332,,True
@@ -1950,13 +1950,13 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 974,OHARA-S-FPL51,HOYA-FCD1,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,10,1,22,22,False,1e-06,0.06411,0.0001,0.02137,,True
 974,HOYA-FCD1,OHARA-S-FPL51,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,7,1,22,22,False,-1e-06,-0.06411,0.0001,0.02137,,True
 975,OHARA-S-FPL51,HOYA-FCD1B,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,14,3,22,22,True,0.000101,0.01411,0.0101,0.004704,,True
-975,HOYA-FCD1B,OHARA-S-FPL51,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,11,1,22,22,False,-0.000101,-0.01411,0.0101,0.004704,,True
+975,HOYA-FCD1B,OHARA-S-FPL51,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,10,1,22,22,False,-0.000101,-0.01411,0.0101,0.004704,,True
 976,OHARA-S-FPL51,SCHOTT-N-PK52A,as stated,tuning,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,SCHOTT,OHARA-XREF-SHEET-2026-01,True,True,3,1,22,22,False,1e-06,0.06411,0.0001,0.02137,,True
 976,SCHOTT-N-PK52A,OHARA-S-FPL51,reverse,tuning,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,OHARA,OHARA-XREF-SHEET-2026-01,True,True,7,1,22,22,False,-1e-06,-0.06411,0.0001,0.02137,,True
 977,OHARA-S-FPL51,SCHOTT-N-PK52A,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,SCHOTT,OHARA-XREF-WEB-2026-12-24,True,True,3,1,22,22,False,1e-06,0.06411,0.0001,0.02137,,True
 977,SCHOTT-N-PK52A,OHARA-S-FPL51,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,7,1,22,22,False,-1e-06,-0.06411,0.0001,0.02137,,True
 978,OHARA-S-FPL53,HOYA-FCD100,as stated,held back,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,5,1,10,10,False,-0.00175,0.154,0.175,0.05132,,True
-978,HOYA-FCD100,OHARA-S-FPL53,reverse,held back,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,7,2,10,10,False,0.00175,-0.154,0.175,0.05132,,True
+978,HOYA-FCD100,OHARA-S-FPL53,reverse,held back,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,6,2,10,10,False,0.00175,-0.154,0.175,0.05132,,True
 979,OHARA-S-FPL55,HOYA-FCD100,as stated,held back,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,3,1,10,10,False,-0.00175,0.4389,0.175,0.1463,,True
 979,HOYA-FCD100,OHARA-S-FPL55,reverse,held back,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,4,1,10,10,False,0.00175,-0.4389,0.175,0.1463,,True
 980,OHARA-S-FPM2,HIKARI-J-PSKH1,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,HIKARI,OHARA-XREF-WEB-2026-12-24,True,True,1,1,26,26,False,-0.00203,0.1643,0.203,0.05476,,True
@@ -1975,11 +1975,11 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 986,HOYA-FCD500,OHARA-S-FPM5,reverse,held back,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,5,1,6,6,False,-0.00197,-1.063,0.197,0.3543,,True
 987,OHARA-S-FSL5,HIKARI-J-FK5,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,HIKARI,OHARA-XREF-WEB-2026-12-24,True,True,2,1,11,11,False,0,0.07375,0,0.02458,,True
 987,HIKARI-J-FK5,OHARA-S-FSL5,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,5,2,11,11,False,0,-0.07375,0,0.02458,,True
-988,OHARA-S-FSL5,HOYA-FC5,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,4,1,11,11,False,0,0.2037,0,0.06792,,True
+988,OHARA-S-FSL5,HOYA-FC5,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,3,1,11,11,False,0,0.2037,0,0.06792,,True
 988,HOYA-FC5,OHARA-S-FSL5,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,6,2,11,11,False,0,-0.2037,0,0.06792,,True
-989,OHARA-S-FSL5,SCHOTT-N-FK5,as stated,tuning,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,SCHOTT,OHARA-XREF-SHEET-2026-01,True,True,6,2,11,11,False,0,0.1737,0,0.05792,,True
+989,OHARA-S-FSL5,SCHOTT-N-FK5,as stated,tuning,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,SCHOTT,OHARA-XREF-SHEET-2026-01,True,True,5,2,11,11,False,0,0.1737,0,0.05792,,True
 989,SCHOTT-N-FK5,OHARA-S-FSL5,reverse,tuning,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,OHARA,OHARA-XREF-SHEET-2026-01,True,True,10,2,11,11,False,0,-0.1737,0,0.05792,,True
-990,OHARA-S-FSL5,SCHOTT-N-FK5,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,SCHOTT,OHARA-XREF-WEB-2026-12-24,True,True,6,2,11,11,False,0,0.1737,0,0.05792,,True
+990,OHARA-S-FSL5,SCHOTT-N-FK5,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,SCHOTT,OHARA-XREF-WEB-2026-12-24,True,True,5,2,11,11,False,0,0.1737,0,0.05792,,True
 990,SCHOTT-N-FK5,OHARA-S-FSL5,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,10,2,11,11,False,0,-0.1737,0,0.05792,,True
 991,OHARA-S-FTM16,HIKARI-J-F16,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,HIKARI,OHARA-XREF-WEB-2026-12-24,False,False,,,5,1,False,-1e-06,-0.0383,0.0001,0.01277,obsolete,False
 991,HIKARI-J-F16,OHARA-S-FTM16,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,2,1,5,2,False,1e-06,0.0383,0.0001,0.01277,,True
@@ -1997,9 +1997,9 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 997,SCHOTT-N-LAF33,OHARA-S-LAH51,reverse,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,3,1,10,10,False,7.6e-05,0.1526,0.0076,0.05088,,True
 998,OHARA-S-LAH52,HIKARI-J-LASF02,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,HIKARI,OHARA-XREF-WEB-2026-12-24,True,True,7,1,41,41,False,4e-06,-0.135,0.0004,0.045,,True
 998,HIKARI-J-LASF02,OHARA-S-LAH52,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,5,2,41,41,True,-4e-06,0.135,0.0004,0.045,,True
-999,OHARA-S-LAH52,HOYA-NBFD12,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,5,1,41,41,False,-1.6e-05,0.115,0.0016,0.03833,,True
+999,OHARA-S-LAH52,HOYA-NBFD12,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,3,1,41,41,False,-1.6e-05,0.115,0.0016,0.03833,,True
 999,HOYA-NBFD12,OHARA-S-LAH52,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,5,2,43,43,True,1.6e-05,-0.115,0.0016,0.03833,,True
-1000,OHARA-S-LAH52,SCHOTT-N-LAF36,as stated,tuning,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,SCHOTT,OHARA-XREF-SHEET-2026-01,True,True,6,1,41,41,False,4e-06,0.145,0.0004,0.04833,,True
+1000,OHARA-S-LAH52,SCHOTT-N-LAF36,as stated,tuning,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,SCHOTT,OHARA-XREF-SHEET-2026-01,True,True,4,1,41,41,False,4e-06,0.145,0.0004,0.04833,,True
 1000,SCHOTT-N-LAF36,OHARA-S-LAH52,reverse,tuning,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,OHARA,OHARA-XREF-SHEET-2026-01,True,True,5,2,43,43,True,-4e-06,-0.145,0.0004,0.04833,,True
 1001,OHARA-S-LAH52Q,HIKARI-J-LASF02,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,HIKARI,OHARA-XREF-WEB-2026-12-24,True,True,1,1,41,41,False,0,-0.1495,0,0.04984,,True
 1001,HIKARI-J-LASF02,OHARA-S-LAH52Q,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,2,1,41,41,False,0,0.1495,0,0.04984,,True
@@ -2017,10 +2017,10 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 1007,HIKARI-J-LASF03,OHARA-S-LAH53V,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,11,3,43,43,True,-1e-06,-0.04021,0.0001,0.0134,,True
 1008,OHARA-S-LAH53V,HOYA-NBFD13,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,10,3,43,43,True,1e-06,-0.1998,0.0001,0.0666,,True
 1008,HOYA-NBFD13,OHARA-S-LAH53V,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,3,2,43,43,True,-1e-06,0.1998,0.0001,0.0666,,True
-1009,OHARA-S-LAH53V,SCHOTT-N-LASF43,as stated,tuning,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,SCHOTT,OHARA-XREF-SHEET-2026-01,True,True,26,4,43,43,False,1e-06,-0.3198,0.0001,0.1066,,True
-1009,SCHOTT-N-LASF43,OHARA-S-LAH53V,reverse,tuning,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,OHARA,OHARA-XREF-SHEET-2026-01,True,True,16,3,43,43,True,-1e-06,0.3198,0.0001,0.1066,,True
-1010,OHARA-S-LAH53V,SCHOTT-N-LASF43,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,SCHOTT,OHARA-XREF-WEB-2026-12-24,True,True,26,4,43,43,False,1e-06,-0.3198,0.0001,0.1066,,True
-1010,SCHOTT-N-LASF43,OHARA-S-LAH53V,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,16,3,43,43,True,-1e-06,0.3198,0.0001,0.1066,,True
+1009,OHARA-S-LAH53V,SCHOTT-N-LASF43,as stated,tuning,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,SCHOTT,OHARA-XREF-SHEET-2026-01,True,True,25,4,43,43,False,1e-06,-0.3198,0.0001,0.1066,,True
+1009,SCHOTT-N-LASF43,OHARA-S-LAH53V,reverse,tuning,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,OHARA,OHARA-XREF-SHEET-2026-01,True,True,15,3,43,43,True,-1e-06,0.3198,0.0001,0.1066,,True
+1010,OHARA-S-LAH53V,SCHOTT-N-LASF43,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,SCHOTT,OHARA-XREF-WEB-2026-12-24,True,True,25,4,43,43,False,1e-06,-0.3198,0.0001,0.1066,,True
+1010,SCHOTT-N-LASF43,OHARA-S-LAH53V,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,15,3,43,43,True,-1e-06,0.3198,0.0001,0.1066,,True
 1011,OHARA-S-LAH55V,HOYA-TAFD5F,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,3,1,11,11,False,3e-06,-0.005324,0.0003,0.001775,,True
 1011,HOYA-TAFD5F,OHARA-S-LAH55V,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,4,1,11,11,False,-3e-06,0.005324,0.0003,0.001775,,True
 1012,OHARA-S-LAH55V,SCHOTT-N-LASF41,as stated,tuning,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,SCHOTT,OHARA-XREF-SHEET-2026-01,True,True,9,1,11,11,False,0.000203,0.4047,0.0203,0.1349,,True
@@ -2060,25 +2060,25 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 1029,OHARA-S-LAH60,SCHOTT-N-LASF40,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,SCHOTT,OHARA-XREF-WEB-2026-12-24,True,True,6,1,11,11,False,4e-05,0.1395,0.004,0.0465,,True
 1029,SCHOTT-N-LASF40,OHARA-S-LAH60,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,2,1,11,11,False,-4e-05,-0.1395,0.004,0.0465,,True
 1030,OHARA-S-LAH60MQ,HIKARI-J-LASF010,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,HIKARI,OHARA-XREF-WEB-2026-12-24,True,True,3,1,11,11,False,1e-06,0.007901,0.0001,0.002634,,True
-1030,HIKARI-J-LASF010,OHARA-S-LAH60MQ,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,8,3,11,11,True,-1e-06,-0.007901,0.0001,0.002634,,True
+1030,HIKARI-J-LASF010,OHARA-S-LAH60MQ,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,7,3,11,11,True,-1e-06,-0.007901,0.0001,0.002634,,True
 1031,OHARA-S-LAH60MQ,HOYA-NBFD10,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,2,1,11,11,False,1e-06,0.1679,0.0001,0.05597,,True
 1031,HOYA-NBFD10,OHARA-S-LAH60MQ,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,8,3,11,11,True,-1e-06,-0.1679,0.0001,0.05597,,True
 1032,OHARA-S-LAH60MQ,SCHOTT-N-LASF40,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,SCHOTT,OHARA-XREF-WEB-2026-12-24,True,True,8,1,11,11,False,4.1e-05,0.1279,0.0041,0.04263,,True
 1032,SCHOTT-N-LASF40,OHARA-S-LAH60MQ,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,10,3,11,11,True,-4.1e-05,-0.1279,0.0041,0.04263,,True
-1033,OHARA-S-LAH60V,HIKARI-J-LASF010,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,HIKARI,OHARA-XREF-WEB-2026-12-24,True,True,9,1,11,11,False,1e-06,-0.02685,0.0001,0.008952,,True
-1033,HIKARI-J-LASF010,OHARA-S-LAH60V,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,7,2,11,11,True,-1e-06,0.02685,0.0001,0.008952,,True
+1033,OHARA-S-LAH60V,HIKARI-J-LASF010,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,HIKARI,OHARA-XREF-WEB-2026-12-24,True,True,8,1,11,11,False,1e-06,-0.02685,0.0001,0.008952,,True
+1033,HIKARI-J-LASF010,OHARA-S-LAH60V,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,6,2,11,11,True,-1e-06,0.02685,0.0001,0.008952,,True
 1034,OHARA-S-LAH60V,HOYA-NBFD10,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,6,3,11,11,False,1e-06,0.1331,0.0001,0.04438,,True
 1034,HOYA-NBFD10,OHARA-S-LAH60V,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,6,2,11,11,True,-1e-06,-0.1331,0.0001,0.04438,,True
 1035,OHARA-S-LAH60V,SCHOTT-N-LASF40,as stated,tuning,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,SCHOTT,OHARA-XREF-SHEET-2026-01,True,True,2,1,11,11,False,4.1e-05,0.09314,0.0041,0.03105,,True
 1035,SCHOTT-N-LASF40,OHARA-S-LAH60V,reverse,tuning,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,OHARA,OHARA-XREF-SHEET-2026-01,True,True,3,2,11,11,True,-4.1e-05,-0.09314,0.0041,0.03105,,True
 1036,OHARA-S-LAH60V,SCHOTT-N-LASF40,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,SCHOTT,OHARA-XREF-WEB-2026-12-24,True,True,2,1,11,11,False,4.1e-05,0.09314,0.0041,0.03105,,True
 1036,SCHOTT-N-LASF40,OHARA-S-LAH60V,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,3,2,11,11,True,-4.1e-05,-0.09314,0.0041,0.03105,,True
-1037,OHARA-S-LAH63Q,HIKARI-J-LASF013,as stated,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,HIKARI,OHARA-XREF-WEB-2026-12-24,True,True,5,1,42,42,False,0,0.02951,0,0.009837,,True
-1037,HIKARI-J-LASF013,OHARA-S-LAH63Q,reverse,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,12,3,42,42,False,0,-0.02951,0,0.009837,,True
+1037,OHARA-S-LAH63Q,HIKARI-J-LASF013,as stated,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,HIKARI,OHARA-XREF-WEB-2026-12-24,True,True,4,1,42,42,False,0,0.02951,0,0.009837,,True
+1037,HIKARI-J-LASF013,OHARA-S-LAH63Q,reverse,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,11,3,42,42,False,0,-0.02951,0,0.009837,,True
 1038,OHARA-S-LAH64,HIKARI-J-LASF014,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,HIKARI,OHARA-XREF-WEB-2026-12-24,True,True,2,1,10,10,False,-1e-06,-0.01852,0.0001,0.006174,,True
 1038,HIKARI-J-LASF014,OHARA-S-LAH64,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,2,1,10,10,False,1e-06,0.01852,0.0001,0.006174,,True
 1039,OHARA-S-LAH64,HOYA-TAF4,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,5,2,10,10,False,-1e-06,0.1215,0.0001,0.04049,,True
-1039,HOYA-TAF4,OHARA-S-LAH64,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,6,1,10,10,False,1e-06,-0.1215,0.0001,0.04049,,True
+1039,HOYA-TAF4,OHARA-S-LAH64,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,5,1,10,10,False,1e-06,-0.1215,0.0001,0.04049,,True
 1040,OHARA-S-LAH64,SCHOTT-N-LAF21,as stated,tuning,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,SCHOTT,OHARA-XREF-SHEET-2026-01,True,True,3,1,10,10,False,-1e-06,0.1215,0.0001,0.04049,,True
 1040,SCHOTT-N-LAF21,OHARA-S-LAH64,reverse,tuning,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,OHARA,OHARA-XREF-SHEET-2026-01,True,True,4,1,10,10,False,1e-06,-0.1215,0.0001,0.04049,,True
 1041,OHARA-S-LAH64,SCHOTT-N-LAF21,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,SCHOTT,OHARA-XREF-WEB-2026-12-24,True,True,3,1,10,10,False,-1e-06,0.1215,0.0001,0.04049,,True
@@ -2097,7 +2097,7 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 1047,SCHOTT-N-LASF44,OHARA-S-LAH65VS,reverse,tuning,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,OHARA,OHARA-XREF-SHEET-2026-01,True,True,4,1,21,21,False,-0.0002,0.02753,0.02,0.009177,,True
 1048,OHARA-S-LAH66,SCHOTT-N-LAF34,as stated,tuning,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,SCHOTT,OHARA-XREF-SHEET-2026-01,True,True,3,1,31,31,False,1e-06,0.02163,0.0001,0.00721,,True
 1048,SCHOTT-N-LAF34,OHARA-S-LAH66,reverse,tuning,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,OHARA,OHARA-XREF-SHEET-2026-01,True,True,4,1,31,31,False,-1e-06,-0.02163,0.0001,0.00721,,True
-1049,OHARA-S-LAH66N,HIKARI-J-LASF016,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,HIKARI,OHARA-XREF-WEB-2026-12-24,True,True,5,1,31,31,False,2e-06,0.07209,0.0002,0.02403,,True
+1049,OHARA-S-LAH66N,HIKARI-J-LASF016,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,HIKARI,OHARA-XREF-WEB-2026-12-24,True,True,4,1,31,31,False,2e-06,0.07209,0.0002,0.02403,,True
 1049,HIKARI-J-LASF016,OHARA-S-LAH66N,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,6,2,31,31,False,-2e-06,-0.07209,0.0002,0.02403,,True
 1050,OHARA-S-LAH66N,HOYA-TAF1,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,7,2,31,31,False,2e-06,0.08209,0.0002,0.02736,,True
 1050,HOYA-TAF1,OHARA-S-LAH66N,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,10,2,31,31,False,-2e-06,-0.08209,0.0002,0.02736,,True
@@ -2136,7 +2136,7 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 1067,OHARA-S-LAH97,HIKARI-J-LASKH2,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,HIKARI,OHARA-XREF-WEB-2026-12-24,True,True,6,1,12,12,False,0,0.02118,0,0.007061,,True
 1067,HIKARI-J-LASKH2,OHARA-S-LAH97,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,5,1,12,12,False,0,-0.02118,0,0.007061,,True
 1068,OHARA-S-LAH97,HOYA-TAC6,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,5,2,12,12,True,0,0.001182,0,0.000394,,True
-1068,HOYA-TAC6,OHARA-S-LAH97,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,7,1,12,12,False,0,-0.001182,0,0.000394,,True
+1068,HOYA-TAC6,OHARA-S-LAH97,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,6,1,12,12,False,0,-0.001182,0,0.000394,,True
 1069,OHARA-S-LAH97,HOYA-TAC6L,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,1,1,12,12,False,0,0.001182,0,0.000394,,True
 1069,HOYA-TAC6L,OHARA-S-LAH97,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,2,1,12,12,False,0,-0.001182,0,0.000394,,True
 1070,OHARA-S-LAH97,SCHOTT-N-LAK33A,as stated,tuning,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,SCHOTT,OHARA-XREF-SHEET-2026-01,True,True,8,2,12,12,False,-0.00107,-0.04882,0.107,0.01627,,True
@@ -2177,7 +2177,7 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 1087,HIKARI-J-LAK12,OHARA-S-LAL12Q,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,7,2,13,13,True,0,-0.003112,0,0.001037,,True
 1088,OHARA-S-LAL12Q,HOYA-LAC12,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,2,1,13,13,False,0,0.1731,0,0.0577,,True
 1088,HOYA-LAC12,OHARA-S-LAL12Q,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,7,2,13,13,True,0,-0.1731,0,0.0577,,True
-1089,OHARA-S-LAL12Q,SCHOTT-N-LAK12,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,SCHOTT,OHARA-XREF-WEB-2026-12-24,True,True,9,1,13,13,False,0,-0.1469,0,0.04896,,True
+1089,OHARA-S-LAL12Q,SCHOTT-N-LAK12,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,SCHOTT,OHARA-XREF-WEB-2026-12-24,True,True,8,1,13,13,False,0,-0.1469,0,0.04896,,True
 1089,SCHOTT-N-LAK12,OHARA-S-LAL12Q,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,9,2,13,13,True,0,0.1469,0,0.04896,,True
 1090,OHARA-S-LAL13,SCHOTT-LAKN13,as stated,tuning,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,SCHOTT,OHARA-XREF-SHEET-2026-01,False,False,,,36,36,False,0,0.1247,0,0.04158,obsolete,False
 1090,SCHOTT-LAKN13,OHARA-S-LAL13,reverse,tuning,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,OHARA,OHARA-XREF-SHEET-2026-01,True,True,10,2,38,38,True,0,-0.1247,0,0.04158,,True
@@ -2208,7 +2208,7 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 1103,OHARA-S-LAL19,SCHOTT-N-LAK34,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,SCHOTT,OHARA-XREF-WEB-2026-12-24,True,True,1,1,16,16,False,0,0.4048,0,0.1349,,True
 1103,SCHOTT-N-LAK34,OHARA-S-LAL19,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,6,3,14,14,False,0,-0.4048,0,0.1349,,True
 1104,OHARA-S-LAL54Q,SCHOTT-N-LAK22,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,SCHOTT,OHARA-XREF-WEB-2026-12-24,True,True,1,1,14,14,False,0.00013,-0.3484,0.013,0.1161,,True
-1104,SCHOTT-N-LAK22,OHARA-S-LAL54Q,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,5,3,16,16,False,-0.00013,0.3484,0.013,0.1161,,True
+1104,SCHOTT-N-LAK22,OHARA-S-LAL54Q,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,4,3,16,16,False,-0.00013,0.3484,0.013,0.1161,,True
 1105,OHARA-S-LAL59,HOYA-TAC4,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,3,1,29,29,False,3e-06,-0.4206,0.0003,0.1402,,True
 1105,HOYA-TAC4,OHARA-S-LAL59,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,3,1,27,27,False,-3e-06,0.4206,0.0003,0.1402,,True
 1106,OHARA-S-LAL59,SCHOTT-LAK16A,as stated,tuning,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,SCHOTT,OHARA-XREF-SHEET-2026-01,False,False,,,29,29,False,-0.000496,0.3091,0.0496,0.103,obsolete,False
@@ -2218,7 +2218,7 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 1108,OHARA-S-LAL61,HOYA-TAC2,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,5,1,12,12,False,1e-06,-0.0265,0.0001,0.008834,,True
 1108,HOYA-TAC2,OHARA-S-LAL61,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,5,2,12,12,True,-1e-06,0.0265,0.0001,0.008834,,True
 1109,OHARA-S-LAL61Q,HIKARI-J-LAK011,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,HIKARI,OHARA-XREF-WEB-2026-12-24,True,True,4,1,12,12,False,1e-06,0.1681,0.0001,0.05602,,True
-1109,HIKARI-J-LAK011,OHARA-S-LAL61Q,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,4,1,12,12,False,-1e-06,-0.1681,0.0001,0.05602,,True
+1109,HIKARI-J-LAK011,OHARA-S-LAL61Q,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,3,1,12,12,False,-1e-06,-0.1681,0.0001,0.05602,,True
 1110,OHARA-S-LAL61Q,HOYA-TAC2,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,6,1,12,12,False,1e-06,0.00805,0.0001,0.002683,,True
 1110,HOYA-TAC2,OHARA-S-LAL61Q,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,4,1,12,12,False,-1e-06,-0.00805,0.0001,0.002683,,True
 1111,OHARA-S-LAL7Q,HIKARI-J-LAK7,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,HIKARI,OHARA-XREF-WEB-2026-12-24,True,True,2,2,16,16,True,0,0.02554,0,0.008514,,True
@@ -2229,13 +2229,13 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 1113,HOYA-LAC7,OHARA-S-LAL7Q,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,7,2,16,16,False,0,0.1445,0,0.04815,,True
 1114,OHARA-S-LAL7Q,SCHOTT-N-LAK7,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,SCHOTT,OHARA-XREF-WEB-2026-12-24,True,True,5,1,16,16,False,0,-0.02446,0,0.008153,,True
 1114,SCHOTT-N-LAK7,OHARA-S-LAL7Q,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,6,3,16,16,False,0,0.02446,0,0.008153,,True
-1115,OHARA-S-LAL8,HIKARI-J-LAK8,as stated,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,HIKARI,OHARA-XREF-WEB-2026-12-24,True,True,7,1,10,10,False,5e-06,0.09294,0.0005,0.03098,,True
+1115,OHARA-S-LAL8,HIKARI-J-LAK8,as stated,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,HIKARI,OHARA-XREF-WEB-2026-12-24,True,True,6,1,10,10,False,5e-06,0.09294,0.0005,0.03098,,True
 1115,HIKARI-J-LAK8,OHARA-S-LAL8,reverse,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,6,1,10,10,False,-5e-06,-0.09294,0.0005,0.03098,,True
 1116,OHARA-S-LAL8,HOYA-LAC8,as stated,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,1,1,10,10,False,5e-06,0.07294,0.0005,0.02431,,True
 1116,HOYA-LAC8,OHARA-S-LAL8,reverse,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,1,1,10,10,False,-5e-06,-0.07294,0.0005,0.02431,,True
-1117,OHARA-S-LAL8,SCHOTT-N-LAK8,as stated,held back,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,SCHOTT,OHARA-XREF-SHEET-2026-01,True,True,6,1,10,10,False,5e-06,-0.03706,0.0005,0.01235,,True
+1117,OHARA-S-LAL8,SCHOTT-N-LAK8,as stated,held back,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,SCHOTT,OHARA-XREF-SHEET-2026-01,True,True,5,1,10,10,False,5e-06,-0.03706,0.0005,0.01235,,True
 1117,SCHOTT-N-LAK8,OHARA-S-LAL8,reverse,held back,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,OHARA,OHARA-XREF-SHEET-2026-01,True,True,4,1,10,10,False,-5e-06,0.03706,0.0005,0.01235,,True
-1118,OHARA-S-LAL8,SCHOTT-N-LAK8,as stated,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,SCHOTT,OHARA-XREF-WEB-2026-12-24,True,True,6,1,10,10,False,5e-06,-0.03706,0.0005,0.01235,,True
+1118,OHARA-S-LAL8,SCHOTT-N-LAK8,as stated,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,SCHOTT,OHARA-XREF-WEB-2026-12-24,True,True,5,1,10,10,False,5e-06,-0.03706,0.0005,0.01235,,True
 1118,SCHOTT-N-LAK8,OHARA-S-LAL8,reverse,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,4,1,10,10,False,-5e-06,0.03706,0.0005,0.01235,,True
 1119,OHARA-S-LAL9,HIKARI-J-LAK9,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,HIKARI,OHARA-XREF-WEB-2026-12-24,False,False,,,33,33,False,-2e-06,0.1116,0.0002,0.03719,obsolete,False
 1119,HIKARI-J-LAK9,OHARA-S-LAL9,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,2,1,34,34,False,2e-06,-0.1116,0.0002,0.03719,,True
@@ -2266,11 +2266,11 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 1132,OHARA-S-LAM60,HIKARI-J-LAF010,as stated,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,HIKARI,OHARA-XREF-WEB-2026-12-24,True,True,12,3,19,19,False,2e-06,-0.07944,0.0002,0.02648,,True
 1132,HIKARI-J-LAF010,OHARA-S-LAM60,reverse,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,12,2,19,19,True,-2e-06,0.07944,0.0002,0.02648,,True
 1133,OHARA-S-LAM60,HOYA-NBF1,as stated,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,11,4,19,19,False,0.000102,-0.1194,0.0102,0.03981,,True
-1133,HOYA-NBF1,OHARA-S-LAM60,reverse,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,13,2,19,19,True,-0.000102,0.1194,0.0102,0.03981,,True
-1134,OHARA-S-LAM60,SCHOTT-N-LAF35,as stated,held back,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,SCHOTT,OHARA-XREF-SHEET-2026-01,True,True,2,1,19,19,False,0.000102,0.06056,0.0102,0.02019,,True
-1134,SCHOTT-N-LAF35,OHARA-S-LAM60,reverse,held back,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,OHARA,OHARA-XREF-SHEET-2026-01,True,True,9,1,19,19,False,-0.000102,-0.06056,0.0102,0.02019,,True
-1135,OHARA-S-LAM60,SCHOTT-N-LAF35,as stated,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,SCHOTT,OHARA-XREF-WEB-2026-12-24,True,True,2,1,19,19,False,0.000102,0.06056,0.0102,0.02019,,True
-1135,SCHOTT-N-LAF35,OHARA-S-LAM60,reverse,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,9,1,19,19,False,-0.000102,-0.06056,0.0102,0.02019,,True
+1133,HOYA-NBF1,OHARA-S-LAM60,reverse,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,12,2,19,19,True,-0.000102,0.1194,0.0102,0.03981,,True
+1134,OHARA-S-LAM60,SCHOTT-N-LAF35,as stated,held back,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,SCHOTT,OHARA-XREF-SHEET-2026-01,True,True,1,1,19,19,False,0.000102,0.06056,0.0102,0.02019,,True
+1134,SCHOTT-N-LAF35,OHARA-S-LAM60,reverse,held back,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,OHARA,OHARA-XREF-SHEET-2026-01,True,True,8,1,19,19,False,-0.000102,-0.06056,0.0102,0.02019,,True
+1135,OHARA-S-LAM60,SCHOTT-N-LAF35,as stated,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,SCHOTT,OHARA-XREF-WEB-2026-12-24,True,True,1,1,19,19,False,0.000102,0.06056,0.0102,0.02019,,True
+1135,SCHOTT-N-LAF35,OHARA-S-LAM60,reverse,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,8,1,19,19,False,-0.000102,-0.06056,0.0102,0.02019,,True
 1136,OHARA-S-LAM66,HIKARI-J-LAF016,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,HIKARI,OHARA-XREF-WEB-2026-12-24,True,True,3,1,11,11,False,1e-06,-0.0474,0.0001,0.0158,,True
 1136,HIKARI-J-LAF016,OHARA-S-LAM66,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,4,1,11,11,False,-1e-06,0.0474,0.0001,0.0158,,True
 1137,OHARA-S-LAM66,SCHOTT-N-LASF45,as stated,tuning,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,SCHOTT,OHARA-XREF-SHEET-2026-01,True,True,6,2,11,11,True,7.1e-05,0.002597,0.0071,0.0008657,,True
@@ -2356,9 +2356,9 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 1177,OHARA-S-TIH1,HOYA-E-FD1,as stated,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,6,2,11,11,True,-2e-06,-0.01809,0.0002,0.00603,,True
 1177,HOYA-E-FD1,OHARA-S-TIH1,reverse,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,5,1,11,11,False,2e-06,0.01809,0.0002,0.00603,,True
 1178,OHARA-S-TIH1,SCHOTT-N-SF1,as stated,held back,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,SCHOTT,OHARA-XREF-SHEET-2026-01,True,True,7,1,11,11,False,-2e-06,0.1019,0.0002,0.03397,,True
-1178,SCHOTT-N-SF1,OHARA-S-TIH1,reverse,held back,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,OHARA,OHARA-XREF-SHEET-2026-01,True,True,7,1,11,11,False,2e-06,-0.1019,0.0002,0.03397,,True
+1178,SCHOTT-N-SF1,OHARA-S-TIH1,reverse,held back,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,OHARA,OHARA-XREF-SHEET-2026-01,True,True,6,1,11,11,False,2e-06,-0.1019,0.0002,0.03397,,True
 1179,OHARA-S-TIH1,SCHOTT-N-SF1,as stated,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,SCHOTT,OHARA-XREF-WEB-2026-12-24,True,True,7,1,11,11,False,-2e-06,0.1019,0.0002,0.03397,,True
-1179,SCHOTT-N-SF1,OHARA-S-TIH1,reverse,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,7,1,11,11,False,2e-06,-0.1019,0.0002,0.03397,,True
+1179,SCHOTT-N-SF1,OHARA-S-TIH1,reverse,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,6,1,11,11,False,2e-06,-0.1019,0.0002,0.03397,,True
 1180,OHARA-S-TIH10,HIKARI-J-SF10,as stated,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,HIKARI,OHARA-XREF-WEB-2026-12-24,True,True,2,1,10,10,False,0,-0.0806,0,0.02687,,True
 1180,HIKARI-J-SF10,OHARA-S-TIH10,reverse,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,5,1,10,10,False,0,0.0806,0,0.02687,,True
 1181,OHARA-S-TIH10,HOYA-E-FD10,as stated,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,3,2,10,10,True,0,-0.1406,0,0.04687,,True
@@ -2396,21 +2396,21 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 1197,OHARA-S-TIH4,SCHOTT-N-SF4,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,SCHOTT,OHARA-XREF-WEB-2026-12-24,True,True,6,1,16,16,False,-6.9e-05,-0.1321,0.0069,0.04403,,True
 1197,SCHOTT-N-SF4,OHARA-S-TIH4,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,1,1,16,16,False,6.9e-05,0.1321,0.0069,0.04403,,True
 1198,OHARA-S-TIH53,SCHOTT-N-SF57,as stated,tuning,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,SCHOTT,OHARA-XREF-SHEET-2026-01,True,True,16,3,25,25,True,0,0.00206,0,0.0006867,,True
-1198,SCHOTT-N-SF57,OHARA-S-TIH53,reverse,tuning,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,OHARA,OHARA-XREF-SHEET-2026-01,True,True,6,1,25,25,False,0,-0.00206,0,0.0006867,,True
+1198,SCHOTT-N-SF57,OHARA-S-TIH53,reverse,tuning,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,OHARA,OHARA-XREF-SHEET-2026-01,True,True,5,1,25,25,False,0,-0.00206,0,0.0006867,,True
 1199,OHARA-S-TIH53W,HOYA-FDS90-SG,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,6,2,25,25,True,0,0.00206,0,0.0006867,,True
 1199,HOYA-FDS90-SG,OHARA-S-TIH53W,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,3,1,25,25,False,0,-0.00206,0,0.0006867,,True
 1200,OHARA-S-TIH53W,HOYA-FDS90-SGP,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,4,1,25,25,False,0,0.06206,0,0.02069,,True
 1200,HOYA-FDS90-SGP,OHARA-S-TIH53W,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,2,1,25,25,False,0,-0.06206,0,0.02069,,True
 1201,OHARA-S-TIH53W,SCHOTT-N-SF57HT,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,SCHOTT,OHARA-XREF-WEB-2026-12-24,True,True,15,3,25,25,True,0,0.00206,0,0.0006867,,True
-1201,SCHOTT-N-SF57HT,OHARA-S-TIH53W,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,10,3,25,25,False,0,-0.00206,0,0.0006867,,True
+1201,SCHOTT-N-SF57HT,OHARA-S-TIH53W,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,SCHOTT,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,8,3,25,25,False,0,-0.00206,0,0.0006867,,True
 1202,OHARA-S-TIH53W,SCHOTT-N-SF57HTULTRA,as stated,tuning,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,SCHOTT,OHARA-XREF-SHEET-2026-01,True,True,12,1,25,25,False,0,0.00206,0,0.0006867,,True
-1202,SCHOTT-N-SF57HTULTRA,OHARA-S-TIH53W,reverse,tuning,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,OHARA,OHARA-XREF-SHEET-2026-01,True,True,6,2,25,25,False,0,-0.00206,0,0.0006867,,True
-1203,OHARA-S-TIH53WN,HOYA-FDS90-SG,as stated,tuning,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,8,2,25,25,True,1e-06,-0.08384,0.0001,0.02795,,True
+1202,SCHOTT-N-SF57HTULTRA,OHARA-S-TIH53W,reverse,tuning,similar glass (OHARA-XREF-SHEET-2026-01),OHARA,SCHOTT,OHARA,OHARA-XREF-SHEET-2026-01,True,True,5,2,25,25,False,0,-0.00206,0,0.0006867,,True
+1203,OHARA-S-TIH53WN,HOYA-FDS90-SG,as stated,tuning,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,7,2,25,25,True,1e-06,-0.08384,0.0001,0.02795,,True
 1203,HOYA-FDS90-SG,OHARA-S-TIH53WN,reverse,tuning,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,7,2,25,25,False,-1e-06,0.08384,0.0001,0.02795,,True
-1204,OHARA-S-TIH53WN,HOYA-FDS90-SGP,as stated,tuning,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,5,1,25,25,False,1e-06,-0.02384,0.0001,0.007946,,True
+1204,OHARA-S-TIH53WN,HOYA-FDS90-SGP,as stated,tuning,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,4,1,25,25,False,1e-06,-0.02384,0.0001,0.007946,,True
 1204,HOYA-FDS90-SGP,OHARA-S-TIH53WN,reverse,tuning,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,7,2,25,25,False,-1e-06,0.02384,0.0001,0.007946,,True
 1205,OHARA-S-TIH53WN,SCHOTT-N-SF57HT,as stated,tuning,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,SCHOTT,SCHOTT,OHARA-XREF-WEB-2026-12-24,True,True,14,3,25,25,True,1e-06,-0.08384,0.0001,0.02795,,True
-1205,SCHOTT-N-SF57HT,OHARA-S-TIH53WN,reverse,tuning,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,SCHOTT,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,7,2,25,25,False,-1e-06,0.08384,0.0001,0.02795,,True
+1205,SCHOTT-N-SF57HT,OHARA-S-TIH53WN,reverse,tuning,"in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24)",OHARA,SCHOTT,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,6,2,25,25,False,-1e-06,0.08384,0.0001,0.02795,,True
 1206,OHARA-S-TIH6,HIKARI-J-SF6,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,HIKARI,OHARA-XREF-WEB-2026-12-24,True,True,6,1,29,29,False,-1e-06,0.02464,0.0001,0.008212,,True
 1206,HIKARI-J-SF6,OHARA-S-TIH6,reverse,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,7,1,29,29,False,1e-06,-0.02464,0.0001,0.008212,,True
 1207,OHARA-S-TIH6,HOYA-FD60,as stated,tuning,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,4,2,29,29,True,-1e-06,0.03464,0.0001,0.01155,,True
@@ -2499,7 +2499,7 @@ pair,original,partner,direction,part,states,stated_by,other_maker,partner_maker,
 1248,HIKARI-J-F8,OHARA-S-TIM8,reverse,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HIKARI,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,3,1,11,11,False,-1e-06,0.03227,0.0001,0.01076,,True
 1249,OHARA-S-TIM8,HOYA-E-F8,as stated,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,HOYA,OHARA-XREF-WEB-2026-12-24,True,True,1,1,11,11,False,1e-06,-0.02227,0.0001,0.007424,,True
 1249,HOYA-E-F8,OHARA-S-TIM8,reverse,held back,in comparative table (OHARA-XREF-WEB-2026-12-24),OHARA,HOYA,OHARA,OHARA-XREF-WEB-2026-12-24,True,True,2,1,11,11,False,-1e-06,0.02227,0.0001,0.007424,,True
-1250,SCHOTT-N-BK7,CDGM-H-K9L,as stated,tuning,"near-equivalent, reviewed",SCHOTT,CDGM,CDGM,CDGM-CAT,True,True,12,4,32,32,True,0,0.02873,0,0.009577,,True
+1250,SCHOTT-N-BK7,CDGM-H-K9L,as stated,tuning,"near-equivalent, reviewed",SCHOTT,CDGM,CDGM,CDGM-CAT,True,True,11,4,32,32,True,0,0.02873,0,0.009577,,True
 1250,CDGM-H-K9L,SCHOTT-N-BK7,reverse,tuning,"near-equivalent, reviewed",SCHOTT,CDGM,SCHOTT,CDGM-CAT,True,True,7,1,31,31,False,0,-0.02873,0,0.009577,,True
 1251,SCHOTT-N-BK7,OHARA-S-BSL7,as stated,tuning,"near-equivalent, reviewed",SCHOTT,OHARA,OHARA,OHARA-CAT,True,True,9,2,32,32,False,-0.00047,-0.02798,0.047,0.009326,,True
 1251,OHARA-S-BSL7,SCHOTT-N-BK7,reverse,tuning,"near-equivalent, reviewed",SCHOTT,OHARA,SCHOTT,OHARA-CAT,True,True,6,2,32,32,True,0.00047,0.02798,0.047,0.009326,,True

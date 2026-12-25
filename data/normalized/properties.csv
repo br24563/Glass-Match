@@ -42870,12 +42870,12 @@ RII-DIAMOND-TAYLOR,n_at_reference,2.3943010160032006,,656.3,interpolated,RII-DIA
 RII-DIAMOND-TAYLOR,n_at_reference,2.376019533888133,,1000.0,interpolated,RII-DIAMOND-TAYLOR,Linear interpolation between tabulated samples near 1.0 um from the cited reference.
 RII-DIAMOND-TAYLOR,wl_max_um,1.689784,um,,literature,RII-DIAMOND-TAYLOR,Highest tabulated wavelength.
 RII-DIAMOND-TAYLOR,wl_min_um,0.1929754,um,,literature,RII-DIAMOND-TAYLOR,Lowest tabulated wavelength.
-RII-E48R-SULTANOVA,wl_min_um,0.4368,um,,literature,RII-E48R-SULTANOVA,Lowest wavelength the cited fit is valid over.
-RII-E48R-SULTANOVA,wl_max_um,1.052,um,,literature,RII-E48R-SULTANOVA,Highest wavelength the cited fit is valid over.
 RII-E48R-SULTANOVA,n_at_reference,1.5377218667457375,,486.1,calculated,RII-E48R-SULTANOVA,Evaluated from the refractiveindex.info formula 2 1-term Sellmeier fit; not a tabulated value.
 RII-E48R-SULTANOVA,n_at_reference,1.5305139316499854,,587.6,calculated,RII-E48R-SULTANOVA,Evaluated from the refractiveindex.info formula 2 1-term Sellmeier fit; not a tabulated value.
 RII-E48R-SULTANOVA,n_at_reference,1.5274745170041768,,656.3,calculated,RII-E48R-SULTANOVA,Evaluated from the refractiveindex.info formula 2 1-term Sellmeier fit; not a tabulated value.
 RII-E48R-SULTANOVA,n_at_reference,1.5206187058279372,,1000.0,calculated,RII-E48R-SULTANOVA,Evaluated from the refractiveindex.info formula 2 1-term Sellmeier fit; not a tabulated value.
+RII-E48R-SULTANOVA,wl_max_um,1.052,um,,literature,RII-E48R-SULTANOVA,Highest wavelength the cited fit is valid over.
+RII-E48R-SULTANOVA,wl_min_um,0.4368,um,,literature,RII-E48R-SULTANOVA,Lowest wavelength the cited fit is valid over.
 RII-GAAS-ADACHI,n_at_reference,4.185892768959436,,486.1,interpolated,RII-GAAS-ADACHI,Linear interpolation between tabulated samples near 0.4861 um from the cited reference.
 RII-GAAS-ADACHI,n_at_reference,3.7851147659063624,,587.6,interpolated,RII-GAAS-ADACHI,Linear interpolation between tabulated samples near 0.5876 um from the cited reference.
 RII-GAAS-ADACHI,n_at_reference,3.6930434146341464,,656.3,interpolated,RII-GAAS-ADACHI,Linear interpolation between tabulated samples near 0.6563 um from the cited reference.
@@ -43453,30 +43453,30 @@ RII-NACL-QUERRY,n_at_reference,1.5,,10000.0,interpolated,RII-NACL-QUERRY,Linear 
 RII-NACL-QUERRY,n_at_reference,1.4820161901481226,,12000.0,interpolated,RII-NACL-QUERRY,Linear interpolation between tabulated samples near 12.0 um from the cited reference.
 RII-NACL-QUERRY,wl_max_um,166.6667,um,,literature,RII-NACL-QUERRY,Highest tabulated wavelength.
 RII-NACL-QUERRY,wl_min_um,0.22,um,,literature,RII-NACL-QUERRY,Lowest tabulated wavelength.
-RII-PC-SULTANOVA,wl_min_um,0.4368,um,,literature,RII-PC-SULTANOVA,Lowest wavelength the cited fit is valid over.
-RII-PC-SULTANOVA,wl_max_um,1.052,um,,literature,RII-PC-SULTANOVA,Highest wavelength the cited fit is valid over.
 RII-PC-SULTANOVA,n_at_reference,1.599604383013915,,486.1,calculated,RII-PC-SULTANOVA,Evaluated from the refractiveindex.info formula 2 1-term Sellmeier fit; not a tabulated value.
 RII-PC-SULTANOVA,n_at_reference,1.5847585719604393,,587.6,calculated,RII-PC-SULTANOVA,Evaluated from the refractiveindex.info formula 2 1-term Sellmeier fit; not a tabulated value.
 RII-PC-SULTANOVA,n_at_reference,1.5786052146114866,,656.3,calculated,RII-PC-SULTANOVA,Evaluated from the refractiveindex.info formula 2 1-term Sellmeier fit; not a tabulated value.
 RII-PC-SULTANOVA,n_at_reference,1.5649508007508908,,1000.0,calculated,RII-PC-SULTANOVA,Evaluated from the refractiveindex.info formula 2 1-term Sellmeier fit; not a tabulated value.
-RII-PMMA-BEADIE,wl_min_um,0.42,um,,literature,RII-PMMA-BEADIE,Lowest wavelength the cited fit is valid over.
-RII-PMMA-BEADIE,wl_max_um,1.62,um,,literature,RII-PMMA-BEADIE,Highest wavelength the cited fit is valid over.
+RII-PC-SULTANOVA,wl_max_um,1.052,um,,literature,RII-PC-SULTANOVA,Highest wavelength the cited fit is valid over.
+RII-PC-SULTANOVA,wl_min_um,0.4368,um,,literature,RII-PC-SULTANOVA,Lowest wavelength the cited fit is valid over.
 RII-PMMA-BEADIE,n_at_reference,1.4983657244204382,,486.1,calculated,RII-PMMA-BEADIE,Evaluated from the refractiveindex.info formula 3 Polynomial fit; not a tabulated value.
 RII-PMMA-BEADIE,n_at_reference,1.4925258261424659,,587.6,calculated,RII-PMMA-BEADIE,Evaluated from the refractiveindex.info formula 3 Polynomial fit; not a tabulated value.
 RII-PMMA-BEADIE,n_at_reference,1.4900659704496255,,656.3,calculated,RII-PMMA-BEADIE,Evaluated from the refractiveindex.info formula 3 Polynomial fit; not a tabulated value.
 RII-PMMA-BEADIE,n_at_reference,1.4841071147326261,,1000.0,calculated,RII-PMMA-BEADIE,Evaluated from the refractiveindex.info formula 3 Polynomial fit; not a tabulated value.
-RII-PMMA-SULTANOVA,wl_min_um,0.4368,um,,literature,RII-PMMA-SULTANOVA,Lowest wavelength the cited fit is valid over.
-RII-PMMA-SULTANOVA,wl_max_um,1.052,um,,literature,RII-PMMA-SULTANOVA,Highest wavelength the cited fit is valid over.
+RII-PMMA-BEADIE,wl_max_um,1.62,um,,literature,RII-PMMA-BEADIE,Highest wavelength the cited fit is valid over.
+RII-PMMA-BEADIE,wl_min_um,0.42,um,,literature,RII-PMMA-BEADIE,Lowest wavelength the cited fit is valid over.
 RII-PMMA-SULTANOVA,n_at_reference,1.4971075977699912,,486.1,calculated,RII-PMMA-SULTANOVA,Evaluated from the refractiveindex.info formula 2 1-term Sellmeier fit; not a tabulated value.
 RII-PMMA-SULTANOVA,n_at_reference,1.4906163634505356,,587.6,calculated,RII-PMMA-SULTANOVA,Evaluated from the refractiveindex.info formula 2 1-term Sellmeier fit; not a tabulated value.
 RII-PMMA-SULTANOVA,n_at_reference,1.4878775474346289,,656.3,calculated,RII-PMMA-SULTANOVA,Evaluated from the refractiveindex.info formula 2 1-term Sellmeier fit; not a tabulated value.
 RII-PMMA-SULTANOVA,n_at_reference,1.4816962677237104,,1000.0,calculated,RII-PMMA-SULTANOVA,Evaluated from the refractiveindex.info formula 2 1-term Sellmeier fit; not a tabulated value.
-RII-PS-SULTANOVA,wl_min_um,0.4368,um,,literature,RII-PS-SULTANOVA,Lowest wavelength the cited fit is valid over.
-RII-PS-SULTANOVA,wl_max_um,1.052,um,,literature,RII-PS-SULTANOVA,Highest wavelength the cited fit is valid over.
+RII-PMMA-SULTANOVA,wl_max_um,1.052,um,,literature,RII-PMMA-SULTANOVA,Highest wavelength the cited fit is valid over.
+RII-PMMA-SULTANOVA,wl_min_um,0.4368,um,,literature,RII-PMMA-SULTANOVA,Lowest wavelength the cited fit is valid over.
 RII-PS-SULTANOVA,n_at_reference,1.605787231342864,,486.1,calculated,RII-PS-SULTANOVA,Evaluated from the refractiveindex.info formula 2 1-term Sellmeier fit; not a tabulated value.
 RII-PS-SULTANOVA,n_at_reference,1.591626271017726,,587.6,calculated,RII-PS-SULTANOVA,Evaluated from the refractiveindex.info formula 2 1-term Sellmeier fit; not a tabulated value.
 RII-PS-SULTANOVA,n_at_reference,1.5857446352776388,,656.3,calculated,RII-PS-SULTANOVA,Evaluated from the refractiveindex.info formula 2 1-term Sellmeier fit; not a tabulated value.
 RII-PS-SULTANOVA,n_at_reference,1.5726677676716987,,1000.0,calculated,RII-PS-SULTANOVA,Evaluated from the refractiveindex.info formula 2 1-term Sellmeier fit; not a tabulated value.
+RII-PS-SULTANOVA,wl_max_um,1.052,um,,literature,RII-PS-SULTANOVA,Highest wavelength the cited fit is valid over.
+RII-PS-SULTANOVA,wl_min_um,0.4368,um,,literature,RII-PS-SULTANOVA,Lowest wavelength the cited fit is valid over.
 RII-SI-ASPNES,n_at_reference,4.382926315789474,,486.1,interpolated,RII-SI-ASPNES,Linear interpolation between tabulated samples near 0.4861 um from the cited reference.
 RII-SI-ASPNES,n_at_reference,3.9766268656716415,,587.6,interpolated,RII-SI-ASPNES,Linear interpolation between tabulated samples near 0.5876 um from the cited reference.
 RII-SI-ASPNES,n_at_reference,3.8416611570247934,,656.3,interpolated,RII-SI-ASPNES,Linear interpolation between tabulated samples near 0.6563 um from the cited reference.
@@ -55564,6 +55564,7 @@ SUMITA-K-BAF8,td_E0,5.81e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD 
 SUMITA-K-BAF8,td_E1,1.81e-11,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-BAF8,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-BAF8,td_lambda_tk,0.234,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-BAF8,tg,504.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-BAF8,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-BAF8,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-BAF9,abbe_number_vd,47.8,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -55583,6 +55584,7 @@ SUMITA-K-BAF9,td_E0,4.98e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD 
 SUMITA-K-BAF9,td_E1,5.81e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-BAF9,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-BAF9,td_lambda_tk,0.243,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-BAF9,tg,618.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-BAF9,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-BAF9,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-BAFN1,abbe_number_vd,44.5,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -55602,6 +55604,7 @@ SUMITA-K-BAFN1,td_E0,5.4e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD 
 SUMITA-K-BAFN1,td_E1,8.98e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-BAFN1,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-BAFN1,td_lambda_tk,0.251,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-BAFN1,tg,601.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-BAFN1,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-BAFN1,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-BAFN3,abbe_number_vd,49.2,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -55621,6 +55624,7 @@ SUMITA-K-BAFN3,td_E0,5.72e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD
 SUMITA-K-BAFN3,td_E1,5.44e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-BAFN3,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-BAFN3,td_lambda_tk,0.214,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-BAFN3,tg,616.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-BAFN3,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-BAFN3,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-BASF4,abbe_number_vd,38.3,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -55640,6 +55644,7 @@ SUMITA-K-BASF4,td_E0,6.84e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD
 SUMITA-K-BASF4,td_E1,1.13e-09,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-BASF4,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-BASF4,td_lambda_tk,0.259,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-BASF4,tg,513.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-BASF4,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-BASF4,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-BASF5,abbe_number_vd,42.5,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -55659,6 +55664,7 @@ SUMITA-K-BASF5,td_E0,5.78e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD
 SUMITA-K-BASF5,td_E1,6.96e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-BASF5,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-BASF5,td_lambda_tk,0.262,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-BASF5,tg,495.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-BASF5,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-BASF5,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-BK7,abbe_number_vd,64.1,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -55678,6 +55684,7 @@ SUMITA-K-BK7,td_E0,4.18e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD r
 SUMITA-K-BK7,td_E1,2.74e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-BK7,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-BK7,td_lambda_tk,0.178,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-BK7,tg,572.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-BK7,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-BK7,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-BOC20,abbe_number_vd,27.7,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -55714,6 +55721,7 @@ SUMITA-K-BOC30,td_E0,1.04e-06,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD
 SUMITA-K-BOC30,td_E1,1.1e-09,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-BOC30,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-BOC30,td_lambda_tk,0.282,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-BOC30,tg,733.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-BOC30,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-BOC30,wl_min_um,0.4,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-BPG2,abbe_number_vd,53.9,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -55733,6 +55741,7 @@ SUMITA-K-BPG2,td_E0,5.53e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD 
 SUMITA-K-BPG2,td_E1,8.99e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-BPG2,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-BPG2,td_lambda_tk,0.207,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-BPG2,tg,608.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-BPG2,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-BPG2,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-CAFK95,abbe_number_vd,95.0,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -55752,6 +55761,7 @@ SUMITA-K-CAFK95,td_E0,3.17e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf T
 SUMITA-K-CAFK95,td_E1,3.49e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-CAFK95,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-CAFK95,td_lambda_tk,0.174,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-CAFK95,tg,431.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-CAFK95,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-CAFK95,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-CAFK95(M),abbe_number_vd,95.0,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -55809,6 +55819,7 @@ SUMITA-K-CD120,td_E0,9.05e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD
 SUMITA-K-CD120,td_E1,2.82e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-CD120,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-CD120,td_lambda_tk,0.28,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-CD120,tg,508.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-CD120,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-CD120,wl_min_um,0.4,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-CD120(M),abbe_number_vd,29.6,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -55847,6 +55858,7 @@ SUMITA-K-CD180,td_E0,1.02e-06,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD
 SUMITA-K-CD180,td_E1,1.63e-09,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-CD180,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-CD180,td_lambda_tk,0.295,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-CD180,tg,553.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-CD180,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-CD180,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-CD180(M),abbe_number_vd,24.7,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -55885,6 +55897,7 @@ SUMITA-K-CD300,td_E0,9.62e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD
 SUMITA-K-CD300,td_E1,1.2e-09,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-CD300,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-CD300,td_lambda_tk,0.275,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-CD300,tg,482.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-CD300,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-CD300,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-CD300(M),abbe_number_vd,29.9,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -55961,6 +55974,7 @@ SUMITA-K-CD45,td_E0,7.8e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD r
 SUMITA-K-CD45,td_E1,7.44e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-CD45,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-CD45,td_lambda_tk,0.271,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-CD45,tg,470.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-CD45,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-CD45,wl_min_um,0.4,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-CD45(M),abbe_number_vd,34.1,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -55999,6 +56013,7 @@ SUMITA-K-CSK120,td_E0,5.04e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf T
 SUMITA-K-CSK120,td_E1,3.24e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-CSK120,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-CSK120,td_lambda_tk,0.172,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-CSK120,tg,498.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-CSK120,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-CSK120,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-CSK120(M),abbe_number_vd,59.2,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -56037,6 +56052,7 @@ SUMITA-K-CSK158,td_E0,5.43e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf T
 SUMITA-K-CSK158,td_E1,5.44e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-CSK158,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-CSK158,td_lambda_tk,0.179,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-CSK158,tg,473.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-CSK158,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-CSK158,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-CSK158(M),abbe_number_vd,56.7,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -56147,6 +56163,7 @@ SUMITA-K-FK5,td_E0,3.01e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD r
 SUMITA-K-FK5,td_E1,2.4e-09,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-FK5,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-FK5,td_lambda_tk,0.169,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-FK5,tg,465.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-FK5,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-FK5,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-GFK68,abbe_number_vd,68.3,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -56166,6 +56183,7 @@ SUMITA-K-GFK68,td_E0,4.01e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD
 SUMITA-K-GFK68,td_E1,2.74e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-GFK68,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-GFK68,td_lambda_tk,0.183,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-GFK68,tg,512.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-GFK68,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-GFK68,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-GFK68(M),abbe_number_vd,68.3,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -56223,6 +56241,7 @@ SUMITA-K-GFK70,td_E0,3.77e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD
 SUMITA-K-GFK70,td_E1,3.45e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-GFK70,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-GFK70,td_lambda_tk,0.178,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-GFK70,tg,485.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-GFK70,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-GFK70,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-GFK70(M),abbe_number_vd,71.3,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -56318,6 +56337,7 @@ SUMITA-K-LAF2,td_E0,6.29e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD 
 SUMITA-K-LAF2,td_E1,6.76e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAF2,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAF2,td_lambda_tk,0.223,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-LAF2,tg,648.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-LAF2,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-LAF2,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-LAFK50,abbe_number_vd,50.0,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -56337,6 +56357,7 @@ SUMITA-K-LAFK50,td_E0,5.76e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf T
 SUMITA-K-LAFK50,td_E1,8.89e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAFK50,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAFK50,td_lambda_tk,0.201,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-LAFK50,tg,560.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-LAFK50,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-LAFK50,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-LAFK50(M),abbe_number_vd,49.7,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -56375,6 +56396,7 @@ SUMITA-K-LAFK50L,td_E0,6.17e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf 
 SUMITA-K-LAFK50L,td_E1,8.51e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAFK50L,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAFK50L,td_lambda_tk,0.212,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-LAFK50L,tg,528.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-LAFK50L,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-LAFK50L,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-LAFK50T,abbe_number_vd,49.8,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -56394,6 +56416,7 @@ SUMITA-K-LAFK50T,td_E0,6.28e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf 
 SUMITA-K-LAFK50T,td_E1,3.17e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAFK50T,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAFK50T,td_lambda_tk,0.192,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-LAFK50T,tg,576.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-LAFK50T,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-LAFK50T,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-LAFK50T(M),abbe_number_vd,49.6,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -56432,6 +56455,7 @@ SUMITA-K-LAFK55,td_E0,5.36e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf T
 SUMITA-K-LAFK55,td_E1,6.73e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAFK55,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAFK55,td_lambda_tk,0.111,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-LAFK55,tg,514.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-LAFK55,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-LAFK55,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-LAFK55(M),abbe_number_vd,55.8,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -56470,6 +56494,7 @@ SUMITA-K-LAFK58,td_E0,4.36e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf T
 SUMITA-K-LAFK58,td_E1,4.83e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAFK58,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAFK58,td_lambda_tk,0.169,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-LAFK58,tg,542.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-LAFK58,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-LAFK58,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-LAFK58(M),abbe_number_vd,58.4,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -56508,6 +56533,7 @@ SUMITA-K-LAFK60,td_E0,3.87e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf T
 SUMITA-K-LAFK60,td_E1,1.56e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAFK60,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAFK60,td_lambda_tk,0.188,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-LAFK60,tg,485.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-LAFK60,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-LAFK60,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-LAFK60(M),abbe_number_vd,63.2,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -56546,6 +56572,7 @@ SUMITA-K-LAFK63,td_E0,4.42e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf T
 SUMITA-K-LAFK63,td_E1,5.71e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAFK63,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAFK63,td_lambda_tk,0.158,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-LAFK63,tg,486.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-LAFK63,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-LAFK63,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-LAFK63(M),abbe_number_vd,63.0,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -56584,6 +56611,7 @@ SUMITA-K-LAFK65,td_E0,3.97e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf T
 SUMITA-K-LAFK65,td_E1,4.24e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAFK65,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAFK65,td_lambda_tk,0.182,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-LAFK65,tg,506.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-LAFK65,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-LAFK65,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-LAFK65(M),abbe_number_vd,62.2,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -56622,6 +56650,7 @@ SUMITA-K-LAFN11,td_E0,5.35e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf T
 SUMITA-K-LAFN11,td_E1,-3.35e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAFN11,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAFN11,td_lambda_tk,0.243,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-LAFN11,tg,648.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-LAFN11,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-LAFN11,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-LAFN3,abbe_number_vd,48.0,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -56641,6 +56670,7 @@ SUMITA-K-LAFN3,td_E0,6.46e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD
 SUMITA-K-LAFN3,td_E1,6.47e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAFN3,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAFN3,td_lambda_tk,0.204,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-LAFN3,tg,639.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-LAFN3,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-LAFN3,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-LAFN5,abbe_number_vd,49.2,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -56660,6 +56690,7 @@ SUMITA-K-LAFN5,td_E0,5.21e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD
 SUMITA-K-LAFN5,td_E1,6.65e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAFN5,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAFN5,td_lambda_tk,0.203,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-LAFN5,tg,665.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-LAFN5,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-LAFN5,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-LAK10,abbe_number_vd,50.3,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -56679,6 +56710,7 @@ SUMITA-K-LAK10,td_E0,5.94e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD
 SUMITA-K-LAK10,td_E1,9.57e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAK10,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAK10,td_lambda_tk,0.184,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-LAK10,tg,657.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-LAK10,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-LAK10,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-LAK11,abbe_number_vd,57.3,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -56698,6 +56730,7 @@ SUMITA-K-LAK11,td_E0,4.86e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD
 SUMITA-K-LAK11,td_E1,7.71e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAK11,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAK11,td_lambda_tk,0.155,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-LAK11,tg,639.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-LAK11,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-LAK11,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-LAK12,abbe_number_vd,55.5,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -56717,6 +56750,7 @@ SUMITA-K-LAK12,td_E0,5.11e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD
 SUMITA-K-LAK12,td_E1,4.65e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAK12,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAK12,td_lambda_tk,0.152,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-LAK12,tg,653.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-LAK12,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-LAK12,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-LAK14,abbe_number_vd,55.6,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -56736,6 +56770,7 @@ SUMITA-K-LAK14,td_E0,5.54e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD
 SUMITA-K-LAK14,td_E1,7.23e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAK14,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAK14,td_lambda_tk,0.135,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-LAK14,tg,668.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-LAK14,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-LAK14,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-LAK18,abbe_number_vd,54.7,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -56755,6 +56790,7 @@ SUMITA-K-LAK18,td_E0,4.91e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD
 SUMITA-K-LAK18,td_E1,2.14e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAK18,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAK18,td_lambda_tk,0.164,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-LAK18,tg,682.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-LAK18,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-LAK18,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-LAK6,abbe_number_vd,58.1,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -56773,6 +56809,7 @@ SUMITA-K-LAK6,td_E0,4.01e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD 
 SUMITA-K-LAK6,td_E1,3.43e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAK6,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAK6,td_lambda_tk,0.195,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-LAK6,tg,646.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-LAK6,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-LAK6,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-LAK7,abbe_number_vd,58.3,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -56792,6 +56829,7 @@ SUMITA-K-LAK7,td_E0,3.71e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD 
 SUMITA-K-LAK7,td_E1,6.15e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAK7,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAK7,td_lambda_tk,0.214,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-LAK7,tg,645.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-LAK7,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-LAK7,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-LAK8,abbe_number_vd,53.9,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -56811,6 +56849,7 @@ SUMITA-K-LAK8,td_E0,5.21e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD 
 SUMITA-K-LAK8,td_E1,4.99e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAK8,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAK8,td_lambda_tk,0.162,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-LAK8,tg,660.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-LAK8,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-LAK8,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-LAK9,abbe_number_vd,54.8,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -56830,6 +56869,7 @@ SUMITA-K-LAK9,td_E0,4.75e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD 
 SUMITA-K-LAK9,td_E1,9.33e-11,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAK9,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAK9,td_lambda_tk,0.17,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-LAK9,tg,651.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-LAK9,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-LAK9,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-LAKN11,abbe_number_vd,53.4,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -56866,6 +56906,7 @@ SUMITA-K-LAKN14,td_E0,5.38e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf T
 SUMITA-K-LAKN14,td_E1,2.35e-11,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAKN14,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAKN14,td_lambda_tk,0.138,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-LAKN14,tg,680.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-LAKN14,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-LAKN14,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-LAKN2,abbe_number_vd,60.1,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -56885,6 +56926,7 @@ SUMITA-K-LAKN2,td_E0,3.66e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD
 SUMITA-K-LAKN2,td_E1,4.69e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAKN2,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAKN2,td_lambda_tk,0.182,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-LAKN2,tg,639.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-LAKN2,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-LAKN2,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-LAKN4,abbe_number_vd,57.2,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -56940,6 +56982,7 @@ SUMITA-K-LAKN7,td_E0,5.55e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD
 SUMITA-K-LAKN7,td_E1,4.75e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAKN7,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LAKN7,td_lambda_tk,0.191,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-LAKN7,tg,634.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-LAKN7,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-LAKN7,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-LASFN1,abbe_number_vd,40.7,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -56959,6 +57002,7 @@ SUMITA-K-LASFN1,td_E0,7.17e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf T
 SUMITA-K-LASFN1,td_E1,7.77e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LASFN1,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LASFN1,td_lambda_tk,0.224,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-LASFN1,tg,675.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-LASFN1,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-LASFN1,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-LASFN10,abbe_number_vd,44.4,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -56978,6 +57022,7 @@ SUMITA-K-LASFN10,td_E0,6.41e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf 
 SUMITA-K-LASFN10,td_E1,6.88e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LASFN10,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LASFN10,td_lambda_tk,0.194,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-LASFN10,tg,683.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-LASFN10,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-LASFN10,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-LASFN14,abbe_number_vd,37.3,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -56997,6 +57042,7 @@ SUMITA-K-LASFN14,td_E0,7.19e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf 
 SUMITA-K-LASFN14,td_E1,7.99e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LASFN14,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LASFN14,td_lambda_tk,0.248,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-LASFN14,tg,648.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-LASFN14,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-LASFN14,wl_min_um,0.4,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-LASFN16,abbe_number_vd,47.4,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -57016,6 +57062,7 @@ SUMITA-K-LASFN16,td_E0,5.42e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf 
 SUMITA-K-LASFN16,td_E1,5.61e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LASFN16,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LASFN16,td_lambda_tk,0.206,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-LASFN16,tg,693.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-LASFN16,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-LASFN16,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-LASFN17,abbe_number_vd,40.8,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -57035,6 +57082,7 @@ SUMITA-K-LASFN17,td_E0,7.19e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf 
 SUMITA-K-LASFN17,td_E1,4.1e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LASFN17,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LASFN17,td_lambda_tk,0.207,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-LASFN17,tg,703.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-LASFN17,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-LASFN17,wl_min_um,0.4,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-LASFN2,abbe_number_vd,39.6,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -57054,6 +57102,7 @@ SUMITA-K-LASFN2,td_E0,7.62e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf T
 SUMITA-K-LASFN2,td_E1,8.92e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LASFN2,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LASFN2,td_lambda_tk,0.222,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-LASFN2,tg,622.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-LASFN2,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-LASFN2,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-LASFN21,abbe_number_vd,32.4,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -57073,6 +57122,7 @@ SUMITA-K-LASFN21,td_E0,8.23e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf 
 SUMITA-K-LASFN21,td_E1,1.31e-09,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LASFN21,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LASFN21,td_lambda_tk,0.268,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-LASFN21,tg,628.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-LASFN21,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-LASFN21,wl_min_um,0.4,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-LASFN22,abbe_number_vd,34.0,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -57091,6 +57141,7 @@ SUMITA-K-LASFN22,td_E0,8.48e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf 
 SUMITA-K-LASFN22,td_E1,8.18e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LASFN22,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LASFN22,td_lambda_tk,0.256,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-LASFN22,tg,655.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-LASFN22,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-LASFN22,wl_min_um,0.4,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-LASFN23,abbe_number_vd,35.2,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -57110,6 +57161,7 @@ SUMITA-K-LASFN23,td_E0,8.28e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf 
 SUMITA-K-LASFN23,td_E1,7.87e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LASFN23,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LASFN23,td_lambda_tk,0.248,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-LASFN23,tg,714.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-LASFN23,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-LASFN23,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-LASFN3,abbe_number_vd,42.3,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -57129,6 +57181,7 @@ SUMITA-K-LASFN3,td_E0,6.92e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf T
 SUMITA-K-LASFN3,td_E1,5.55e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LASFN3,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LASFN3,td_lambda_tk,0.218,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-LASFN3,tg,699.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-LASFN3,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-LASFN3,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-LASFN4,abbe_number_vd,43.7,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -57148,6 +57201,7 @@ SUMITA-K-LASFN4,td_E0,6.93e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf T
 SUMITA-K-LASFN4,td_E1,1.19e-09,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LASFN4,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LASFN4,td_lambda_tk,0.208,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-LASFN4,tg,675.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-LASFN4,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-LASFN4,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-LASFN6,abbe_number_vd,46.6,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -57167,6 +57221,7 @@ SUMITA-K-LASFN6,td_E0,5.94e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf T
 SUMITA-K-LASFN6,td_E1,9.48e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LASFN6,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LASFN6,td_lambda_tk,0.205,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-LASFN6,tg,686.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-LASFN6,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-LASFN6,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-LASFN7,abbe_number_vd,49.6,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -57186,6 +57241,7 @@ SUMITA-K-LASFN7,td_E0,5.97e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf T
 SUMITA-K-LASFN7,td_E1,3.56e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LASFN7,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LASFN7,td_lambda_tk,0.161,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-LASFN7,tg,673.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-LASFN7,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-LASFN7,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-LASFN8,abbe_number_vd,42.7,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -57205,6 +57261,7 @@ SUMITA-K-LASFN8,td_E0,6.04e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf T
 SUMITA-K-LASFN8,td_E1,6.91e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LASFN8,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LASFN8,td_lambda_tk,0.225,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-LASFN8,tg,687.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-LASFN8,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-LASFN8,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-LASFN8W,abbe_number_vd,42.7,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -57224,6 +57281,7 @@ SUMITA-K-LASFN8W,td_E0,4.9e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf T
 SUMITA-K-LASFN8W,td_E1,-7.53e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LASFN8W,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LASFN8W,td_lambda_tk,0.253,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-LASFN8W,tg,673.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-LASFN8W,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-LASFN8W,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-LASFN9,abbe_number_vd,46.7,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -57243,6 +57301,7 @@ SUMITA-K-LASFN9,td_E0,5.8e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD
 SUMITA-K-LASFN9,td_E1,6.95e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LASFN9,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LASFN9,td_lambda_tk,0.204,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-LASFN9,tg,693.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-LASFN9,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-LASFN9,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-LASKN1,abbe_number_vd,52.4,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -57262,6 +57321,7 @@ SUMITA-K-LASKN1,td_E0,5.55e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf T
 SUMITA-K-LASKN1,td_E1,9.65e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LASKN1,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LASKN1,td_lambda_tk,0.153,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-LASKN1,tg,693.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-LASKN1,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-LASKN1,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-LCV161,abbe_number_vd,45.3,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -57281,6 +57341,7 @@ SUMITA-K-LCV161,td_E0,6.56e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf T
 SUMITA-K-LCV161,td_E1,6.54e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LCV161,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LCV161,td_lambda_tk,0.238,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-LCV161,tg,426.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-LCV161,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-LCV161,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-LCV161(M),abbe_number_vd,45.6,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -57319,6 +57380,7 @@ SUMITA-K-LCV93,td_E0,7.2e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD 
 SUMITA-K-LCV93,td_E1,9.27e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LCV93,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-LCV93,td_lambda_tk,0.225,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-LCV93,tg,547.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-LCV93,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-LCV93,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-LCV93(M),abbe_number_vd,47.2,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -57357,6 +57419,7 @@ SUMITA-K-PBK40,td_E0,4.18e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD
 SUMITA-K-PBK40,td_E1,1.61e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PBK40,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PBK40,td_lambda_tk,0.165,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-PBK40,tg,501.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-PBK40,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-PBK40,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-PBK40(M),abbe_number_vd,63.3,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -57395,6 +57458,7 @@ SUMITA-K-PBK50,td_E0,4.38e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD
 SUMITA-K-PBK50,td_E1,5.79e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PBK50,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PBK50,td_lambda_tk,0.176,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-PBK50,tg,481.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-PBK50,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-PBK50,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-PBK50(M),abbe_number_vd,62.2,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -57433,6 +57497,7 @@ SUMITA-K-PBK60,td_E0,4.09e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD
 SUMITA-K-PBK60,td_E1,6.61e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PBK60,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PBK60,td_lambda_tk,0.179,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-PBK60,tg,495.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-PBK60,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-PBK60,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-PBK60(M),abbe_number_vd,62.0,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -57471,6 +57536,7 @@ SUMITA-K-PFK80,td_E0,3.29e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD
 SUMITA-K-PFK80,td_E1,5.19e-11,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PFK80,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PFK80,td_lambda_tk,0.188,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-PFK80,tg,461.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-PFK80,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-PFK80,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-PFK80(M),abbe_number_vd,80.8,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -57528,6 +57594,7 @@ SUMITA-K-PFK85,td_E0,3.39e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD
 SUMITA-K-PFK85,td_E1,4.74e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PFK85,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PFK85,td_lambda_tk,0.176,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-PFK85,tg,452.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-PFK85,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-PFK85,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-PFK85(M),abbe_number_vd,85.0,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -57623,6 +57690,7 @@ SUMITA-K-PG325,td_E0,4.98e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD
 SUMITA-K-PG325,td_E1,8.02e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PG325,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PG325,td_lambda_tk,0.172,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-PG325,tg,288.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-PG325,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-PG325,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-PG325(M),abbe_number_vd,70.4,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -57680,6 +57748,7 @@ SUMITA-K-PG375,td_E0,5.44e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD
 SUMITA-K-PG375,td_E1,3.99e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PG375,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PG375,td_lambda_tk,0.176,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-PG375,tg,344.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-PG375,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-PG375,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-PG375(M),abbe_number_vd,62.7,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -57756,6 +57825,7 @@ SUMITA-K-PMK155,td_E0,4.33e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf T
 SUMITA-K-PMK155,td_E1,4.3e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PMK155,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PMK155,td_lambda_tk,0.162,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-PMK155,tg,460.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-PMK155,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-PMK155,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-PMK155(M),abbe_number_vd,68.0,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -57794,6 +57864,7 @@ SUMITA-K-PMK30,td_E0,3.65e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD
 SUMITA-K-PMK30,td_E1,5.07e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PMK30,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PMK30,td_lambda_tk,0.174,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-PMK30,tg,528.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-PMK30,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-PMK30,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-PMK30(M),abbe_number_vd,70.2,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -57832,6 +57903,7 @@ SUMITA-K-PSFN1,td_E0,1.25e-06,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD
 SUMITA-K-PSFN1,td_E1,1.62e-09,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PSFN1,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PSFN1,td_lambda_tk,0.307,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-PSFN1,tg,498.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-PSFN1,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-PSFN1,wl_min_um,0.4,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-PSFN1(M),abbe_number_vd,21.3,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -57870,6 +57942,7 @@ SUMITA-K-PSFN166,td_E0,7.06e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf 
 SUMITA-K-PSFN166,td_E1,7.03e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PSFN166,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PSFN166,td_lambda_tk,0.275,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-PSFN166,tg,488.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-PSFN166,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-PSFN166,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-PSFN166(M),abbe_number_vd,34.4,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -57946,6 +58019,7 @@ SUMITA-K-PSFN185,td_E0,8.33e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf 
 SUMITA-K-PSFN185,td_E1,1.16e-09,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PSFN185,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PSFN185,td_lambda_tk,0.3,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-PSFN185,tg,537.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-PSFN185,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-PSFN185,wl_min_um,0.4,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-PSFN185(M),abbe_number_vd,27.1,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -57984,6 +58058,7 @@ SUMITA-K-PSFN190,td_E0,1.06e-06,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf 
 SUMITA-K-PSFN190,td_E1,1.67e-09,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PSFN190,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PSFN190,td_lambda_tk,0.321,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-PSFN190,tg,497.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-PSFN190,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-PSFN190,wl_min_um,0.4,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-PSFN190(M),abbe_number_vd,21.7,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -58021,6 +58096,7 @@ SUMITA-K-PSFN2,td_E0,2.16e-06,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD
 SUMITA-K-PSFN2,td_E1,2.01e-09,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PSFN2,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PSFN2,td_lambda_tk,0.291,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-PSFN2,tg,480.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-PSFN2,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-PSFN2,wl_min_um,0.4,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-PSFN2(M),abbe_number_vd,20.6,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -58112,6 +58188,7 @@ SUMITA-K-PSFN202P,td_E0,2.51e-06,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf
 SUMITA-K-PSFN202P,td_E1,1.83e-09,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PSFN202P,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PSFN202P,td_lambda_tk,0.3,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-PSFN202P,tg,457.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-PSFN202P,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-PSFN202P,wl_min_um,0.43,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-PSFN203,abbe_number_vd,20.8,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -58205,6 +58282,7 @@ SUMITA-K-PSFN214P,td_E0,3.53e-06,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf
 SUMITA-K-PSFN214P,td_E1,1.81e-09,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PSFN214P,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PSFN214P,td_lambda_tk,0.287,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-PSFN214P,tg,427.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-PSFN214P,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-PSFN214P,wl_min_um,0.43,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-PSFN214P(M),abbe_number_vd,17.7,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -58262,6 +58340,7 @@ SUMITA-K-PSFN3,td_E0,1.13e-06,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD
 SUMITA-K-PSFN3,td_E1,1.15e-09,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PSFN3,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PSFN3,td_lambda_tk,0.294,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-PSFN3,tg,477.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-PSFN3,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-PSFN3,wl_min_um,0.4,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-PSFN3(M),abbe_number_vd,24.0,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -58376,6 +58455,7 @@ SUMITA-K-PSK100,td_E0,5.32e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf T
 SUMITA-K-PSK100,td_E1,-2.69e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PSK100,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PSK100,td_lambda_tk,0.175,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-PSK100,tg,390.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-PSK100,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-PSK100,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-PSK100(M),abbe_number_vd,60.6,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -58452,6 +58532,7 @@ SUMITA-K-PSK200,td_E0,5.61e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf T
 SUMITA-K-PSK200,td_E1,7.53e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PSK200,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PSK200,td_lambda_tk,0.187,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-PSK200,tg,386.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-PSK200,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-PSK200,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-PSK200(M),abbe_number_vd,58.9,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -58490,6 +58571,7 @@ SUMITA-K-PSK300,td_E0,4.03e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf T
 SUMITA-K-PSK300,td_E1,3.8e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PSK300,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PSK300,td_lambda_tk,0.173,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-PSK300,tg,463.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-PSK300,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-PSK300,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-PSK300(M),abbe_number_vd,65.3,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -58528,6 +58610,7 @@ SUMITA-K-PSK400,td_E0,4.04e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf T
 SUMITA-K-PSK400,td_E1,7.68e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PSK400,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PSK400,td_lambda_tk,0.173,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-PSK400,tg,568.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-PSK400,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-PSK400,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-PSK400(M),abbe_number_vd,67.7,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -58566,6 +58649,7 @@ SUMITA-K-PSK500,td_E0,3.74e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf T
 SUMITA-K-PSK500,td_E1,5.55e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PSK500,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PSK500,td_lambda_tk,0.195,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-PSK500,tg,495.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-PSK500,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-PSK500,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-PSK500(M),abbe_number_vd,71.9,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -58604,6 +58688,7 @@ SUMITA-K-PSKN2,td_E0,3.21e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD
 SUMITA-K-PSKN2,td_E1,4.56e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PSKN2,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-PSKN2,td_lambda_tk,0.226,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-PSKN2,tg,624.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-PSKN2,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-PSKN2,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-SFLD1,abbe_number_vd,29.5,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -58623,6 +58708,7 @@ SUMITA-K-SFLD1,td_E0,9.35e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD
 SUMITA-K-SFLD1,td_E1,1.09e-09,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SFLD1,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SFLD1,td_lambda_tk,0.27,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-SFLD1,tg,618.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-SFLD1,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-SFLD1,wl_min_um,0.4,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-SFLD11,abbe_number_vd,25.9,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -58642,6 +58728,7 @@ SUMITA-K-SFLD11,td_E0,1.08e-06,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf T
 SUMITA-K-SFLD11,td_E1,1.52e-09,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SFLD11,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SFLD11,td_lambda_tk,0.28,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-SFLD11,tg,609.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-SFLD11,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-SFLD11,wl_min_um,0.4,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-SFLD14,abbe_number_vd,26.5,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -58661,6 +58748,7 @@ SUMITA-K-SFLD14,td_E0,9.65e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf T
 SUMITA-K-SFLD14,td_E1,1.53e-09,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SFLD14,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SFLD14,td_lambda_tk,0.29,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-SFLD14,tg,602.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-SFLD14,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-SFLD14,wl_min_um,0.4,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-SFLD4,abbe_number_vd,27.5,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -58680,6 +58768,7 @@ SUMITA-K-SFLD4,td_E0,8.95e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD
 SUMITA-K-SFLD4,td_E1,9.72e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SFLD4,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SFLD4,td_lambda_tk,0.291,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-SFLD4,tg,613.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-SFLD4,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-SFLD4,wl_min_um,0.4,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-SFLD6,abbe_number_vd,25.4,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -58699,6 +58788,7 @@ SUMITA-K-SFLD6,td_E0,1.11e-06,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD
 SUMITA-K-SFLD6,td_E1,8.72e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SFLD6,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SFLD6,td_lambda_tk,0.277,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-SFLD6,tg,609.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-SFLD6,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-SFLD6,wl_min_um,0.4,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-SFLD66,abbe_number_vd,24.6,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -58737,6 +58827,7 @@ SUMITA-K-SFLD8,td_E0,7.05e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD
 SUMITA-K-SFLD8,td_E1,1.05e-09,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SFLD8,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SFLD8,td_lambda_tk,0.299,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-SFLD8,tg,618.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-SFLD8,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-SFLD8,wl_min_um,0.4,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-SFLD8W,abbe_number_vd,31.2,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -58756,6 +58847,7 @@ SUMITA-K-SFLD8W,td_E0,8.38e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf T
 SUMITA-K-SFLD8W,td_E1,2.42e-09,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SFLD8W,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SFLD8W,td_lambda_tk,0.279,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-SFLD8W,tg,611.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-SFLD8W,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-SFLD8W,wl_min_um,0.4,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-SFLDN3,abbe_number_vd,23.8,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -58775,6 +58867,7 @@ SUMITA-K-SFLDN3,td_E0,1.02e-06,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf T
 SUMITA-K-SFLDN3,td_E1,9.91e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SFLDN3,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SFLDN3,td_lambda_tk,0.296,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-SFLDN3,tg,604.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-SFLDN3,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-SFLDN3,wl_min_um,0.4,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-SFLDN3W,abbe_number_vd,23.8,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -58794,6 +58887,7 @@ SUMITA-K-SFLDN3W,td_E0,1.12e-06,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf 
 SUMITA-K-SFLDN3W,td_E1,1.39e-09,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SFLDN3W,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SFLDN3W,td_lambda_tk,0.291,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-SFLDN3W,tg,605.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-SFLDN3W,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-SFLDN3W,wl_min_um,0.4,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-SK14,abbe_number_vd,60.7,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -58813,6 +58907,7 @@ SUMITA-K-SK14,td_E0,4.28e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD 
 SUMITA-K-SK14,td_E1,2.18e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SK14,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SK14,td_lambda_tk,0.16,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-SK14,tg,646.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-SK14,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-SK14,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-SK15,abbe_number_vd,58.1,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -58832,6 +58927,7 @@ SUMITA-K-SK15,td_E0,4.4e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD r
 SUMITA-K-SK15,td_E1,6.37e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SK15,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SK15,td_lambda_tk,0.19,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-SK15,tg,649.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-SK15,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-SK15,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-SK16RH,abbe_number_vd,60.3,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -58851,6 +58947,7 @@ SUMITA-K-SK16RH,td_E0,3.99e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf T
 SUMITA-K-SK16RH,td_E1,1.11e-09,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SK16RH,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SK16RH,td_lambda_tk,0.174,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-SK16RH,tg,653.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-SK16RH,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-SK16RH,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-SK18,abbe_number_vd,55.5,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -58870,6 +58967,7 @@ SUMITA-K-SK18,td_E0,4.59e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD 
 SUMITA-K-SK18,td_E1,9.89e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SK18,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SK18,td_lambda_tk,0.204,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-SK18,tg,647.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-SK18,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-SK18,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-SK18RH,abbe_number_vd,55.5,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -58889,6 +58987,7 @@ SUMITA-K-SK18RH,td_E0,4.99e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf T
 SUMITA-K-SK18RH,td_E1,4.12e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SK18RH,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SK18RH,td_lambda_tk,0.193,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-SK18RH,tg,656.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-SK18RH,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-SK18RH,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-SK4,abbe_number_vd,58.6,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -58908,6 +59007,7 @@ SUMITA-K-SK4,td_E0,4.13e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD r
 SUMITA-K-SK4,td_E1,4.69e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SK4,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SK4,td_lambda_tk,0.197,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-SK4,tg,660.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-SK4,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-SK4,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-SK5,abbe_number_vd,61.2,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -58926,6 +59026,7 @@ SUMITA-K-SK5,td_E0,3.45e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD r
 SUMITA-K-SK5,td_E1,4.68e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SK5,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SK5,td_lambda_tk,0.211,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-SK5,tg,667.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-SK5,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-SK5,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-SK7,abbe_number_vd,59.5,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -58945,6 +59046,7 @@ SUMITA-K-SK7,td_E0,4.14e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD r
 SUMITA-K-SK7,td_E1,1.06e-09,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SK7,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SK7,td_lambda_tk,0.188,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-SK7,tg,662.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-SK7,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-SK7,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-SKF6,abbe_number_vd,52.1,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -59002,6 +59104,7 @@ SUMITA-K-SKLD100,td_E0,4.33e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf 
 SUMITA-K-SKLD100,td_E1,8.06e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SKLD100,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SKLD100,td_lambda_tk,0.176,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-SKLD100,tg,520.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-SKLD100,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-SKLD100,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-SKLD100(M),abbe_number_vd,60.4,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -59040,6 +59143,7 @@ SUMITA-K-SKLD120,td_E0,5.35e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf 
 SUMITA-K-SKLD120,td_E1,5.99e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SKLD120,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SKLD120,td_lambda_tk,0.138,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-SKLD120,tg,512.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-SKLD120,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-SKLD120,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-SKLD120(M),abbe_number_vd,59.5,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -59078,6 +59182,7 @@ SUMITA-K-SKLD200,td_E0,5.6e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf T
 SUMITA-K-SKLD200,td_E1,7.11e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SKLD200,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SKLD200,td_lambda_tk,0.138,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-SKLD200,tg,507.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-SKLD200,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-SKLD200,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-SKLD200(M),abbe_number_vd,58.8,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -59116,6 +59221,7 @@ SUMITA-K-SKLD300,td_E0,4.72e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf 
 SUMITA-K-SKLD300,td_E1,8.91e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SKLD300,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SKLD300,td_lambda_tk,0.181,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-SKLD300,tg,509.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-SKLD300,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-SKLD300,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-SKLD300(M),abbe_number_vd,60.1,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -59154,6 +59260,7 @@ SUMITA-K-SKLD310,td_E0,5.67e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf 
 SUMITA-K-SKLD310,td_E1,3.44e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SKLD310,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SKLD310,td_lambda_tk,0.221,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-SKLD310,tg,519.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-SKLD310,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-SKLD310,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-SKLD310(M),abbe_number_vd,49.0,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -59192,6 +59299,7 @@ SUMITA-K-SKLD5,td_E0,4.51e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD
 SUMITA-K-SKLD5,td_E1,4.91e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SKLD5,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SKLD5,td_lambda_tk,0.177,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-SKLD5,tg,521.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-SKLD5,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-SKLD5,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-SKLD5(M),abbe_number_vd,61.0,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -59230,6 +59338,7 @@ SUMITA-K-SSK1,td_E0,5.61e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD 
 SUMITA-K-SSK1,td_E1,1.14e-09,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SSK1,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SSK1,td_lambda_tk,0.186,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-SSK1,tg,577.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-SSK1,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-SSK1,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-SSK3,abbe_number_vd,51.1,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -59249,6 +59358,7 @@ SUMITA-K-SSK3,td_E0,6.71e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD 
 SUMITA-K-SSK3,td_E1,9.18e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SSK3,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SSK3,td_lambda_tk,0.191,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-SSK3,tg,545.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-SSK3,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-SSK3,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-SSK4,abbe_number_vd,55.1,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -59268,6 +59378,7 @@ SUMITA-K-SSK4,td_E0,5.13e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD 
 SUMITA-K-SSK4,td_E1,7.12e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SSK4,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SSK4,td_lambda_tk,0.198,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-SSK4,tg,536.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-SSK4,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-SSK4,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-SSK9,abbe_number_vd,49.8,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -59287,6 +59398,7 @@ SUMITA-K-SSK9,td_E0,6.07e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD 
 SUMITA-K-SSK9,td_E1,4.29e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SSK9,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-SSK9,td_lambda_tk,0.203,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-SSK9,tg,579.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-SSK9,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-SSK9,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-VC100,abbe_number_vd,43.6,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -59306,6 +59418,7 @@ SUMITA-K-VC100,td_E0,6.25e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD
 SUMITA-K-VC100,td_E1,7.77e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-VC100,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-VC100,td_lambda_tk,0.229,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-VC100,tg,570.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-VC100,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-VC100,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-VC100(M),abbe_number_vd,43.5,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -59344,6 +59457,7 @@ SUMITA-K-VC174,td_E0,6.22e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD
 SUMITA-K-VC174,td_E1,4.32e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-VC174,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-VC174,td_lambda_tk,0.214,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-VC174,tg,524.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-VC174,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-VC174,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-VC174(M),abbe_number_vd,45.1,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -59382,6 +59496,7 @@ SUMITA-K-VC179,td_E0,7.89e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD
 SUMITA-K-VC179,td_E1,6.03e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-VC179,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-VC179,td_lambda_tk,0.215,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-VC179,tg,523.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-VC179,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-VC179,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-VC179(M),abbe_number_vd,41.9,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -59420,6 +59535,7 @@ SUMITA-K-VC181,td_E0,8.37e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD
 SUMITA-K-VC181,td_E1,3.41e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-VC181,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-VC181,td_lambda_tk,0.213,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-VC181,tg,548.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-VC181,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-VC181,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-VC181(M),abbe_number_vd,41.1,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -59458,6 +59574,7 @@ SUMITA-K-VC185,td_E0,7.39e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD
 SUMITA-K-VC185,td_E1,1.02e-09,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-VC185,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-VC185,td_lambda_tk,0.227,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-VC185,tg,617.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-VC185,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-VC185,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-VC185(M),abbe_number_vd,40.5,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -59496,6 +59613,7 @@ SUMITA-K-VC78,td_E0,5.07e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD 
 SUMITA-K-VC78,td_E1,3.13e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-VC78,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-VC78,td_lambda_tk,0.19,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-VC78,tg,520.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-VC78,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-VC78,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-VC78(M),abbe_number_vd,55.1,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -59553,6 +59671,7 @@ SUMITA-K-VC79,td_E0,4.85e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD 
 SUMITA-K-VC79,td_E1,4.45e-11,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-VC79,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-VC79,td_lambda_tk,0.187,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-VC79,tg,516.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-VC79,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-VC79,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-VC79(M),abbe_number_vd,57.2,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -59610,6 +59729,7 @@ SUMITA-K-VC80,td_E0,6.62e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD 
 SUMITA-K-VC80,td_E1,9.46e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-VC80,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-VC80,td_lambda_tk,0.149,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-VC80,tg,530.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-VC80,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-VC80,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-VC80(M),abbe_number_vd,52.9,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -59667,6 +59787,7 @@ SUMITA-K-VC82,td_E0,6.68e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD 
 SUMITA-K-VC82,td_E1,9.93e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-VC82,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-VC82,td_lambda_tk,0.203,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-VC82,tg,526.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-VC82,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-VC82,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-VC82(M),abbe_number_vd,45.4,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -59724,6 +59845,7 @@ SUMITA-K-VC89,td_E0,7.49e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD 
 SUMITA-K-VC89,td_E1,7.58e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-VC89,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-VC89,td_lambda_tk,0.227,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-VC89,tg,528.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-VC89,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-VC89,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-VC89(M),abbe_number_vd,40.9,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -59838,6 +59960,7 @@ SUMITA-K-VC91,td_E0,8.61e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD 
 SUMITA-K-VC91,td_E1,1.32e-09,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-VC91,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-VC91,td_lambda_tk,0.245,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-VC91,tg,589.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-VC91,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-VC91,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-VC91(M),abbe_number_vd,34.9,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.
@@ -59914,6 +60037,7 @@ SUMITA-K-ZNSF8,td_E0,8.88e-07,um^2/K,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD
 SUMITA-K-ZNSF8,td_E1,7.78e-10,um^2/K^2,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-ZNSF8,td_T0,20.0,C,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
 SUMITA-K-ZNSF8,td_lambda_tk,0.234,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf TD record (thermal dn/dT model).
+SUMITA-K-ZNSF8,tg,518.0,C,,manufacturer,SUMITA-XLSX-2026-11-26,"SUMITA data workbook: transformation point Tg, from the thermal expansion curve."
 SUMITA-K-ZNSF8,wl_max_um,1.55,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD upper wavelength limit.
 SUMITA-K-ZNSF8,wl_min_um,0.36,um,,manufacturer,SUMITA-AGF-2026-08-26,.agf LD lower wavelength limit.
 SUMITA-K-ZNSF8(M),abbe_number_vd,38.9,,587.6,manufacturer,SUMITA-AGF-2026-08-26,Vd from .agf NM record.

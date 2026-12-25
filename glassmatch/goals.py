@@ -77,9 +77,9 @@ COST_NOTE = ("Relative cost is each maker's figure against its own reference "
 DURABILITY_NOTE = ("A lower class resists better. Classes are compared only within "
                    "one test, named in brackets; makers that test differently "
                    "cannot be compared, which is said, not guessed.")
-SUPPLY_NOTE = ("Supply compares what makers state: still made or not, CDGM's and "
-               "HIKARI's own melt frequency, and SCHOTT's and OHARA's glasses made "
-               "on request. It is not availability or lead time: ask the maker.")
+SUPPLY_NOTE = ("Supply compares what makers state: still made or not, CDGM's, "
+               "HIKARI's and SUMITA's own melt frequency, and SCHOTT's and OHARA's "
+               "glasses made on request. It is not availability or lead time: ask the maker.")
 
 
 def parse(goals) -> dict:

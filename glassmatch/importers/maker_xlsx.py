@@ -33,6 +33,11 @@ mis-assigning values. Units come from the workbooks themselves:
   glass line, 40-150) to GPa rather than 1e8 N/m^2 or kgf/mm^2. beta is in
   nm/cm/1e5 Pa (OHARA's catalog notes, "Mechanical properties"), which is
   numerically 1e-12/Pa.
+* SUMITA - only T_g and the production frequency PF are read. The workbook
+  prints no units; T_g is in deg C as on SUMITA's printed data sheets, whose
+  explanations define it as the crossing of the two straight parts of the
+  thermal expansion curve. "At", the yielding point beside it, is another
+  quantity and is not read. The name column has no header of its own.
 
 Codes whose meaning the workbook does not state are left out rather than
 guessed: CDGM's RC(S) and RA(S) surface-method classes (CDGM's CR column is
@@ -299,6 +304,17 @@ LAYOUTS = {
         ],
         "moduli": True, "moduli_gpa": True,
     },
+    "SUMITA": {
+        # The names stand in the unlabelled column right of the glass code.
+        "maker": "SUMITA", "sheets": None, "name_header": "GTYPE",
+        "name_right_of_header": True, "nd": "nd", "vd": "vd",
+        "columns": [
+            _spec("Tg", "tg", "C",
+                  note="transformation point Tg, from the thermal expansion curve"),
+            _spec("PF", "production_frequency", attr=True,
+                  note="production frequency PF"),
+        ],
+    },
 }
 
 
@@ -450,6 +466,12 @@ def import_maker_xlsx(path, layout_name: str, source_id: str, names: dict,
     for sheet in sheets:
         rows = list(wb[sheet].iter_rows(values_only=True))
         hr, name_col = _header_row(rows, layout["name_header"])
+        if layout.get("name_right_of_header"):
+            name_col += 1
+            if _key(rows[hr][name_col]):
+                raise ValueError(f"{maker} sheet {sheet!r}: the column right of "
+                                 f"{layout['name_header']!r} is no longer the "
+                                 "unlabelled glass name")
         depth = layout.get("header_depth", 1)
         cols, nd_col, vd_col = _locate(rows[hr:hr + depth], layout,
                                        rows[max(0, hr - 2):hr])

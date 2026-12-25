@@ -569,11 +569,11 @@ figures compare settings with each other; they are not an accuracy.
 | glass code match only (CDGM-PDF-2026-09), reverse | 408 | 408 (100.0%) | 408 (100.0%) | 299 (73.3%) | 393 (96.3%) | 406 (99.5%) | 408 (100.0%) | 1 |
 | similar glass (HIKARI-XLSX-2025-06-01), as stated | 358 | 357 (99.7%) | 357 (99.7%) | 282 (78.8%) | 350 (97.8%) | 357 (99.7%) | 357 (99.7%) | 1 |
 | similar glass (HIKARI-XLSX-2025-06-01), reverse | 362 | 361 (99.7%) | 361 (99.7%) | 319 (88.1%) | 361 (99.7%) | 361 (99.7%) | 361 (99.7%) | 1 |
-| in comparative table (OHARA-XREF-WEB-2026-12-24), as stated | 243 | 243 (100.0%) | 243 (100.0%) | 195 (80.2%) | 236 (97.1%) | 241 (99.2%) | 243 (100.0%) | 1 |
-| in comparative table (OHARA-XREF-WEB-2026-12-24), reverse | 249 | 249 (100.0%) | 249 (100.0%) | 197 (79.1%) | 248 (99.6%) | 249 (100.0%) | 249 (100.0%) | 1 |
+| in comparative table (OHARA-XREF-WEB-2026-12-24), as stated | 243 | 243 (100.0%) | 243 (100.0%) | 195 (80.2%) | 235 (96.7%) | 241 (99.2%) | 243 (100.0%) | 1 |
+| in comparative table (OHARA-XREF-WEB-2026-12-24), reverse | 249 | 249 (100.0%) | 249 (100.0%) | 197 (79.1%) | 247 (99.2%) | 249 (100.0%) | 249 (100.0%) | 1 |
 | similar glass (OHARA-XREF-SHEET-2026-01), as stated | 74 | 74 (100.0%) | 74 (100.0%) | 60 (81.1%) | 70 (94.6%) | 74 (100.0%) | 74 (100.0%) | 1 |
 | similar glass (OHARA-XREF-SHEET-2026-01), reverse | 87 | 87 (100.0%) | 87 (100.0%) | 75 (86.2%) | 87 (100.0%) | 87 (100.0%) | 87 (100.0%) | 1 |
-| in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24), as stated | 51 | 46 (90.2%) | 46 (90.2%) | 26 (51.0%) | 43 (84.3%) | 46 (90.2%) | 46 (90.2%) | 1 |
+| in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24), as stated | 51 | 46 (90.2%) | 46 (90.2%) | 25 (49.0%) | 43 (84.3%) | 46 (90.2%) | 46 (90.2%) | 2 |
 | in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24), reverse | 53 | 48 (90.6%) | 48 (90.6%) | 34 (64.2%) | 48 (90.6%) | 48 (90.6%) | 48 (90.6%) | 1 |
 | glass code match only, in brackets (CDGM-PDF-2026-09), as stated | 19 | 18 (94.7%) | 18 (94.7%) | 12 (63.2%) | 16 (84.2%) | 18 (94.7%) | 18 (94.7%) | 1 |
 | glass code match only, in brackets (CDGM-PDF-2026-09), reverse | 19 | 19 (100.0%) | 18 (94.7%) | 7 (36.8%) | 17 (89.5%) | 17 (89.5%) | 19 (100.0%) | 2 |
@@ -581,31 +581,31 @@ figures compare settings with each other; they are not an accuracy.
 | near-equivalent, reviewed, reverse | 3 | 3 (100.0%) | 3 (100.0%) | 1 (33.3%) | 3 (100.0%) | 3 (100.0%) | 3 (100.0%) | 2 |
 | similar glass (LIGHTPATH-BD-2-DATASHEET), as stated | 1 | 1 (100.0%) | 1 (100.0%) | 1 (100.0%) | 1 (100.0%) | 1 (100.0%) | 1 (100.0%) | 1 |
 | similar glass (LIGHTPATH-BD-2-DATASHEET), reverse | 0 | - | - | - | - | - | - | - |
-| total, both ways | 2057 | 2044 (99.4%) | 2043 (99.3%) | 1602 (77.9%) | 1997 (97.1%) | 2038 (99.1%) | 2044 (99.4%) | 1 |
+| total, both ways | 2057 | 2044 (99.4%) | 2043 (99.3%) | 1601 (77.8%) | 1995 (97.0%) | 2038 (99.1%) | 2044 (99.4%) | 1 |
 
-At most 1900 (92.4%) of the total could be first here: where one glass has several stated partners from a maker, only one can be. Of the 442 listed that are not first, 244 are behind only glasses of the same six-digit code as the partner (variants of one glass, such as H-K9L and H-K9LGT).
+At most 1900 (92.4%) of the total could be first here: where one glass has several stated partners from a maker, only one can be. Of the 443 listed that are not first, 243 are behind only glasses of the same six-digit code as the partner (variants of one glass, such as H-K9L and H-K9LGT).
 
 **Rank among all alternatives listed**
 
 | Searches | Pairs | Listed | Inside limits | Top 1 | Top 3 | Top 5 | Top 10 | Median rank |
 |---|---|---|---|---|---|---|---|---|
-| glass code match only (CDGM-PDF-2026-09), as stated | 371 | 371 (100.0%) | 371 (100.0%) | 73 (19.7%) | 210 (56.6%) | 298 (80.3%) | 354 (95.4%) | 3 |
-| glass code match only (CDGM-PDF-2026-09), reverse | 408 | 408 (100.0%) | 408 (100.0%) | 106 (26.0%) | 258 (63.2%) | 332 (81.4%) | 388 (95.1%) | 3 |
-| similar glass (HIKARI-XLSX-2025-06-01), as stated | 358 | 357 (99.7%) | 357 (99.7%) | 73 (20.4%) | 211 (58.9%) | 287 (80.2%) | 343 (95.8%) | 3 |
-| similar glass (HIKARI-XLSX-2025-06-01), reverse | 362 | 361 (99.7%) | 361 (99.7%) | 77 (21.3%) | 228 (63.0%) | 293 (80.9%) | 351 (97.0%) | 3 |
-| in comparative table (OHARA-XREF-WEB-2026-12-24), as stated | 243 | 243 (100.0%) | 243 (100.0%) | 41 (16.9%) | 123 (50.6%) | 172 (70.8%) | 227 (93.4%) | 3 |
-| in comparative table (OHARA-XREF-WEB-2026-12-24), reverse | 249 | 249 (100.0%) | 249 (100.0%) | 40 (16.1%) | 114 (45.8%) | 172 (69.1%) | 232 (93.2%) | 4 |
-| similar glass (OHARA-XREF-SHEET-2026-01), as stated | 74 | 74 (100.0%) | 74 (100.0%) | 7 (9.5%) | 29 (39.2%) | 45 (60.8%) | 69 (93.2%) | 5 |
-| similar glass (OHARA-XREF-SHEET-2026-01), reverse | 87 | 87 (100.0%) | 87 (100.0%) | 18 (20.7%) | 44 (50.6%) | 60 (69.0%) | 85 (97.7%) | 3 |
-| in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24), as stated | 51 | 46 (90.2%) | 46 (90.2%) | 2 (3.9%) | 13 (25.5%) | 25 (49.0%) | 40 (78.4%) | 6 |
-| in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24), reverse | 53 | 48 (90.6%) | 48 (90.6%) | 2 (3.8%) | 6 (11.3%) | 19 (35.8%) | 41 (77.4%) | 7 |
+| glass code match only (CDGM-PDF-2026-09), as stated | 371 | 371 (100.0%) | 371 (100.0%) | 73 (19.7%) | 210 (56.6%) | 299 (80.6%) | 355 (95.7%) | 3 |
+| glass code match only (CDGM-PDF-2026-09), reverse | 408 | 408 (100.0%) | 408 (100.0%) | 106 (26.0%) | 259 (63.5%) | 333 (81.6%) | 391 (95.8%) | 3 |
+| similar glass (HIKARI-XLSX-2025-06-01), as stated | 358 | 357 (99.7%) | 357 (99.7%) | 73 (20.4%) | 211 (58.9%) | 287 (80.2%) | 344 (96.1%) | 3 |
+| similar glass (HIKARI-XLSX-2025-06-01), reverse | 362 | 361 (99.7%) | 361 (99.7%) | 78 (21.5%) | 233 (64.4%) | 296 (81.8%) | 351 (97.0%) | 3 |
+| in comparative table (OHARA-XREF-WEB-2026-12-24), as stated | 243 | 243 (100.0%) | 243 (100.0%) | 42 (17.3%) | 127 (52.3%) | 174 (71.6%) | 226 (93.0%) | 3 |
+| in comparative table (OHARA-XREF-WEB-2026-12-24), reverse | 249 | 249 (100.0%) | 249 (100.0%) | 40 (16.1%) | 115 (46.2%) | 174 (69.9%) | 233 (93.6%) | 4 |
+| similar glass (OHARA-XREF-SHEET-2026-01), as stated | 74 | 74 (100.0%) | 74 (100.0%) | 8 (10.8%) | 29 (39.2%) | 48 (64.9%) | 69 (93.2%) | 4 |
+| similar glass (OHARA-XREF-SHEET-2026-01), reverse | 87 | 87 (100.0%) | 87 (100.0%) | 18 (20.7%) | 44 (50.6%) | 62 (71.3%) | 85 (97.7%) | 3 |
+| in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24), as stated | 51 | 46 (90.2%) | 46 (90.2%) | 2 (3.9%) | 13 (25.5%) | 24 (47.1%) | 40 (78.4%) | 6 |
+| in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24), reverse | 53 | 48 (90.6%) | 48 (90.6%) | 2 (3.8%) | 7 (13.2%) | 20 (37.7%) | 41 (77.4%) | 6 |
 | glass code match only, in brackets (CDGM-PDF-2026-09), as stated | 19 | 18 (94.7%) | 18 (94.7%) | 3 (15.8%) | 9 (47.4%) | 13 (68.4%) | 16 (84.2%) | 4 |
-| glass code match only, in brackets (CDGM-PDF-2026-09), reverse | 19 | 19 (100.0%) | 18 (94.7%) | 1 (5.3%) | 8 (42.1%) | 14 (73.7%) | 16 (84.2%) | 4 |
+| glass code match only, in brackets (CDGM-PDF-2026-09), reverse | 19 | 19 (100.0%) | 18 (94.7%) | 2 (10.5%) | 8 (42.1%) | 14 (73.7%) | 16 (84.2%) | 4 |
 | near-equivalent, reviewed, as stated | 3 | 3 (100.0%) | 3 (100.0%) | 0 (0.0%) | 0 (0.0%) | 1 (33.3%) | 2 (66.7%) | 9 |
 | near-equivalent, reviewed, reverse | 3 | 3 (100.0%) | 3 (100.0%) | 0 (0.0%) | 0 (0.0%) | 1 (33.3%) | 3 (100.0%) | 6 |
 | similar glass (LIGHTPATH-BD-2-DATASHEET), as stated | 1 | 1 (100.0%) | 1 (100.0%) | 0 (0.0%) | 1 (100.0%) | 1 (100.0%) | 1 (100.0%) | 2 |
 | similar glass (LIGHTPATH-BD-2-DATASHEET), reverse | 0 | - | - | - | - | - | - | - |
-| total, both ways | 2057 | 2044 (99.4%) | 2043 (99.3%) | 405 (19.7%) | 1130 (54.9%) | 1559 (75.8%) | 1932 (93.9%) | 3 |
+| total, both ways | 2057 | 2044 (99.4%) | 2043 (99.3%) | 408 (19.8%) | 1141 (55.5%) | 1571 (76.4%) | 1937 (94.2%) | 3 |
 
 **Not inside the limits** (n and V distances in multiples of the limit)
 
@@ -660,7 +660,7 @@ similar glass (LIGHTPATH-BD-2-DATASHEET), 1 pairs:
 |---|---|---|---|---|---|---|---|---|
 | tuning, glass code match only (CDGM-PDF-2026-09) | 582 | 582 (100.0%) | 582 (100.0%) | 440 (75.6%) | 564 (96.9%) | 582 (100.0%) | 582 (100.0%) | 1 |
 | tuning, similar glass (HIKARI-XLSX-2025-06-01) | 548 | 548 (100.0%) | 548 (100.0%) | 441 (80.5%) | 541 (98.7%) | 548 (100.0%) | 548 (100.0%) | 1 |
-| tuning, in comparative table (OHARA-XREF-WEB-2026-12-24) | 382 | 382 (100.0%) | 382 (100.0%) | 298 (78.0%) | 377 (98.7%) | 381 (99.7%) | 382 (100.0%) | 1 |
+| tuning, in comparative table (OHARA-XREF-WEB-2026-12-24) | 382 | 382 (100.0%) | 382 (100.0%) | 298 (78.0%) | 376 (98.4%) | 381 (99.7%) | 382 (100.0%) | 1 |
 | tuning, similar glass (OHARA-XREF-SHEET-2026-01) | 129 | 129 (100.0%) | 129 (100.0%) | 105 (81.4%) | 125 (96.9%) | 129 (100.0%) | 129 (100.0%) | 1 |
 | tuning, in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24) | 79 | 69 (87.3%) | 69 (87.3%) | 40 (50.6%) | 67 (84.8%) | 69 (87.3%) | 69 (87.3%) | 1 |
 | tuning, glass code match only, in brackets (CDGM-PDF-2026-09) | 26 | 26 (100.0%) | 26 (100.0%) | 13 (50.0%) | 23 (88.5%) | 24 (92.3%) | 26 (100.0%) | 1 |
@@ -668,9 +668,9 @@ similar glass (LIGHTPATH-BD-2-DATASHEET), 1 pairs:
 | tuning, similar glass (LIGHTPATH-BD-2-DATASHEET) | 1 | 1 (100.0%) | 1 (100.0%) | 1 (100.0%) | 1 (100.0%) | 1 (100.0%) | 1 (100.0%) | 1 |
 | held back, glass code match only (CDGM-PDF-2026-09) | 197 | 197 (100.0%) | 197 (100.0%) | 161 (81.7%) | 192 (97.5%) | 195 (99.0%) | 197 (100.0%) | 1 |
 | held back, similar glass (HIKARI-XLSX-2025-06-01) | 172 | 170 (98.8%) | 170 (98.8%) | 160 (93.0%) | 170 (98.8%) | 170 (98.8%) | 170 (98.8%) | 1 |
-| held back, in comparative table (OHARA-XREF-WEB-2026-12-24) | 110 | 110 (100.0%) | 110 (100.0%) | 94 (85.5%) | 107 (97.3%) | 109 (99.1%) | 110 (100.0%) | 1 |
+| held back, in comparative table (OHARA-XREF-WEB-2026-12-24) | 110 | 110 (100.0%) | 110 (100.0%) | 94 (85.5%) | 106 (96.4%) | 109 (99.1%) | 110 (100.0%) | 1 |
 | held back, similar glass (OHARA-XREF-SHEET-2026-01) | 32 | 32 (100.0%) | 32 (100.0%) | 30 (93.8%) | 32 (100.0%) | 32 (100.0%) | 32 (100.0%) | 1 |
-| held back, in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24) | 25 | 25 (100.0%) | 25 (100.0%) | 20 (80.0%) | 24 (96.0%) | 25 (100.0%) | 25 (100.0%) | 1 |
+| held back, in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24) | 25 | 25 (100.0%) | 25 (100.0%) | 19 (76.0%) | 24 (96.0%) | 25 (100.0%) | 25 (100.0%) | 1 |
 | held back, glass code match only, in brackets (CDGM-PDF-2026-09) | 12 | 11 (91.7%) | 10 (83.3%) | 6 (50.0%) | 10 (83.3%) | 11 (91.7%) | 11 (91.7%) | 1 |
 | held back, near-equivalent, reviewed | 0 | - | - | - | - | - | - | - |
 | held back, similar glass (LIGHTPATH-BD-2-DATASHEET) | 0 | - | - | - | - | - | - | - |
@@ -837,7 +837,8 @@ What was decided, the cautious way each time:
 
 **Supply.** *Still made* against *no longer made* is comparable at all makers.
 Finer statements are compared within one maker: melt frequency at CDGM (306
-current glasses) and HIKARI (155); preferred against on request at SCHOTT (158)
+current glasses), HIKARI (155) and SUMITA (43; it gives most glasses no letter
+and asks to be contacted, so those are unknown); preferred against on request at SCHOTT (158)
 and OHARA (151). Two glasses that are both still made are otherwise unknown to
 each other, not equal. Price, "special" and "standard" are not used.
 
@@ -977,6 +978,75 @@ part of this. Each page is stored as published.
 The mirror's polymer entries are unchanged and stay hidden. Its `E48R` is linked
 to the measured E48R page in `same_material.py` (§16).
 *Pinned by* `tests/test_polymer_pages.py`.
+
+## 19. T_g and relative cost of the optical glasses
+
+**One quantity.** Each maker's own document describes T_g as read from the
+thermal expansion curve, so the values may be compared. Rates and samples differ
+or are not stated: a few °C between makers mean nothing (the score counts 25 °C
+as one step).
+
+| Maker | What its T_g is | Read in |
+|---|---|---|
+| SCHOTT | ISO 7884-8 (dilatometer) | workbook, sheet "Description"; TIE-31 |
+| OHARA | from the expansion curve; viscosity about 10¹³ dPa·s | Technical Information 06/2017, 3.4 |
+| HOYA | crossing of the two tangents of the expansion curve; about 10¹³·³ dPa·s | catalogue copy hosted by a university, 4.1 |
+| HIKARI | crossing of the two straight parts, 4 °C/min, JOGIS 08 | catalogue 2023, 5(1) |
+| CDGM | crossing of the two straight parts, GB/T 7962.16 | CDGM202609.pdf, 4.2 |
+| SUMITA | crossing of the two straight parts | data book Ver. 14.01, 3.2 |
+
+The yielding or sag point (At, Ts) is another quantity: it is stored under its
+own name for the makers whose workbooks give it, and SUMITA's is not read.
+
+**SUMITA** is new: T_g of 124 glasses and the production frequency (A very high,
+B high, C low) of 43, from its workbook Ver. 14.02.01 (2026-11-26), by
+`scripts/merge_agf.py --only SUMITA-XLSX-2026-11-26`. The other 83 current
+entries, mostly the moulded "(M)" and "(S)" ones, are not in the workbook and
+stay without T_g; nothing is copied from the base glass.
+*Second pass:* a separate reader of the file's XML gives the same 124 T_g and 43
+letters, and n_d and V_d agree with the `.agf` for all 124. The workbook prints
+no unit; SUMITA's printed data sheets of six glasses (K-CaFK95, K-PFK80,
+K-PFK85, K-GFK68, K-GFK70, K-PBK40) show the same T_g and letter, in °C.
+
+**Effect on Find Alternatives.** 545 of 2,983 lists change order, 18 of them the
+first entry; no list gains or loses a material. Against the makers' own
+cross-references (§14, 2,057 searches) the stated partner is first among its
+maker's glasses 1601 times (before 1602), in the first three 1995 (1997); among
+all alternatives, first 408 (405), in the first three 1141 (1130), in the first
+ten 1937 (1932). A little better overall and slightly worse within a maker. The
+settings tables of §14 were not run again.
+
+| Current glasses with a value | T_g before | now | Relative cost (unchanged) |
+|---|---|---|---|
+| SCHOTT | 161 of 167 | 161 | 109 |
+| OHARA | 161 of 184 | 161 | 151 |
+| HOYA | 238 of 239 | 238 | 0 |
+| HIKARI | 155 of 155 | 155 | 0 |
+| SUMITA | 0 of 207 | 124 | 0 |
+| CDGM | 314 of 315 | 314 | 315 |
+
+**Published but not stored** (terms read 2026-12-25):
+
+* OHARA: its GmbH's legal notes require the owner's prior consent for
+  reproduction; its other sites say "All rights reserved". Its pocket catalogue
+  of May 2023 prints T_g for 18 of the 23 glasses without one (not for PBM2R,
+  S-BAL35R, S-BSL7R, SK-1300, SK-1310). Its Melt Frequency & Pricing Guide 2026
+  prints a price for 24 of the 33 without a relative cost, but it is another
+  edition: S-BSL7 is 1.0 in both, and 130 of the 131 glasses in both differ
+  (S-LAH79: 46.5 there, 100.2 stored). The two cannot be mixed.
+* SCHOTT: its disclaimer forbids copying for commercial purposes. The six
+  without T_g (AF32ECO, B270, D263TECO, IRG23, REALVIEW 1.9 and 2.0) are not in
+  its workbook; data sheets of AF 32 eco, D 263 T eco and B 270 list one. The
+  workbook prices preferred glasses only, relative to N-BK7, and has none that is
+  missing here. It also gives a melting frequency (5 lowest to 1 highest).
+* HOYA, HIKARI and SUMITA: no relative cost found for a current glass. HOYA's
+  `.agf` has one for 12 discontinued glasses.
+
+**SUMITA's terms.** Neither its site nor the workbook states any terms of reuse
+(only a copyright line). Its data book and HIKARI's catalogue, both PDFs, are
+locked against copying text: the definitions above were read on screen and no
+value is taken from them.
+*Pinned by* `tests/test_maker_xlsx.py`, `tests/test_durability_supply.py`.
 
 ## Not validated
 
