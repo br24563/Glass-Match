@@ -305,7 +305,7 @@ def find_alternatives(db, glass_id: str, band="auto", limits: dict | None = None
             pool &= ~drop
     lo_um, hi_um = ((0.4, 0.7) if triad is None
                     else (triad[0] / 1000.0, triad[2] / 1000.0))
-    pages = _siblings(db, dict(keys), usable)
+    pages = _siblings(db, keys.to_dict(), usable)
 
     @cache
     def values(g) -> dict:

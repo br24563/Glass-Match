@@ -447,6 +447,150 @@ those of the glass type (inherited and labelled) - a certificate does not
 restate them. Real certificate layouts vary by maker; only the CSV / JSON
 form above is read. *Pinned by* `tests/test_melt.py`.
 
+## 14. Find Alternatives against the makers' own cross-references
+
+`data/normalized/equivalents.csv` holds 365 pairs that a maker lists as
+similar, 362 of them HIKARI's. Each is searched from both glasses with the
+default settings: is the stated equivalent listed, how high, and if it is not
+inside the limits, why. A maker's "similar glass" is its own opinion, not
+proof of the nearest glass, and nearly all of these are one maker's opinion.
+The figures compare settings with each other; they are not an accuracy.
+
+- **What is missed.** Every pair that can be found is inside the limits except
+  one, J-KZFH10 / NBFD29, 0.018 apart in n_d (limit 0.01). Four more, in one
+  direction only, name a glass now obsolete (S-TIM1, S-BSM4, H-ZLAF75B twice),
+  which the search hides by default; "findable" leaves those out. This was the
+  easy part: 344 of the 365 pairs are within 0.001 in n_d and 0.3 in V_d, so
+  the figures say little about materials with no near twin. The rules for
+  the causes are in `glassmatch.crossref_eval`, first match first.
+- **Rank.** One original often has stated equivalents from four makers, and
+  only one can be first overall, so the rank among the partner's own maker is
+  the fairer figure. A missed pair counts as ranked last.
+- **The two parts.** A pair belongs to the part of the glass that states it
+  (`glass_id_a`), by a hash of its id: about 70 % tuning, 30 % held back. No
+  stating glass is in both; 13 of the glasses they name are.
+
+<!-- crossref:begin -->
+
+365 stated pairs, each searched both ways with the default settings.
+
+**Rank among all alternatives listed**
+
+| Searches | Pairs | Listed | Inside limits | Top 1 | Top 3 | Top 5 | Top 10 | Median rank |
+|---|---|---|---|---|---|---|---|---|
+| All, as stated | 365 | 360 (98.6%) | 360 (98.6%) | 73 (20.0%) | 211 (57.8%) | 287 (78.6%) | 345 (94.5%) | 3 |
+| All, reverse | 365 | 364 (99.7%) | 364 (99.7%) | 77 (21.1%) | 228 (62.5%) | 294 (80.5%) | 354 (97.0%) | 3 |
+| Findable, as stated | 361 | 360 (99.7%) | 360 (99.7%) | 73 (20.2%) | 211 (58.4%) | 287 (79.5%) | 345 (95.6%) | 3 |
+| Findable, reverse | 365 | 364 (99.7%) | 364 (99.7%) | 77 (21.1%) | 228 (62.5%) | 294 (80.5%) | 354 (97.0%) | 3 |
+
+**Rank among the listed glasses of the partner's own maker**
+
+| Searches | Pairs | Listed | Inside limits | Top 1 | Top 3 | Top 5 | Top 10 | Median rank |
+|---|---|---|---|---|---|---|---|---|
+| All, as stated | 365 | 360 (98.6%) | 360 (98.6%) | 283 (77.5%) | 352 (96.4%) | 360 (98.6%) | 360 (98.6%) | 1 |
+| All, reverse | 365 | 364 (99.7%) | 364 (99.7%) | 320 (87.7%) | 364 (99.7%) | 364 (99.7%) | 364 (99.7%) | 1 |
+| Findable, as stated | 361 | 360 (99.7%) | 360 (99.7%) | 283 (78.4%) | 352 (97.5%) | 360 (99.7%) | 360 (99.7%) | 1 |
+| Findable, reverse | 365 | 364 (99.7%) | 364 (99.7%) | 320 (87.7%) | 364 (99.7%) | 364 (99.7%) | 364 (99.7%) | 1 |
+
+At most 353 (97.8%) (as stated) and 339 (92.9%) (reverse) of the findable pairs could be first here: where one glass has several stated equivalents from a maker, only one can be. Of the 121 listed pairs that are not first, 89 are behind only glasses of the same six-digit code as the partner (variants of one glass, such as H-K9L and H-K9LGT).
+
+**By maker of the named glass** (all pairs, rank among the partner's maker)
+
+| Searches | Pairs | Listed | Inside limits | Top 1 | Top 3 | Top 5 | Top 10 | Median rank |
+|---|---|---|---|---|---|---|---|---|
+| CDGM, as stated | 103 | 101 (98.1%) | 101 (98.1%) | 74 (71.8%) | 97 (94.2%) | 101 (98.1%) | 101 (98.1%) | 1 |
+| HOYA, as stated | 99 | 98 (99.0%) | 98 (99.0%) | 79 (79.8%) | 95 (96.0%) | 98 (99.0%) | 98 (99.0%) | 1 |
+| OHARA, as stated | 100 | 98 (98.0%) | 98 (98.0%) | 82 (82.0%) | 98 (98.0%) | 98 (98.0%) | 98 (98.0%) | 1 |
+| SCHOTT, as stated | 63 | 63 (100.0%) | 63 (100.0%) | 48 (76.2%) | 62 (98.4%) | 63 (100.0%) | 63 (100.0%) | 1 |
+| CDGM, reverse | 103 | 103 (100.0%) | 103 (100.0%) | 90 (87.4%) | 103 (100.0%) | 103 (100.0%) | 103 (100.0%) | 1 |
+| HOYA, reverse | 99 | 98 (99.0%) | 98 (99.0%) | 86 (86.9%) | 98 (99.0%) | 98 (99.0%) | 98 (99.0%) | 1 |
+| OHARA, reverse | 100 | 100 (100.0%) | 100 (100.0%) | 88 (88.0%) | 100 (100.0%) | 100 (100.0%) | 100 (100.0%) | 1 |
+| SCHOTT, reverse | 63 | 63 (100.0%) | 63 (100.0%) | 56 (88.9%) | 63 (100.0%) | 63 (100.0%) | 63 (100.0%) | 1 |
+
+**Pairs not inside the limits** (n and V distances in multiples of the limit)
+
+| Why not inside the limits | As stated | Reverse | Listed anyway (top-up) | Median n | Largest n | Median V | Largest V |
+|---|---|---|---|---|---|---|---|
+| obsolete | 4 | 0 | 0 | 0.00 | 0.00 | 0.05 | 0.06 |
+| outside the index limit | 1 | 1 | 0 | 1.83 | 1.83 | 0.44 | 0.44 |
+
+**The two parts** (findable pairs, rank among the partner's maker)
+
+| Searches | Pairs | Listed | Inside limits | Top 1 | Top 3 | Top 5 | Top 10 | Median rank |
+|---|---|---|---|---|---|---|---|---|
+| tuning, as stated | 256 | 256 (100.0%) | 256 (100.0%) | 196 (76.6%) | 249 (97.3%) | 256 (100.0%) | 256 (100.0%) | 1 |
+| tuning, reverse | 259 | 259 (100.0%) | 259 (100.0%) | 219 (84.6%) | 259 (100.0%) | 259 (100.0%) | 259 (100.0%) | 1 |
+| held back, as stated | 105 | 104 (99.0%) | 104 (99.0%) | 87 (82.9%) | 103 (98.1%) | 104 (99.0%) | 104 (99.0%) | 1 |
+| held back, reverse | 106 | 105 (99.1%) | 105 (99.1%) | 101 (95.3%) | 105 (99.1%) | 105 (99.1%) | 105 (99.1%) | 1 |
+
+<!-- crossref:end -->
+
+### Would other limits or weights do better?
+
+**Decision: the default limits and weights stay.** Settings were compared on
+the tuning part, over the pairs that can be found, both directions together.
+The best was chosen by a rule fixed beforehand (most partners first among
+their maker's glasses, then most in the top 3, then the shorter lists) and
+only that one was looked at on the held-back part.
+
+- No setting puts more than 6 of 515 further pairs first among their maker's
+  glasses (80.6 % to 81.7 %).
+- The best by the rule, leaving transmission out, holds there (89.1 % to
+  92.9 % held back) but loses overall rank in both parts (top 3: 58.1 % to
+  55.7 % tuning, 66.4 % to 64.5 % held back). It would also stop counting a
+  loss of transmission, which matters to a designer whatever HIKARI lists.
+- Wider limits find nothing more on the tuning part and make the lists longer:
+  18 materials on average becomes 30 at n_d 0.02. An index limit of 0.005
+  shortens them to 13 and loses 10 pairs. The held-back miss would need 0.0184.
+- A V limit of 2 shortens the lists from 18 to 15 and loses no tuning pair.
+  It was not chosen by the rule, so it was not checked on the held-back part;
+  worth another look when other makers' pairs are in.
+
+<!-- crossref-settings:begin -->
+
+**Tuning part**
+
+| Setting | Pairs | Inside limits | Top 1 | Top 3 | Top 1 in maker | Top 3 in maker | List: median | mean | longest |
+|---|---|---|---|---|---|---|---|---|---|
+| default | 515 | 515 (100.0%) | 109 (21.2%) | 299 (58.1%) | 415 (80.6%) | 508 (98.6%) | 14 | 18.1 | 54 |
+| index limit 0.005 | 515 | 505 (98.1%) | 111 (21.6%) | 296 (57.5%) | 410 (79.6%) | 500 (97.1%) | 10 | 12.6 | 39 |
+| index limit 0.015 | 515 | 515 (100.0%) | 109 (21.2%) | 293 (56.9%) | 416 (80.8%) | 507 (98.4%) | 21 | 23.4 | 60 |
+| index limit 0.02 | 515 | 515 (100.0%) | 107 (20.8%) | 290 (56.3%) | 416 (80.8%) | 508 (98.6%) | 26 | 30.2 | 98 |
+| V limit 2 | 515 | 515 (100.0%) | 111 (21.6%) | 298 (57.9%) | 420 (81.6%) | 508 (98.6%) | 11 | 14.7 | 52 |
+| V limit 4 | 515 | 515 (100.0%) | 108 (21.0%) | 297 (57.7%) | 414 (80.4%) | 508 (98.6%) | 17 | 20.4 | 54 |
+| V limit 5 | 515 | 515 (100.0%) | 109 (21.2%) | 296 (57.5%) | 412 (80.0%) | 508 (98.6%) | 18 | 23 | 60 |
+| index weight 6 | 515 | 515 (100.0%) | 112 (21.7%) | 301 (58.4%) | 418 (81.2%) | 509 (98.8%) | 14 | 18.1 | 54 |
+| V weight 4 | 515 | 515 (100.0%) | 111 (21.6%) | 298 (57.9%) | 421 (81.7%) | 509 (98.8%) | 14 | 18.1 | 54 |
+| index and V weights doubled | 515 | 515 (100.0%) | 110 (21.4%) | 302 (58.6%) | 420 (81.6%) | 509 (98.8%) | 14 | 18.1 | 54 |
+| partial dispersion weight 3 | 515 | 515 (100.0%) | 112 (21.7%) | 302 (58.6%) | 417 (81.0%) | 508 (98.6%) | 14 | 18.1 | 54 |
+| without partial dispersion | 515 | 515 (100.0%) | 104 (20.2%) | 297 (57.7%) | 417 (81.0%) | 508 (98.6%) | 14 | 18.1 | 54 |
+| without transmission | 515 | 515 (100.0%) | 101 (19.6%) | 287 (55.7%) | 421 (81.7%) | 511 (99.2%) | 14 | 18.1 | 54 |
+| without density | 515 | 515 (100.0%) | 107 (20.8%) | 288 (55.9%) | 410 (79.6%) | 509 (98.8%) | 14 | 18.1 | 54 |
+| without CTE | 515 | 515 (100.0%) | 126 (24.5%) | 324 (62.9%) | 417 (81.0%) | 510 (99.0%) | 14 | 18.1 | 54 |
+| without dn/dT | 515 | 515 (100.0%) | 112 (21.7%) | 296 (57.5%) | 421 (81.7%) | 511 (99.2%) | 14 | 18.1 | 54 |
+| without T_g | 515 | 515 (100.0%) | 109 (21.2%) | 301 (58.4%) | 412 (80.0%) | 509 (98.8%) | 14 | 18.1 | 54 |
+| index and V only | 515 | 515 (100.0%) | 73 (14.2%) | 257 (49.9%) | 415 (80.6%) | 505 (98.1%) | 14 | 18.1 | 54 |
+
+Best on the tuning part: without transmission.
+
+**Held-back part**
+
+| Setting | Pairs | Inside limits | Top 1 | Top 3 | Top 1 in maker | Top 3 in maker | List: median | mean | longest |
+|---|---|---|---|---|---|---|---|---|---|
+| default | 211 | 209 (99.1%) | 41 (19.4%) | 140 (66.4%) | 188 (89.1%) | 208 (98.6%) | 11 | 13.8 | 42 |
+| without transmission | 211 | 209 (99.1%) | 37 (17.5%) | 136 (64.5%) | 196 (92.9%) | 209 (99.1%) | 11 | 13.8 | 42 |
+
+<!-- crossref-settings:end -->
+
+Lists count the materials inside the limits. Per pair and direction:
+[`docs/validation/crossref_eval.csv`](validation/crossref_eval.csv); the
+settings: [`crossref_settings.csv`](validation/crossref_settings.csv).
+*Regenerate with* `python scripts/evaluate_cross_references.py --settings`
+(repository data only; about a minute, less without `--settings`). Settings
+are compared by scoring one wide search again, and the script stops if that
+does not reproduce the search at the defaults. The text around the tables is
+not regenerated. *Pinned by* `tests/test_crossref_eval.py`.
+
 ## Not validated
 
 * LZOS, Corning and the IR / polymer makers come from a third-party mirror

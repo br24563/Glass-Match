@@ -49,7 +49,17 @@ the patch version, schema/format changes bump the minor version.
     met or failed. Only SCHOTT, OHARA and CDGM publish a relative cost, each
     against its own reference glass; the output says so.
 
+- **How well Find Alternatives recovers the makers' stated equivalents**
+  (`scripts/evaluate_cross_references.py`, `glassmatch/crossref_eval.py`,
+  `docs/VALIDATION.md` section 14). All 365 stated pairs, searched both ways:
+  724 of 730 are inside the default limits, 603 are first among their maker's
+  glasses. Of the six others, four name an obsolete glass and two are one pair
+  outside the index limit. Other limits and weights were compared on 70 % of
+  the glasses and checked on the rest; none was clearly better, so the
+  defaults are unchanged.
+
 ### Changed
+- Find Alternatives is about 15 % faster, with identical results.
 - *Glass Detail* shows these alternatives in place of the computed
   cross-manufacturer candidates. `candidate_pairs` / `candidates_for` and the
   catalog-wide table of pairs are unchanged.
