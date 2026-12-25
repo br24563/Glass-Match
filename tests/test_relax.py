@@ -162,8 +162,9 @@ def test_obsolete_materials_are_offered_with_what_that_means(db):
 
 # --- what is never claimed --------------------------------------------------
 
-def test_no_value_for_a_goal_is_never_presented_as_meeting_it(db):
-    """N-SF6, 0.5 lighter: inside these limits only glasses with no density."""
+def test_no_value_for_a_goal_is_never_presented_as_meeting_it(db_without_csi_density):
+    """N-SF6, 0.5 lighter: inside these limits only a material with no density."""
+    db = db_without_csi_density
     r = find_alternatives(db, "SCHOTT-N-SF6", limits={"n": 0.03, "v": 8.0},
                           goals={"lighter": 0.5})
     assert set(r.table["goals"]) == {"unknown: density"}
