@@ -84,6 +84,28 @@ longer made. Read "14 times as wide" as a warning: that is the nearest there is,
 not a close match. With a goal, limits more than three times as wide are not
 tried, except past 2.5 µm.
 
+**A whole list.** In the app, choose *A list* on the *Find Alternatives* tab and
+paste it or upload a file. On the command line, give several names or the file:
+
+```text
+glassmatch alternatives SCHOTT-BK7 N-SF6 IRG24
+glassmatch alternatives parts.csv --csv answer.csv
+glassmatch alternatives lens.zmx --other-makers --top 5
+```
+
+A list is one name per line, or a table with a column headed *glass* or
+*material* (and *maker*, if names are shared). A lens file (`.zmx`, `.seq`,
+`.json`) gives its glasses. The settings are the same for every material, and
+each answer is the one you would get by searching for it alone.
+
+You get a summary with one row per material, then the first few alternatives to
+each. The CSV has everything: one row per original and alternative, with units,
+the settings and the data version. A blank is a missing value. A name that is
+unknown, or shared by several makers, is reported with the choices and does not
+stop the rest: put the id (`SCHOTT-BK7`) in the list, add a maker column, or use
+`--maker SCHOTT` for all the shared names. The command returns 1 when something on
+the list has no answer. At most 500 names are taken at once.
+
 ## 2. Two wavelength bands at once (e.g. visible and LWIR)
 
 **App:** sidebar → *Additional wavelength bands (all must be met)* → add

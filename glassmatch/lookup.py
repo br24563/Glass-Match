@@ -37,6 +37,15 @@ COLUMNS = ["glass_id", "glass", "manufacturer_id", "status", "data_tier",
            "nd", "vd", "match"]
 
 
+class Unresolved(LookupError):
+    """A query that means no material, or several. `reason` says which,
+    `choices` are the ids it could mean (or whose names contain it)."""
+
+    def __init__(self, reason: str, choices=(), hint: str = ""):
+        super().__init__(reason + hint)
+        self.reason, self.choices = reason, list(choices)
+
+
 def _squash(text) -> str:
     return re.sub(r"[\s\-_]+", "", str(text or "")).upper()
 
@@ -148,14 +157,14 @@ def resolve(db, query: str, maker: str | None = None) -> str:
             msg += ("; names containing it: "
                     + ", ".join(hits["glass_id"].head(8))
                     + (" ..." if len(hits) > 8 else ""))
-        raise LookupError(msg)
+        raise Unresolved(msg, hits["glass_id"])
     if len(hits) > 1:
         kind = hits["match"].iloc[0]
         what = {"code": "is the glass code of", "material": "is measured by",
                 }.get(kind, "is ambiguous:")
-        raise LookupError(
+        raise Unresolved(
             f"{who} {what} {len(hits)} entries - "
             + ", ".join(hits["glass_id"].head(12))
-            + (" ..." if len(hits) > 12 else "")
-            + " (use an id, or --maker; `glassmatch find` lists them)")
+            + (" ..." if len(hits) > 12 else ""), hits["glass_id"],
+            " (use an id, or --maker; `glassmatch find` lists them)")
     return str(hits["glass_id"].iloc[0])

@@ -60,6 +60,16 @@ the patch version, schema/format changes bump the minor version.
   type; the app has an *Apply* button, and a new *Obsolete too* box. If no
   single change helps, that is said. The CSV is unchanged.
 
+- **Alternatives for a whole list of materials** (`glassmatch/material_list.py`,
+  `glassmatch alternatives parts.csv --csv answer.csv`, app: *Find
+  Alternatives* -> *A list*). Several names, a text or CSV list, or a `.zmx`,
+  `.seq` or `.json` lens file. One row per material says its status, the best
+  alternative, what differs, what makers state, and what to relax where there
+  is none; then the first few alternatives to each. One CSV holds everything,
+  with units, settings and data version. Unknown and shared names are
+  reported with the choices and do not stop the rest. Each answer is that of
+  a single search; 50 materials take about half the time of 50 searches.
+
 - **How well Find Alternatives recovers the makers' stated equivalents**
   (`scripts/evaluate_cross_references.py`, `glassmatch/crossref_eval.py`,
   `docs/VALIDATION.md` section 14). 1,130 pairs, searched both ways: of the

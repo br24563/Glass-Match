@@ -114,6 +114,9 @@ materials, polymers, and moldables.
 - **When nothing is close enough**, it says which one limit or goal to relax, to
   what value, and which materials that adds
   (`glassmatch alternatives RII-GE-BURNETT`).
+- **A whole list at once**: a parts list, or the glasses of a Zemax or CODE V
+  file, answered in one table and one CSV to save and send
+  (`glassmatch alternatives parts.csv --csv answer.csv`).
 - **Cross-manufacturer substitution finder**: computes candidate equivalents
   from n_d, V_d, density, CTE and T_g with adjustable tolerances. Candidates are
   flagged for review and never auto-merged; curated (source-backed) pairs are
@@ -202,6 +205,7 @@ glassmatch n N-BK7 486.1 587.6 1064     # index; never extrapolated
 glassmatch alternatives SCHOTT-BK7      # what to use instead, and how it differs
 glassmatch alternatives SCHOTT-N-SF6 --but cheaper    # with the trade-offs
 glassmatch alternatives IRG24 --band LWIR
+glassmatch alternatives parts.csv --csv answer.csv   # every material on a list
 glassmatch search --nd 1.5:1.55 --vd 60:70 --preferred --top 10
 glassmatch search --nd 1.6:1.8 --band 0.4:0.7 --tmin 99 --thickness 10 --csv out.csv
 glassmatch search --band 0.4:0.7 --band 9:10 --tmin 80 --require-data   # both bands
