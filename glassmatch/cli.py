@@ -340,6 +340,19 @@ def _goal_table(t):
         "supply": t["supply"]})
 
 
+def _relax_option(s) -> str:
+    """What to type for one glassmatch.relax suggestion; a --but is given
+    whole, with the goals that stay."""
+    from glassmatch.goals import GOALS
+    if s.kind in ("mirror", "obsolete"):
+        return {"mirror": "--include-mirrors", "obsolete": "--include-obsolete"}[s.kind]
+    if "goals" in s.settings:
+        goals = " ".join(n if step == GOALS[n].step else f"{n}={step:g}"
+                         for n, step in s.settings["goals"].items())
+        return f"--but {goals}" if goals else "leave out --but"
+    return " ".join(f"--tol-{k} {s.settings['limits'][k]:g}" for k in s.kind.split("+"))
+
+
 def cmd_alternatives(args) -> int:
     from glassmatch import alternatives as alt
     from glassmatch import goals as gm_goals
@@ -379,6 +392,10 @@ def cmd_alternatives(args) -> int:
                        ("obsolete", "obsolete (--include-obsolete)")):
         if r.hidden.get(name):
             print(f"  not listed, inside the limits: {r.hidden[name]} {text}")
+    if r.suggestions:
+        print("  to find some, change ONE of these:")
+        for s in r.suggestions:
+            print(f"    {_relax_option(s)}\n        {s.text}")
     if r.table.empty:
         return 1
     t = r.table.head(args.top)

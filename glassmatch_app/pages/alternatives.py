@@ -19,8 +19,42 @@ _DELTAS = {"d_n": ("Δn", "%+.5f"), "d_v": ("ΔV", "%+.2f"),
            "d_dn_dt": ("Δdn/dT (1e-6/K)", "%+.1f"), "d_tg": ("ΔT_g (°C)", "%+.0f")}
 
 
-def show(ctx, result, key: str):
-    """The answer for one material: used here and on Glass Detail."""
+def _apply(suggestion):
+    """Set this tab's controls to a glassmatch.relax suggestion."""
+    state, new = st.session_state, suggestion.settings
+    for k in suggestion.kind.split("+") if "limits" in new else ():
+        state[f"alt_tol_{k}"] = new["limits"][k]
+    if "goals" in new:
+        state["alt_goals"] = list(new["goals"])
+        for name, step in new["goals"].items():
+            state[f"alt_by_{name}"] = step
+    if "include_mirrors" in new:
+        state["alt_mirrors"] = True
+    if "include_obsolete" in new:
+        state["alt_obsolete"] = True
+
+
+def _show_suggestions(result, key: str, apply: bool):
+    """What to change when nothing was found, with a button where the
+    controls are on the same tab."""
+    if not result.suggestions:
+        return
+    st.markdown("**To find some, change one of these**"
+                + ("" if apply else " on the *Find Alternatives* tab"))
+    for s in result.suggestions:
+        if not apply:
+            st.markdown(f"- {s.text}")
+            continue
+        text, button = st.columns([5, 1], vertical_alignment="center")
+        text.markdown(s.text + ".")
+        name = f"{s.kind}_{s.goal}" if s.goal else s.kind
+        button.button("Apply", key=f"alt_relax_{key}_{name}", on_click=_apply,
+                      args=(s,), help=s.change)
+
+
+def show(ctx, result, key: str, apply: bool = False):
+    """The answer for one material: used here and on Glass Detail. apply:
+    this tab's controls are on the page, so a suggestion can set them."""
     o = result.original
     if o:
         st.caption(
@@ -39,6 +73,7 @@ def show(ctx, result, key: str):
     if n_mirror:
         st.caption(f"{n_mirror} more inside the limits known only from "
                    "third-party mirrors of unknown date are not listed.")
+    _show_suggestions(result, key, apply)
     if result.table.empty:
         return
     t = result.table.rename(columns={"score": "closeness"})
@@ -115,11 +150,13 @@ def render(ctx):
     amounts = {}
     for col, name in zip(st.columns(max(4, len(goals))), goals):
         g = GOALS[name]
+        # Its default goes through the state, which _apply also sets.
+        st.session_state.setdefault(f"alt_by_{name}", g.step)
         amounts[name] = col.number_input(
-            f"{g.short} by at least", g.step / 100, 1000.0, g.step,
-            g.step, format=f"%.{max(g.decimals, 1)}f", key=f"alt_by_{name}",
+            f"{g.short} by at least", g.step / 100, 1000.0,
+            step=g.step, format=f"%.{max(g.decimals, 1)}f", key=f"alt_by_{name}",
             help=f"The least improvement that counts, in {g.unit}.")
-    c1, c2, c3, c4 = st.columns(4)
+    c1, c2 = st.columns(2)
     tol_n = c1.number_input("Index limit ±", 0.0001, 5.0, None, 0.001,
                             format="%.4f", key="alt_tol_n", placeholder="automatic",
                             help="Automatic: 0.01, or 0.05 past 2.5 µm.")
@@ -127,15 +164,18 @@ def render(ctx):
                             placeholder="automatic",
                             help="Automatic: 3 for V_d, 5 % of V in other bands, "
                                  "25 % past 2.5 µm.")
+    c3, c4, c5 = st.columns(3)
     same_maker = c3.checkbox("Same maker too", True, key="alt_same_maker")
     mirrors = c4.checkbox("Mirrors too", ctx.include_mirrors,
                           key="alt_mirrors",
                           help="Materials known only from a third-party mirror of "
                                "unknown date.")
+    obsolete = c5.checkbox("Obsolete too", False, key="alt_obsolete",
+                           help="Materials that are no longer made.")
     band = ("auto" if where == AUTO else None if where == _VISIBLE
             else PRESETS[where])
     result = ctx._alternatives(ctx._data_key(), gid, band, tol_n, tol_v,
                                same_maker, mirrors,
                                float(ctx.sample_thickness_mm),
-                               tuple(amounts.items()))
-    show(ctx, result, "tab")
+                               tuple(amounts.items()), obsolete)
+    show(ctx, result, "tab", apply=True)
