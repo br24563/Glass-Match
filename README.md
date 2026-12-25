@@ -111,6 +111,9 @@ materials, polymers, and moldables.
   the UV, lower in CTE, dn/dT or T_g - with what each result gains, what it
   costs you elsewhere, and which are the best trade-offs
   (`glassmatch alternatives SCHOTT-N-SF6 --but lighter`).
+- **When nothing is close enough**, it says which one limit or goal to relax, to
+  what value, and which materials that adds
+  (`glassmatch alternatives RII-GE-BURNETT`).
 - **Cross-manufacturer substitution finder**: computes candidate equivalents
   from n_d, V_d, density, CTE and T_g with adjustable tolerances. Candidates are
   flagged for review and never auto-merged; curated (source-backed) pairs are

@@ -66,6 +66,24 @@ Relative cost is each maker's figure against its own reference glass, and only
 SCHOTT, OHARA and CDGM publish one: other makers' glasses are listed as
 *unknown*.
 
+**When nothing is found.** If no material is inside the limits and known to meet
+the goals, up to four changes are suggested, the smallest first. Each is one
+change that is enough by itself, with the value to set and what it adds:
+
+```text
+glassmatch alternatives CDGM-HWS9
+  to find some, change ONE of these:
+    --tol-v 41
+        Set the V limit to 41 (now 23.7, 1.7 times as wide): adds Gallium arsenide
+```
+
+In the app, *Apply* sets it for you. A suggestion can be a wider index or V limit
+(both only when neither is enough), a smaller improvement, giving up one goal, or
+including materials known only from a third-party copy of unknown date or no
+longer made. Read "14 times as wide" as a warning: that is the nearest there is,
+not a close match. With a goal, limits more than three times as wide are not
+tried, except past 2.5 µm.
+
 ## 2. Two wavelength bands at once (e.g. visible and LWIR)
 
 **App:** sidebar → *Additional wavelength bands (all must be met)* → add
