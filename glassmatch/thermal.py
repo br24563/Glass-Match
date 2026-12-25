@@ -254,6 +254,42 @@ def series_index(db, glass_id: str, wavelength_nm: float, t_c: float):
 
 
 # ---------------------------------------------------------------------------
+# Transcribed crystal values (material_properties.csv)
+
+def _material_dndt(db, glass_id: str, wavelength_nm: float, t1: float,
+                   t2: float, basis: str):
+    """(dn/dT, note) from the crystal's transcribed values, or (None, reason).
+    A value holds at one temperature; it stands for an interval only inside
+    the CTE range (-30 ... +70 C)."""
+    from glassmatch import material_properties as mp
+    rows = mp.material_rows(db, glass_id, mp.DNDT)
+    if not rows:
+        return None, None
+    lo, hi = mp.CTE_RANGE_C
+    if not (lo <= min(t1, t2) and max(t1, t2) <= hi):
+        return None, f"transcribed dn/dT is only used inside {lo:g} ... {hi:g} C"
+    wl = wavelength_nm / 1000.0
+    v, r, how = mp.point_value(rows, wl)
+    if v is None:
+        return None, how
+    note = (f"transcribed dn/dT ({r['source_id']}, confirmed by "
+            f"{r['confirmed_by']}), {how}; point value at {r['temperature']}, "
+            f"not a mean over {min(t1, t2):g} ... {max(t1, t2):g} C")
+    if r["basis"] != basis:
+        n, _ = db.n_at(glass_id, wavelength_nm)
+        if n is None:
+            return None, (f"the value is {r['basis']} and there is no index at "
+                          f"{wavelength_nm:g} nm to convert it")
+        if basis == "relative":
+            v = relative_dndt(v, n, wl, t1, t2)
+        else:
+            a1, a2 = air_index(wl, t1, P0), air_index(wl, t2, P0)
+            v = ((n + v * 1e-6 * (t2 - t1)) * a2 - n * a1) / (t2 - t1) * 1e6
+        note += f"; calculated: converted to {basis} with the air model"
+    return float(v), note
+
+
+# ---------------------------------------------------------------------------
 # Public API
 
 def index_at(db, glass_id: str, wavelength_nm: float, t_c: float,
@@ -352,7 +388,13 @@ def dn_dt(db, glass_id: str, wavelength_nm: float, t1_c: float, t2_c: float,
         a, why_a = series_index(db, gid, float(wavelength_nm), t1)
         b, why_b = series_index(db, gid, float(wavelength_nm), t2)
         if a is None or b is None:
+            v, note = _material_dndt(db, gid, float(wavelength_nm), t1, t2, basis)
+            if v is not None:
+                out["dn_dt"], out["method"] = v, note
+                return out
             out["reason"] = why_a if a is None else why_b
+            if note:
+                out["reason"] = _join(out["reason"], note)
             return out
         out["dn_dt"] = (b - a) / (t2 - t1) * 1e6
         out["method"] = ("measured temperature series (piecewise linear in T); "
@@ -387,8 +429,14 @@ def dn_dt(db, glass_id: str, wavelength_nm: float, t1_c: float, t2_c: float,
         else:
             note = _join(note, note2)
     if d is None:
+        v, note3 = _material_dndt(db, gid, float(wavelength_nm), t1, t2, basis)
+        if v is not None:
+            out["dn_dt"], out["method"] = v, note3
+            return out
         out["reason"] = (f"TD model: {why_not_td}; measured: {note}"
                          if why_not_td else note)
+        if note3:
+            out["reason"] = _join(out["reason"], note3)
         return out
     out["dn_dt"] = d / (t2 - t1) * 1e6
     out["method"] = note

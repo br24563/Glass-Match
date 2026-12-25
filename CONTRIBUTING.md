@@ -182,3 +182,7 @@ have, and we will trace it back to its source.
 
 Be precise, be fair, and assume the other person was trying to help. Disagreements
 about data get settled by pointing at the source document, not by seniority.
+
+## Crystal dn/dT and disagreement
+
+**dn/dT and disputed values.** A dn/dT row states wavelength, temperature and basis ("not stated" if the source gives none) and is used only when all three are stated, with the temperature inside -30 ... +70 C: at that wavelength, or linearly between two wavelengths of one source, never outside them or across a disputed one. Two sources agree on dn/dT within 5 % or 0.5e-6/K, whichever is larger, with the same sign (0.5e-6/K is the model-versus-measurement tolerance already used in `thermal.py`; 5 % matches CTE and hardness). Where good sources differ by more than the tolerance, the row carries both values with `disputed` = yes, is shown in Glass Detail and `info`, and is never scored or filtered on. Transcribed values from published papers carry the same data type as datasheet values; the source names the paper.

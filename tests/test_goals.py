@@ -8,7 +8,7 @@ from glassmatch import band
 from glassmatch import goals as gm_goals
 from glassmatch.alternatives import find_alternatives
 from glassmatch.cli import main as cli
-from glassmatch.database import load_default_database
+from glassmatch.database import GlassDatabase, load_default_database
 
 
 @pytest.fixture(scope="module")
@@ -91,7 +91,17 @@ def test_no_data_for_a_goal_is_unknown_and_listed_after(db):
     assert states[0] and states == sorted(states, reverse=True)
 
 
-def test_a_list_of_only_unknowns_is_still_a_list(db):
+def test_a_list_of_only_unknowns_is_still_a_list():
+    # The one candidate here is caesium iodide, which has a density since the
+    # crystal datasheet values arrived: take it away again, so that the only
+    # hit is an unknown.
+    db = GlassDatabase.load(use_cache=False)   # changed below: keep it off disk
+    csi = (db.properties["glass_id"].str.startswith("RII-CSI")
+           & (db.properties["property"] == "density"))
+    assert csi.any()
+    db.properties = db.properties[~csi].reset_index(drop=True)
+    for cached in ("_prop_idx", "_prop_cols"):
+        db.__dict__.pop(cached, None)
     r = find_alternatives(db, "SCHOTT-N-SF6", limits={"n": 0.03, "v": 8.0},
                           goals={"lighter": 0.5})
     assert len(r.table) and set(r.table["goals"]) == {"unknown: density"}

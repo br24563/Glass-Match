@@ -420,6 +420,10 @@ A silicon singlet at 3-5 µm now gets a thermal focus shift (20 → 40 °C,
 aluminium mount), with a note that the CTE is a datasheet point value.
 *Pinned by* `tests/test_material_properties.py`.
 
+### dn/dT and disputed values
+
+**dn/dT and disputed values.** A dn/dT row states wavelength, temperature and basis ("not stated" if the source gives none) and is used only when all three are stated, with the temperature inside -30 ... +70 C: at that wavelength, or linearly between two wavelengths of one source, never outside them or across a disputed one. Two sources agree on dn/dT within 5 % or 0.5e-6/K, whichever is larger, with the same sign (0.5e-6/K is the model-versus-measurement tolerance already used in `thermal.py`; 5 % matches CTE and hardness). Where good sources differ by more than the tolerance, the row carries both values with `disputed` = yes, is shown in Glass Detail and `info`, and is never scored or filtered on. Transcribed values from published papers carry the same data type as datasheet values; the source names the paper.
+
 ## 13. Melt data
 
 Model: n_melt(λ) = n_cat(λ) + a + b (n_cat(λ) − n_cat(d)) - an index

@@ -122,6 +122,10 @@ def cmd_info(args) -> int:
                 # A hand-transcribed value: its conditions and the second
                 # datasheet that confirms it are part of the answer.
                 print(f"      {r['notes']}")
+    from glassmatch.material_properties import describe
+    for headline, detail in describe(db, gid):
+        print(f"  {headline}")
+        print(f"      {detail}")
     return 0
 
 

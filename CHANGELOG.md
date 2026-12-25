@@ -6,6 +6,11 @@ the patch version, schema/format changes bump the minor version.
 
 ## [Unreleased]
 
+### Crystal properties and dn/dT
+- Density, CTE and Knoop hardness for more cubic crystals: of 230 current crystal entries, density now on 79 (was 45), CTE on 77 (was 39), Knoop on 23 (was 15).
+- Transcribed dn/dT for BaF2, SrF2, CaF2, Ge, Si, NaCl, KBr, KCl and LiF, each with wavelength, temperature and basis. `thermal.dn_dt` uses it at a stated wavelength or between two of one source.
+- Values on which good sources disagree are shown as disputed and never used.
+
 ### Added
 - **Find alternatives to any material** (`glassmatch/alternatives.py`,
   `glassmatch alternatives GLASS`, app: *Find Alternatives* tab):
