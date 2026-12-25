@@ -23,6 +23,9 @@ catalog are close to each other.)
   added below, with `within_limits` False: IR materials are few and far apart
   in index, and "nothing is close to germanium" is worth less than what comes
   nearest.
+* With NONE inside the limits, `suggestions` says which one limit, goal or
+  source of data to change, to what value, and what that adds
+  (glassmatch.relax).
 
 * With goals ("like this, but lighter": glassmatch.goals) only materials that
   improve on every property asked for are listed, then those where one is
@@ -41,6 +44,7 @@ import pandas as pd
 
 from glassmatch import band as gm_band
 from glassmatch import goals as gm_goals
+from glassmatch import relax as gm_relax
 
 # property -> (label, weight). The limits depend on the band (default_limits).
 PROPERTIES: dict[str, tuple[str, float]] = {
@@ -86,6 +90,7 @@ class Alternatives:
     reason: str = ""
     hidden: dict = field(default_factory=dict)
     goals: dict = field(default_factory=dict)       # goal -> least improvement
+    suggestions: list = field(default_factory=list)     # relax.Suggestion
 
     @property
     def band_label(self) -> str:
@@ -293,13 +298,16 @@ def find_alternatives(db, glass_id: str, band="auto", limits: dict | None = None
     away = np.maximum((index["n"] - base["n"]).abs() / max(lim["n"], 1e-12),
                       (index["v"] - base["v"]).abs() / max(lim["v"], 1e-12))
     far = np.inf if triad and triad[1] >= IR_FROM_NM else OUTSIDE_FACTOR + 1e-9
-    pool = away.notna() & (away <= far) & usable & (keys != keys[gid])
+    could = away.notna() & usable & (keys != keys[gid])
     if not same_maker:
-        pool &= summary["manufacturer_id"] != summary.loc[gid, "manufacturer_id"]
+        could &= summary["manufacturer_id"] != summary.loc[gid, "manufacturer_id"]
+    pool = could & (away <= far)
+    left_out = {}
     for name, drop, on in (
             ("obsolete", summary["status"] == "obsolete", not include_obsolete),
             ("mirror", summary["data_tier"] == "unverified_mirror",
              not include_mirrors)):
+        left_out[name] = drop & on
         if on:
             result.hidden[name] = int((pool & drop & (away <= 1 + 1e-9)).sum())
             pool &= ~drop
@@ -308,23 +316,51 @@ def find_alternatives(db, glass_id: str, band="auto", limits: dict | None = None
     pages = _siblings(db, keys.to_dict(), usable)
 
     @cache
-    def values(g) -> dict:
-        s = summary.loc[g]
-        t, t_basis = _transmission(
-            db, g, lo_um, hi_um, thickness_mm,
-            [p for p in pages.get(keys[g], []) if p != g])
-        if triad is None:
-            dndt = s.get("dn_dt")
-        else:
+    def transmits(g) -> tuple:
+        return _transmission(db, g, lo_um, hi_um, thickness_mm,
+                             [p for p in pages.get(keys[g], []) if p != g])
+
+    @cache
+    def figure(g, metric) -> float:
+        """One value, so that a goal costs no more than its own property."""
+        if metric == "transmission":
+            return _number(transmits(g)[0])
+        if metric == "uv_edge":
+            return _uv_edge(db, g, thickness_mm)
+        if metric == "dn_dt" and triad is not None:
             from glassmatch.thermal import dn_dt
-            dndt = dn_dt(db, g, triad[1], 20.0, 40.0, absolute=True)["dn_dt"]
+            return _number(dn_dt(db, g, triad[1], 20.0, 40.0, absolute=True)["dn_dt"])
+        return (_number(summary.at[g, metric]) if metric in summary.columns
+                else float("nan"))
+
+    @cache
+    def values(g) -> dict:
         return {**{k: _number(index.at[g, k]) for k in ("n", "v", "p")},
-                **{k: _number(s.get(k)) for k in ("density", "cte", "tg")},
-                "dn_dt": _number(dndt), "transmission": _number(t),
-                "relative_cost": _number(s.get("relative_cost")),
-                "uv_edge": (_uv_edge(db, g, thickness_mm) if goals
-                            else float("nan")),
-                "n_basis": index.at[g, "n_basis"], "transmission_basis": t_basis}
+                **{k: figure(g, k) for k in ("density", "cte", "tg", "dn_dt",
+                                             "transmission", "relative_cost")},
+                "uv_edge": figure(g, "uv_edge") if goals else float("nan"),
+                "n_basis": index.at[g, "n_basis"],
+                "transmission_basis": transmits(g)[1]}
+
+    def suggest() -> list:
+        """What to change. With goals, no further out than the list itself
+        looks: each material beyond would have to be measured first."""
+        rows = could & (away <= far) if goals else could
+        at = summary.index[rows]
+        near = pd.DataFrame({
+            "material": keys[at],
+            "dn": (index["n"] - base["n"]).abs()[at],
+            "dv": (index["v"] - base["v"]).abs()[at],
+            **{k: left_out[k][at] for k in left_out}}, index=at)
+
+        def name(g) -> str:
+            return (keys[g].removeprefix("RII:") if keys[g] != g else
+                    f"{summary.at[g, 'glass']} ({summary.at[g, 'manufacturer_id']})")
+        return gm_relax.suggest(
+            near, lim, dict(limits or {}), goals,
+            lambda g, n: gm_goals.gain(n, a[gm_goals.GOALS[n].metric],
+                                       figure(g, gm_goals.GOALS[n].metric)),
+            name)
 
     from glassmatch.supply import supply_text
     identity = ("glass_id", "glass", "manufacturer", "manufacturer_id",
@@ -339,8 +375,12 @@ def find_alternatives(db, glass_id: str, band="auto", limits: dict | None = None
         if lacking:
             result.reason = (f"{gid} has no value for {', '.join(lacking)}, so "
                              "nothing can be shown to improve on it")
+            result.suggestions = suggest()
+            if not result.suggestions:
+                result.reason += f"; {gm_relax.NOTHING_HELPS}"
             return result
-        states = {g: gm_goals.state(goals, a, values(g))
+        asked = [gm_goals.GOALS[n].metric for n in goals]
+        states = {g: gm_goals.state(goals, a, {m: figure(g, m) for m in asked})
                   for g in summary.index[pool]}
         better = pd.Series({g: st is not None for g, st in states.items()},
                            dtype=bool).reindex(summary.index, fill_value=False)
@@ -349,18 +389,28 @@ def find_alternatives(db, glass_id: str, band="auto", limits: dict | None = None
     ids = list(summary.index[inside])
     # Only what is known to meet the goals makes a list long enough.
     materials = {keys[g] for g in ids if states.get(g, "met") == "met"}
+    none_inside = not materials
     for g in away[pool & ~inside].sort_values(kind="stable").index:
         if len(materials) >= MIN_SHOWN:
             break
         if keys[g] not in materials and states.get(g, "met") == "met":
             materials.add(keys[g])
             ids.append(g)
-    if not inside.any():
-        result.reason = ("nothing " + ("that meets the goals " if goals else "")
-                         + "is inside the index and dispersion limits"
-                         + ("; the nearest outside them are shown" if ids else
-                            "; try wider index or V limits, or a smaller "
-                            "improvement" if goals else ""))
+    if none_inside:
+        result.suggestions = suggest()
+        result.reason = (
+            "nothing inside the index and dispersion limits is known to meet "
+            "the goals" if inside.any() else
+            "nothing " + ("that meets the goals " if goals else "")
+            + "is inside the index and dispersion limits")
+        if len(ids) > inside.sum():
+            result.reason += "; the nearest outside them are shown"
+        elif goals:
+            result.reason += ", nor inside " + (
+                "any wider ones" if np.isinf(far)
+                else f"limits {OUTSIDE_FACTOR:g} times wider")
+        if not result.suggestions:
+            result.reason += f"; {gm_relax.NOTHING_HELPS}"
 
     listed = {}
     eq = db.equivalents_for(gid)

@@ -44,6 +44,16 @@ the patch version, schema/format changes bump the minor version.
     met or failed. Only SCHOTT, OHARA and CDGM publish a relative cost, each
     against its own reference glass; the output says so.
 
+- **What to relax when Find Alternatives finds nothing** (`glassmatch/relax.py`,
+  command line and app). When no material is inside the limits and known to
+  meet the goals, up to four single changes are suggested, the smallest
+  first, each with the value to set and the materials it adds: a wider index
+  or V limit (both only when neither is enough), a smaller least improvement,
+  one goal fewer, mirror-only or obsolete materials. Searching again with
+  that value gives what was promised. The command line prints the option to
+  type; the app has an *Apply* button, and a new *Obsolete too* box. If no
+  single change helps, that is said. The CSV is unchanged.
+
 - **How well Find Alternatives recovers the makers' stated equivalents**
   (`scripts/evaluate_cross_references.py`, `glassmatch/crossref_eval.py`,
   `docs/VALIDATION.md` section 14). All 365 stated pairs, searched both ways:
