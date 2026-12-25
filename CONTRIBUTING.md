@@ -17,13 +17,28 @@ you are unsure whether a number is manufacturer-reported or derived, say so in t
 notes and label it `data_type=calculated` — guessing is worse than a gap.
 
 Values typed in by hand are accepted in one place only,
-`data/normalized/material_properties.csv` (crystal bulk properties that no
-catalog file gives), and only when **two independent datasheets** state the
+`data/normalized/material_properties.csv` (crystal bulk properties and dn/dT
+that no catalog file gives), and only when **two independent sources** (a
+maker's datasheet, a government report or an openly readable paper) state the
 same value: put the first in `source_id`, the second in `confirmed_by` /
-`confirmed_value`, copy the vendor's conditions (temperature, indenter load,
-orientation) into `conditions`, and add both pages to `sources.csv` with
-their URL and access date. A CTE needs a stated temperature inside
--30 ... +70 °C, and none is given for a birefringent crystal. `pytest
+`confirmed_value`, copy the stated conditions (temperature, indenter load,
+orientation) into `conditions` or `temperature`, and add both sources to
+`sources.csv` with their URL, access date and terms. **A source whose terms
+forbid reproducing its content, or require permission, is not used**, neither
+as source nor as confirmation; Crystran, TYDEX and Coherent are such sources.
+(The TYDEX and Edmund Optics rows entered before this rule await a decision.)
+Two publications that copy one table are one source. A calculated X-ray
+density may confirm a measured one, is labelled as calculated, and never
+stands as the measured value. A CTE needs a stated temperature inside
+-30 ... +70 °C, and none is given for a birefringent crystal. A dn/dT row
+states wavelength, temperature and basis (`not stated` if the source gives
+none) and is used only when all three are stated, with the temperature inside
+that range: at that wavelength, or linearly between two wavelengths of one
+source, never outside them or across a disputed one. Sources agree within 1 %
+for density, 5 % for CTE and hardness, and for dn/dT within 5 % or 0.5e-6/K,
+whichever is larger, with the same sign. Where good sources differ by more,
+the row carries both values with `disputed` = `yes`: it is shown in Glass
+Detail and `info`, and never scored or filtered on. `pytest
 tests/test_material_properties.py` refuses a row that breaks a rule. Never
 enter a value from memory, a handbook you have not opened, or one source.
 

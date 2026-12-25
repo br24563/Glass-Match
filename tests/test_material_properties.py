@@ -6,6 +6,7 @@ import pandas as pd
 import pytest
 
 from glassmatch import material_properties as mp
+from glassmatch import thermal
 from glassmatch.database import GlassDatabase
 
 
@@ -150,3 +151,138 @@ def test_glass_detail_offers_the_measurements_a_fold_hid(db):
     assert len(out) == len(set(out))
     every = with_other_measurements(db, ["RII-SI-LI-293K"], all_temperatures=True)
     assert "RII-SI-LI-100K" in every
+
+
+# ---------------------------------------------------------------- dn/dT
+
+
+def _dndt(wl, value, confirmed=None, **kw):
+    r = _row(material="Barium fluoride", property="dn_dt", value=value,
+             unit="1e-6/K", confirmed_value=value if confirmed is None else confirmed,
+             wavelength_um=wl, temperature="20 C", basis="absolute", disputed="")
+    r.update(kw)
+    return r
+
+
+def _fluoride(rows):
+    glasses = pd.DataFrame([
+        {"glass_id": "BAF2", "manufacturer_id": "RII", "glass_name": "BaF2 (Foo)",
+         "glass_family": "Barium fluoride", "optic_axis": ""},
+        {"glass_id": "BAF2-80K", "manufacturer_id": "RII",
+         "glass_name": "BaF2 (Foo, 80 K)", "glass_family": "Barium fluoride",
+         "optic_axis": ""}])
+    props = pd.DataFrame(columns=["glass_id", "property", "value", "unit",
+                                  "reference_wavelength_nm", "data_type",
+                                  "source_id", "notes"])
+    db = GlassDatabase(glasses=glasses, properties=props)
+    mp.attach(db, pd.DataFrame(rows))
+    return db
+
+
+def test_dndt_agreement_is_5_percent_or_half_a_unit_with_the_same_sign():
+    assert mp.agrees("dn_dt", -11.0, -11.5)
+    assert not mp.agrees("dn_dt", -11.3, -12.0)
+    assert mp.agrees("dn_dt", 1.0, 1.4)            # 0.5e-6/K floor
+    assert not mp.agrees("dn_dt", 0.2, -0.2)       # opposite signs
+
+
+def test_dndt_and_dispute_rules():
+    sources = pd.DataFrame({"source_id": ["A", "B"]})
+    bad = pd.DataFrame([
+        _dndt(0.6328, -16.0, -16.1, disputed="yes"),   # marked, but they agree
+        _dndt(1.15, -16.0, -18.0),                     # disagree, not marked
+        _dndt("", -16.0),                              # no wavelength
+        _dndt(3.39, -16.0, temperature=""),            # no temperature
+        _dndt(10.6, -16.0, basis="vacuum"),            # unknown basis
+    ])
+    found = "\n".join(mp.problems(bad, sources))
+    for text in ("marked disputed but", "differ by more than", "needs a wavelength",
+                 "needs a temperature", "basis must be"):
+        assert text in found, text
+    good = pd.DataFrame([_dndt(0.6328, -16.0), _dndt(1.15, -16.2),
+                         _dndt(3.39, -16.0, -18.0, disputed="yes"),
+                         _dndt("not stated", -15.0, temperature="not stated",
+                               basis="not stated")])
+    assert mp.problems(good, sources) == []
+
+
+@pytest.mark.parametrize("conditions, ok", [
+    ("273...373 K", False), ("-100...25 C", False), ("208...473 K", False),
+    ("20...25 C", True), ("-30 to 70 C", True)])
+def test_a_cte_range_must_lie_wholly_inside(conditions, ok):
+    table = pd.DataFrame([_row(property="cte", value=18.0, confirmed_value=18.0,
+                               conditions=conditions)])
+    assert (mp.problems(table) == []) is ok
+
+
+def test_disputed_values_are_shown_and_never_used():
+    db = _fluoride([
+        _row(material="Barium fluoride", value=4.83, confirmed_value=4.99,
+             disputed="yes"),
+        _dndt(3.39, -16.0, -18.0, disputed="yes")])
+    assert db.property_value("BAF2", "density") is None
+    assert thermal.dn_dt(db, "BAF2", 3390, 20, 40)["dn_dt"] is None
+    text = "\n".join(f"{a}\n{b}" for a, b in mp.describe(db, "BAF2"))
+    assert "disputed" in text and "4.83" in text and "4.99" in text
+    assert "-16" in text and "-18" in text and "A" in text and "B" in text
+    assert mp.describe(db, "BAF2-80K") == []
+
+
+def test_dndt_is_given_at_a_stated_wavelength_or_between_two():
+    db = _fluoride([_dndt(3.0, -16.0), _dndt(5.0, -15.0)])
+    at = thermal.dn_dt(db, "BAF2", 3000, 20, 40)
+    assert at["dn_dt"] == pytest.approx(-16.0) and "20 C" in at["method"]
+    between = thermal.dn_dt(db, "BAF2", 4000, 20, 40)
+    assert between["dn_dt"] == pytest.approx(-15.5)
+    assert "interpolat" in between["method"] and "not a mean" in between["method"]
+    for wl in (2000, 6000):                       # never outside
+        assert thermal.dn_dt(db, "BAF2", wl, 20, 40)["dn_dt"] is None
+    assert thermal.dn_dt(db, "BAF2", 3000, -40, 20)["dn_dt"] is None
+    assert thermal.dn_dt(db, "BAF2-80K", 3000, 20, 40)["dn_dt"] is None
+
+
+def test_dndt_is_not_interpolated_across_a_dispute_or_between_sources():
+    db = _fluoride([_dndt(3.0, -16.0), _dndt(4.0, -12.0, -19.0, disputed="yes"),
+                    _dndt(5.0, -15.0), _dndt(8.0, -14.0, source_id="C")])
+    for wl in (3500, 4500, 6000):
+        assert thermal.dn_dt(db, "BAF2", wl, 20, 40)["dn_dt"] is None
+
+
+def test_dndt_with_unstated_conditions_is_only_shown():
+    db = _fluoride([_dndt(3.0, -16.0, basis="not stated"),
+                    _dndt(5.0, -15.0, temperature="not stated")])
+    for wl in (3000, 5000):
+        assert thermal.dn_dt(db, "BAF2", wl, 20, 40)["dn_dt"] is None
+    assert len(mp.describe(db, "BAF2")) == 2
+
+
+def test_dndt_converted_to_relative_is_labelled_calculated():
+    db = _fluoride([_dndt(3.0, -16.0)])
+    db.n_at = lambda gid, wl, *a, **k: (1.46, "catalog")
+    r = thermal.dn_dt(db, "BAF2", 3000, 20, 40, absolute=False)
+    assert r["dn_dt"] == pytest.approx(thermal.relative_dndt(-16.0, 1.46, 3.0))
+    assert "calculated" in r["method"]
+
+
+def test_summary_dndt_only_where_the_d_line_is_covered():
+    db = _fluoride([_dndt(0.4579, -15.6), _dndt(0.6328, -16.0)])
+    v = db.property_value("BAF2", "dn_dt_abs_d_20_40")
+    assert v == pytest.approx(-15.6 - 0.4 * (0.5875618 - 0.4579) / 0.1749, abs=1e-3)
+    row = db.property_provenance("BAF2", "dn_dt_abs_d_20_40")[0]
+    assert row["data_type"] == "interpolated" and "20 C" in row["notes"]
+    for rows in ([_dndt(1.15, -16.2), _dndt(3.39, -16.0)],
+                 [_dndt(0.4579, -15.6), _dndt(1.15, -16.2),
+                  _dndt(0.6328, -11.0, -13.0, disputed="yes")]):
+        assert _fluoride(rows).property_value("BAF2", "dn_dt_abs_d_20_40") is None
+
+
+def test_shipped_crystal_dndt_reaches_the_program(db, capsys):
+    """NBS TN 993 (primary) and Li (confirming), transcribed."""
+    r = thermal.dn_dt(db, "RII-BAF2-LI", 3390, 20, 40)
+    assert r["dn_dt"] == pytest.approx(-15.9)
+    assert thermal.dn_dt(db, "RII-CAF2-LI", 632.8, 20, 40)["dn_dt"] is None
+    ge = thermal.dn_dt(db, "RII-GE-BURNETT", 4000, 20, 40)
+    assert ge["dn_dt"] == pytest.approx(425, abs=1)
+    from glassmatch import cli
+    cli.main(["info", "RII-CAF2-MALITSON"])
+    assert "disputed" in capsys.readouterr().out

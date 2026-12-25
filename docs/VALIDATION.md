@@ -395,30 +395,44 @@ Open, not changed here: temperature-specific crystal pages are still separate
 materials (their temperature is now in the name); using them in n(λ, T) is
 cryogenic work for a later phase.
 
-## 12. Crystal bulk properties transcribed from datasheets
+## 12. Crystal bulk properties transcribed by hand
 
 The 232 literature pages give crystals an index and nothing else, so a
 crystal could not be filtered on density or CTE and the lens thermal model
-refused any design that used one. `material_properties.csv` adds 17 values
-for 7 materials (CaF₂, Ge, Si, ZnSe, KBr, NaCl density/CTE/Knoop where
-available; sapphire density), from TYDEX's material pages, each confirmed
-by Edmund Optics' IR materials table:
+refused any design that used one. `material_properties.csv` holds 34 density,
+CTE and Knoop values for 17 materials, and 41 dn/dT values for 9. The rule is
+in CONTRIBUTING.md. 17 of the 34 come from TYDEX's material pages confirmed
+by Edmund Optics' IR materials table; the other 17 from Korth, NBS Technical
+Note 993, NBS Circular 539 and Li's 1976 review of the alkali halides.
 
 | Check | Rule | Result |
 |---|---|---|
-| Second source | `confirmed_value` within 1 % (density) / 5 % (CTE, Knoop) | all 17 rows; largest CaF₂ CTE 18.5 vs 18.85 (1.9 %) |
-| Rejected for disagreement | the two sources differ | ZnS density (4.09 vs 5.27), sapphire Knoop (2000 vs 2200), ZnS CTE |
-| Rejected as single-source | only one datasheet found | BaF₂, KCl, GaAs, MgF₂ (all properties) |
+| Second source | `confirmed_value` within 1 % (density) / 5 % (CTE, Knoop) | 32 rows agree |
+| Disputed | the two sources differ | LiF density (2.63905 vs 2.601) and CTE (33.2 vs 37): shown, never used |
+| Not independent | one publication rests on the other | NBS drew its expansion table through its own data and handbook values, so a handbook quotation does not confirm it; Korth and the 1976 review print identical Knoop figures |
+| Calculated | X-ray density from the lattice constant | confirms a measured density in 7 rows; never the value itself |
+| Single source or none | only one permitted source | density and CTE of GaAs, CdTe, spinel, yttria, diamond, GaP, InP and YAG; CTE of MgO, AgBr and CsBr; no new Knoop |
 | Rejected by scope | CTE given as a 20-1000 °C mean; family mixes two materials | fused silica / crystal quartz (one `glass_family`) |
 | Rejected as anisotropic | CTE differs by axis | sapphire, quartz CTE |
-| Errors seen on vendor pages | caught by the two-source rule | Si Young's modulus "1.89e10 Pa"; ZnS density = ZnSe's |
 
-Attached to 45 pages: bulk, not film, measured at 15-30 °C or at an
+Attached to 72 pages: bulk, not film, measured at 15-30 °C or at an
 unstated temperature; a CTE never to a single o- or e-ray page. A
 literature page that already has a value from any other source keeps it.
 A silicon singlet at 3-5 µm now gets a thermal focus shift (20 → 40 °C,
 aluminium mount), with a note that the CTE is a datasheet point value.
 *Pinned by* `tests/test_material_properties.py`.
+
+### dn/dT and disputed values
+
+41 rows: BaF2, SrF2, CaF2, NaCl, KBr, KCl and LiF from NBS Technical Note 993
+against Li's reviews, Si and Ge from NASA's CHARMS measurements against Li.
+21 are disputed. The tolerance (5 % or 0.5e-6/K) takes the absolute floor from
+the model-versus-measurement check in `thermal.py`, because dn/dT passes
+through zero. TN 993 is recorded as absolute because it states that the
+measurement was made in helium at a few mm Hg. Li's Si and Ge tables do not
+state air or vacuum, so they confirm only where both readings agree. A second
+reading of all 41 against the sources found one wrong confirming value (LiF
+at 3.39 µm), corrected.
 
 ## 13. Melt data
 
@@ -474,9 +488,9 @@ The figures compare settings with each other; they are not an accuracy.
 
 | Searches | Pairs | Listed | Inside limits | Top 1 | Top 3 | Top 5 | Top 10 | Median rank |
 |---|---|---|---|---|---|---|---|---|
-| All, as stated | 365 | 360 (98.6%) | 360 (98.6%) | 73 (20.0%) | 211 (57.8%) | 287 (78.6%) | 345 (94.5%) | 3 |
+| All, as stated | 365 | 360 (98.6%) | 360 (98.6%) | 73 (20.0%) | 211 (57.8%) | 288 (78.9%) | 345 (94.5%) | 3 |
 | All, reverse | 365 | 364 (99.7%) | 364 (99.7%) | 77 (21.1%) | 228 (62.5%) | 294 (80.5%) | 354 (97.0%) | 3 |
-| Findable, as stated | 361 | 360 (99.7%) | 360 (99.7%) | 73 (20.2%) | 211 (58.4%) | 287 (79.5%) | 345 (95.6%) | 3 |
+| Findable, as stated | 361 | 360 (99.7%) | 360 (99.7%) | 73 (20.2%) | 211 (58.4%) | 288 (79.8%) | 345 (95.6%) | 3 |
 | Findable, reverse | 365 | 364 (99.7%) | 364 (99.7%) | 77 (21.1%) | 228 (62.5%) | 294 (80.5%) | 354 (97.0%) | 3 |
 
 **Rank among the listed glasses of the partner's own maker**

@@ -1,6 +1,7 @@
 """Glass Detail tab - moved verbatim from app.py; shared state arrives in ctx."""
 from __future__ import annotations
 
+from glassmatch import material_properties
 from glassmatch.database import PROPERTY_LABELS
 from glassmatch.database import PROPERTY_UNITS
 from glassmatch.equivalency import curated_equivalents
@@ -86,6 +87,9 @@ def render(ctx):
             st.markdown(f"**{label}**: `{r['value']}` {unit} - *{r['data_type']}*")
             st.caption(f"Source: {r['source_name']} ({r['source_id']}) | "
                        f"license: {r['license']} | {r['notes']} {r['source_url']}")
+    for headline, detail in material_properties.describe(db, gid):
+        st.markdown(f"**{headline}**")
+        st.caption(detail)
     coef = db.sellmeier_for(gid)
     n_ref_wl = st.number_input("Reference wavelength for n (nm)", 100.0, 20000.0,
                                587.6, 1.0, key=f"nref_{gid}")

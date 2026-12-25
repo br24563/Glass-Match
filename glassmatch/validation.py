@@ -2,6 +2,10 @@
 from __future__ import annotations
 import pandas as pd
 
+# Linear thermal expansion in 1e-6/K. Glasses stay below 30, but halide
+# crystals reach about 50 and polymers go higher. Shared with the importer.
+CTE_RANGE = (0.0, 100.0)
+
 RULES = {
     "refractive_index_nd": (1.3, 2.5),
     "abbe_number_vd": (10.0, 120.0),
@@ -10,8 +14,8 @@ RULES = {
     # gate lives in DENSITY_RANGES_BY_CLASS and is applied by the importer,
     # which knows material_class; the validator only catches impossible values.
     "density": (0.8, 9.0),
-    "cte": (0.0, 30.0),
-    "cte_20_300": (0.0, 30.0),
+    "cte": CTE_RANGE,
+    "cte_20_300": CTE_RANGE,
     "transmission": (0.0, 100.0),
     "wl_min_um": (0.05, 50.0),
     "wl_max_um": (0.05, 50.0),

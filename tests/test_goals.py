@@ -91,7 +91,8 @@ def test_no_data_for_a_goal_is_unknown_and_listed_after(db):
     assert states[0] and states == sorted(states, reverse=True)
 
 
-def test_a_list_of_only_unknowns_is_still_a_list(db):
+def test_a_list_of_only_unknowns_is_still_a_list(db_without_csi_density):
+    db = db_without_csi_density
     r = find_alternatives(db, "SCHOTT-N-SF6", limits={"n": 0.03, "v": 8.0},
                           goals={"lighter": 0.5})
     assert len(r.table) and set(r.table["goals"]) == {"unknown: density"}
