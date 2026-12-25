@@ -7,6 +7,7 @@ the patch version, schema/format changes bump the minor version.
 ## [Unreleased]
 
 ### Crystal properties and dn/dT
+- Absorption coefficients measured at one laser line are recorded as points with their sample (CVD ZnSe and CVD ZnS at 10.6 µm, both disputed) and shown in Glass Detail and `info`; they never stand for a band. No new LWIR transmission value: docs/VALIDATION.md section 11 lists what was searched.
 - Density and CTE for more cubic crystals: of 230 current crystal entries, density now on 72 (was 45) and CTE on 59 (was 39). Sources whose terms forbid reproduction are not used.
 - Transcribed dn/dT for BaF2, SrF2, CaF2, Ge, Si, NaCl, KBr, KCl and LiF, each with wavelength, temperature and basis. `thermal.dn_dt` uses it at a stated wavelength or between two of one source.
 - Values on which good sources disagree are shown as disputed and never used.
