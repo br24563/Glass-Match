@@ -72,6 +72,13 @@ def test_a_lens_file_gives_its_glasses(db, name):
     assert sorted(f.glass_id for f in got.found) == want and not got.problems
 
 
+@pytest.mark.parametrize("name", ["list.txt", "list.csv", "lens.zmx"])
+def test_a_utf16_file_that_is_cut_short_is_refused_with_a_reason(name):
+    whole = "N-BK7\nN-SF6".encode("utf-16")
+    with pytest.raises(ml.ListError, match=name):
+        ml.read_file(name, whole[:-1])
+
+
 def test_a_lens_file_with_a_mirror_or_an_unknown_glass_still_gives_the_rest(db):
     zmx = ("GCAT SCHOTT\nSURF 0\nSURF 1\nGLAS BK7 0 0\nSURF 2\nGLAS MIRROR 0 0\n"
            "SURF 3\nGLAS N-NOSUCH1 0 0\nSURF 4\nGLAS ___BLANK 1 0 1.5 60\nSURF 5\n")

@@ -732,6 +732,80 @@ are compared by scoring one wide search again, and the script stops if that
 does not reproduce the search at the defaults. The text around the tables is
 not regenerated. *Pinned by* `tests/test_crossref_eval.py`.
 
+## 15. Durability and supply: what is compared
+
+The goals `acid-resistant`, `alkali-resistant`, `climate-resistant`,
+`stain-resistant` and `easier-supply` compare grades, not measurements. Two
+glasses are compared only on a scale both are graded on. The one table of which
+maker's property comes from which test, with the evidence for each, is `USES` in
+`glassmatch/durability.py`; whatever is not in it is unknown.
+
+| goal | test | current glasses with a class |
+|---|---|---|
+| acid | SR, ISO 8424 | 340: OHARA 184, SCHOTT 156 |
+| acid | powder, JOGIS 06 | 794: HOYA 239, SUMITA 207, OHARA 161, HIKARI 155, SCHOTT 32 |
+| acid | powder, GB/T 17129 | 314: CDGM |
+| acid | HIKARI's surface test AR(S) | 155: HIKARI |
+| alkali | PR (detergent), ISO 9689 | 490: OHARA 181, HIKARI 155, SCHOTT 154 |
+| alkali | AR, ISO 10629 | 156: SCHOTT |
+| climate/water | CR, ISO/WD 13384 | 150: SCHOTT |
+| climate/water | CDGM's CR | 288: CDGM |
+| climate/water | OHARA's surface test W(S) | 181: OHARA |
+| climate/water | surface, JOGIS 07 | 359: SUMITA 204, HIKARI 155 |
+| climate/water | powder in water, JOGIS 06 | 588: HOYA 239, OHARA 161, HIKARI 155, SCHOTT 33 |
+| climate/water | powder in water, GB/T 17129 | 314: CDGM |
+| stain | SCHOTT's FR | 156: SCHOTT |
+| stain | HOYA's T_blue | 224: HOYA |
+
+Of 1,757 current materials (1,267 from a maker's own catalog), 1,257 have an
+acid class that can be compared with another glass's, 1,246 a climate or water
+class, 492 an alkali class and 380 a stain class.
+
+**The property name does not give the test.** Each column was matched to a test
+by comparing the stored values with the maker's own named column. HOYA's `.agf`
+"climate" field is its powder water class DW in all 238 glasses, not its climate
+class; SUMITA's is its surface class in all 121 of its data book; OHARA's is the
+better end of W(S) in all 95; SCHOTT's five fields are CR, FR, SR, AR and PR.
+
+**The makers' descriptions** (read 2026-12-25):
+[SCHOTT TIE-30](https://media.schott.com/api/public/content/58dbffc483684606911cbe9c34eab9c5)
+and the Description sheet of its workbook;
+[OHARA](https://oharacorp.com/optical-glass/chemical-properties/);
+[HIKARI](https://www.nikon.com/business/components/lineup/materials/optical-glass/assets/pdf/hikari_catalog2023.pdf)
+sections 4.1-4.5;
+[SUMITA](https://www.sumita-opt.co.jp/download_files/ja/data/glassdatabook_ver14.01.00.pdf)
+sections 5.1-5.3; CDGM202609.pdf sections 3.3-3.5; and HOYA's catalog, sections
+3.1-3.2, in [a university's copy](https://wp.optics.arizona.edu/optomech/wp-content/uploads/sites/53/2016/10/Hoya-OpticalGlass.pdf),
+as HOYA's site could not be reached.
+
+What was decided, the cautious way each time:
+
+* OHARA and SUMITA describe the JOGIS 06 powder tests without giving the number;
+  HOYA and SCHOTT name JOGIS without it. The procedures and limits OHARA, SUMITA
+  and HOYA print are those HIKARI prints for JOGIS 06-1999, so they are taken as
+  one test. HOYA's copy states a sieve of 420-590 µm, the others 425-600 µm.
+* CDGM's powder tests are not joined to them: it cites GB/T 17129, and its water
+  class 1 ends at 0.04 %, not 0.05 %.
+* CDGM's CR is not joined to SCHOTT's. The cycle, the duration and the limits
+  read alike, but CDGM gives 90 % humidity where SCHOTT has saturated vapour, and
+  names no standard.
+* In ISO 8424 class 51 follows 5. The second digit of the ISO tests (.0 to .4,
+  the look of the surface) decides within a class and counts as less than one.
+  HIKARI prints none for ISO 9689: unknown, not .0.
+* Two tests in common: better in one and a class worse in the other is not an
+  improvement. OHARA gives 37 glasses a range of W(S): better only when all of
+  the range is.
+* Mirrors of unknown date (ARCHER, RPO, LIGHTPATH and older CDGM and HOYA files)
+  and the 2019 NIKON file do not say which test their classes come from.
+
+**Supply.** *Still made* against *no longer made* is comparable at all makers.
+Finer statements are compared within one maker: melt frequency at CDGM (306
+current glasses) and HIKARI (155); preferred against on request at SCHOTT (158)
+and OHARA (151). Two glasses that are both still made are otherwise unknown to
+each other, not equal. Price, "special" and "standard" are not used.
+
+*Pinned by* `tests/test_durability_supply.py`.
+
 ## Not validated
 
 * LZOS, Corning and the IR / polymer makers come from a third-party mirror
@@ -746,4 +820,4 @@ not regenerated. *Pinned by* `tests/test_crossref_eval.py`.
   and not for a particular vendor's grade, or orientation where none is stated.
 * Abrasion, grindability and chemical-resistance classes are each maker's own
   scale; GlassMatch shows them per glass and does not compare them across
-  makers.
+  makers, except resistance classes from one and the same test (§15).

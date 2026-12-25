@@ -14,11 +14,18 @@ it gains and what it pays:
 
 A property either material has no value for is unknown: never counted as met,
 never as failed.
+
+Durability and supply are grades on scales, not numbers (glassmatch.grades):
+two materials are compared only on the scales they share, and are unknown to
+each other without one. They are among the trade-offs only when one of them is
+asked for.
 """
 from __future__ import annotations
 
 import math
 from dataclasses import dataclass
+
+from glassmatch import durability, grades, supply
 
 
 @dataclass(frozen=True)
@@ -31,6 +38,7 @@ class Goal:
     unit: str = ""
     decimals: int = 1
     trade_off: bool = True  # is the opposite direction a drawback?
+    graded: bool = False    # {scale: Grade} instead of a number
 
 
 GOALS: dict[str, Goal] = {
@@ -44,17 +52,34 @@ GOALS: dict[str, Goal] = {
     "low-dndt": Goal("dn_dt", "dn/dT", "|dn/dT|", "small", 0.3, "1e-6/K"),
     # A higher T_g is a drawback only to someone moulding the glass.
     "low-tg": Goal("tg", "T_g", "T_g", "low", 10.0, "°C", 0, trade_off=False),
+    **{f"{attack}-resistant": Goal(attack, label, label, "low", 1.0, "class", 0,
+                                   graded=True)
+       for attack, label in durability.ATTACKS.items()},
+    "easier-supply": Goal("supply", "supply", "supply", "low", 1.0, "step", 0,
+                          graded=True),
 }
+GRADED = {g.metric for g in GOALS.values() if g.graded}
 LABELS = {
     "lighter": "Lighter", "cheaper": "Cheaper",
     "clearer": "Higher transmission in the band",
     "uv": "Better UV transmission (edge at 80 % internal)",
     "low-cte": "Lower CTE", "low-dndt": "Smaller |dn/dT|",
     "low-tg": "Lower T_g (moulding)",
+    "acid-resistant": "More resistant to acid",
+    "alkali-resistant": "More resistant to alkali and detergent",
+    "climate-resistant": "More resistant to humid air and water",
+    "stain-resistant": "More resistant to staining",
+    "easier-supply": "Easier supply (as the makers state it)",
 }
 COST_NOTE = ("Relative cost is each maker's figure against its own reference "
              "glass (N-BK7, S-BSL7, H-K9L), not a price; only SCHOTT, OHARA and "
              "CDGM publish one.")
+DURABILITY_NOTE = ("A lower class resists better. Classes are compared only within "
+                   "one test, named in brackets; makers that test differently "
+                   "cannot be compared, which is said, not guessed.")
+SUPPLY_NOTE = ("Supply compares what makers state: still made or not, CDGM's and "
+               "HIKARI's own melt frequency, and SCHOTT's and OHARA's glasses made "
+               "on request. It is not availability or lead time: ask the maker.")
 
 
 def parse(goals) -> dict:
@@ -77,9 +102,48 @@ def parse(goals) -> dict:
     return out
 
 
-def gain(name: str, original: float, other: float) -> float:
+def notes(goals) -> list:
+    """What to know to read the answer to these goals."""
+    asked = {GOALS[n].metric for n in goals if GOALS[n].graded}
+    # Once one is asked for, the others are among the trade-offs.
+    return [DURABILITY_NOTE, SUPPLY_NOTE] if asked else []
+
+
+def not_compared_heading(goals) -> str:
+    """Two tests that differ are not a lack of data."""
+    return "not compared" if notes(goals) else "not compared (no data)"
+
+
+def has_value(value) -> bool:
+    return bool(value) if isinstance(value, dict) else math.isfinite(value)
+
+
+def ceiling(name: str, original) -> str:
+    """Why nothing can improve on this value, or "" when something can."""
+    if not GOALS[name].graded or not original or not grades.best(original):
+        return ""
+    if GOALS[name].metric == "supply":
+        return ("is still made, and its maker states nothing about supply that "
+                "could be better")
+    return (f"is in the best class for {GOALS[name].label} in every test it has "
+            f"({', '.join(original)})")
+
+
+def unknown_text(name: str, original, other) -> str:
+    """The property that cannot be compared, and why if that needs saying."""
+    g = GOALS[name]
+    if not g.graded:
+        return g.label
+    why = supply.why_unknown if g.metric == "supply" else durability.why_unknown
+    return f"{g.label} ({why(original, other)})"
+
+
+def gain(name: str, original, other) -> float:
     """How much better `other` is than `original`: positive for an
-    improvement, NaN when either has no value."""
+    improvement, NaN when either has no value or the two have none that can
+    be compared."""
+    if GOALS[name].graded:
+        return grades.gain(original, other)
     wants = GOALS[name].wants
     if wants == "small":
         original, other = abs(original), abs(other)
@@ -93,24 +157,46 @@ def state(goals: dict, original: dict, other: dict) -> str | None:
     for name, step in goals.items():
         g = gain(name, original[GOALS[name].metric], other[GOALS[name].metric])
         if g != g:
-            unknown.append(GOALS[name].label)
+            unknown.append(unknown_text(name, original[GOALS[name].metric],
+                                        other[GOALS[name].metric]))
         elif g < step:
             return None
     return "unknown: " + ", ".join(unknown) if unknown else "met"
 
 
-def _change(name: str, by: float) -> str:
+def _number_change(name: str, by: float) -> str:
     g = GOALS[name]
     change = by if g.wants == "high" else -by
     unit = " nm" if g.unit == "nm" else ""
     return f"{g.short} {change:+.{g.decimals}f}{unit}"
 
 
+def _shown(goals: dict) -> dict:
+    """The goals whose properties are looked at when these are asked for."""
+    some = any(GOALS[n].graded for n in goals)
+    return {n: g for n, g in GOALS.items() if some or not g.graded}
+
+
+def not_comparable(goals: dict, original: dict, other: dict) -> list:
+    """The graded properties not asked for that say nothing about each other."""
+    return [unknown_text(n, original[g.metric], other[g.metric])
+            for n, g in _shown(goals).items() if g.graded and n not in goals
+            and math.isnan(gain(n, original[g.metric], other[g.metric]))]
+
+
 def describe(goals: dict, original: dict, other: dict) -> tuple:
     """(gains, trade-offs) as text: the change in each property asked for,
     and every other one that gets worse by at least its step."""
     got, paid = [], []
-    for name, g in GOALS.items():
+
+    def _change(name, by):
+        g = GOALS[name]
+        if g.graded:
+            return f"{g.short} " + grades.change_text(original[g.metric],
+                                                      other[g.metric])
+        return _number_change(name, by)
+
+    for name, g in _shown(goals).items():
         by = gain(name, original[g.metric], other[g.metric])
         if by != by:
             continue
