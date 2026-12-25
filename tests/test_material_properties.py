@@ -120,9 +120,14 @@ def test_the_loaded_database_carries_them_with_provenance(db):
     src = db.get_source_row(r["source_id"])
     assert src["source_url"].startswith("https://") and src["access_date"]
     # Fused silica and crystal quartz share a family; neither gets values
-    # that belong to only one of them.
+    # that belong to only one of them, and a page that says neither gets none.
     sio2 = db.glasses[db.glasses["glass_family"].str.startswith("Silicon dioxide")]
-    assert all(db.property_value(g, "density") is None for g in sio2["glass_id"])
+    by_form = {}
+    for g in sio2["glass_id"]:
+        form = mp.material_of(g, "Silicon dioxide (fused silica / quartz)")
+        by_form.setdefault(form, set()).add(db.property_value(g, "density"))
+    assert by_form[None] == {None}
+    assert not (by_form["Fused silica"] & by_form["Crystalline quartz"]) - {None}
     s = db.summary_frame().set_index("glass_id")
     assert s.at["RII-GE-LI-293K", "density"] == pytest.approx(5.323)
     assert math.isnan(s.at["RII-AL2O3-MALITSON-O", "cte"])

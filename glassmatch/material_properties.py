@@ -17,13 +17,19 @@ that it stays trustworthy:
 * **Conditions travel with the value.** Each row states the temperature or
   test conditions the vendor gives. A CTE is the value at that temperature,
   not the -30/+70 C mean of a glass catalog; it is entered only when that
-  temperature lies inside -30 ... +70 C, and only for cubic (isotropic)
-  crystals.
+  temperature lies inside -30 ... +70 C.
 * **Material, not measurement.** A row belongs to a material (the
-  `glass_family` of its literature pages). It is attached to the pages
-  that describe that material as a bulk solid near room temperature: not
-  thin films, and not pages measured at a stated temperature outside
-  15-30 C (silicon at 10 K has another density and expansion).
+  `glass_family` of its literature pages; fused silica and crystalline
+  quartz, which share one, are told apart page by page). It is attached to
+  the pages that describe that material as a bulk solid near room
+  temperature: not thin films (NOT_BULK), and not pages measured at a
+  stated temperature outside 15-30 C (silicon at 10 K has another density
+  and expansion).
+* **An axis value is never the isotropic one.** In an anisotropic crystal,
+  CTE, hardness and dn/dT state an axis. CTE and hardness rows with an axis
+  are shown, never scored or filtered on. dn/dT of the ordinary (o) or
+  extraordinary (e) index is used on the page of that ray only. A source
+  that gives an average, or no axis, is recorded so and only shown.
 
 Two more rules cover dn/dT and disagreement:
 
@@ -68,7 +74,55 @@ CTE_RANGE_C = (-30.0, 70.0)
 
 COLUMNS = ["material", "property", "value", "unit", "wavelength_um",
            "temperature", "basis", "conditions", "data_type", "source_id",
-           "confirmed_by", "confirmed_value", "disputed", "notes"]
+           "confirmed_by", "confirmed_value", "disputed", "notes", "axis"]
+
+# Axes a row may state. Hardness takes the plane or direction as the source
+# words it; density has none.
+NO_AXIS = ("average", "not stated")
+CTE_AXES = ("parallel c", "perpendicular c") + NO_AXIS
+RAYS = ("o", "e")
+DNDT_AXES = RAYS + NO_AXIS
+AXIS_LABELS = {"parallel c": "parallel to c",
+               "perpendicular c": "perpendicular to c",
+               "o": "ordinary index", "e": "extraordinary index",
+               "average": "average, no axis", "not stated": "axis not stated"}
+
+SILICA_FAMILY = "Silicon dioxide (fused silica / quartz)"
+FUSED_SILICA = "Fused silica"
+QUARTZ = "Crystalline quartz"
+# Which form each silica page measured, from the page's own reference and
+# comments. A page that does not say, or is a film, is in neither.
+SILICA_PAGES = {
+    "RII-SIO2-AROSA": FUSED_SILICA,       # "Fused silica"
+    "RII-SIO2-FRANTA": FUSED_SILICA,      # "Fused silica SiO2 plate"
+    "RII-SIO2-MALITSON": FUSED_SILICA,    # "... of fused silica"
+    "RII-SIO2-POPOVA": FUSED_SILICA,      # "amorphous quartz" / silica glass
+    "RII-SIO2-GHOSH-E": QUARTZ,           # "quartz crystals"
+    "RII-SIO2-GHOSH-O": QUARTZ,
+    "RII-SIO2-RADHAKRISHNAN-E": QUARTZ,   # "birefringence ... of quartz"
+    "RII-SIO2-RADHAKRISHNAN-O": QUARTZ,
+}
+ANISOTROPIC = {"Aluminium oxide (sapphire)", "Magnesium fluoride (magnesite)",
+               "Lanthanum fluoride", "Tellurium", QUARTZ}
+
+# Pages whose reference describes a thin film, a 2-D layer or a mirror's
+# oxide skin although the name does not say so: no bulk value applies.
+NOT_BULK = {
+    "RII-AL2O3-BOIDIN", "RII-AL2O3-FRANTA", "RII-AL2O3-KISCHKAT",
+    "RII-AL2O3-QUERRY", "RII-AL2O3-RODRIGUEZDEMARCOS",
+    "RII-AL2O3-ZHUKOVSKY", "RII-GE-AMOTCHKINA", "RII-LAF3-AMOTCHKINA",
+    "RII-LAF3-RODRIGUEZ-DEMARCOS", "RII-MGF2-FRANTA",
+    "RII-MGF2-RODRIGUEZ-DEMARCOS", "RII-SI-WANG-25C", "RII-TE-CIESIELSKI",
+    "RII-TE-GUO-E", "RII-TE-GUO-O", "RII-ZNSE-AMOTCHKINA",
+}
+
+
+def material_of(glass_id: str, family: str):
+    """The material name the table's rows use for a literature page, or None
+    where the page does not say which form of silica it measured."""
+    if family == SILICA_FAMILY:
+        return SILICA_PAGES.get(str(glass_id))
+    return family
 
 
 def agrees(prop: str, a: float, b: float) -> bool:
@@ -163,6 +217,9 @@ def problems(table: pd.DataFrame, sources: pd.DataFrame | None = None) -> list:
                        f"{tol:.0%} ({a:g} vs {b:g})")
         if _text(r, "disputed") not in ("", "yes"):
             out.append(f"{tag}: disputed must be empty or 'yes'")
+        problem = _axis_problem(r)
+        if problem:
+            out.append(f"{tag}: {problem}")
         if prop == DNDT:
             wl = _text(r, "wavelength_um")
             if wl != NOT_STATED and not (_number(wl) or 0) > 0:
@@ -177,7 +234,7 @@ def problems(table: pd.DataFrame, sources: pd.DataFrame | None = None) -> list:
                 out.append(f"{tag}: a CTE needs a stated temperature inside "
                            f"{CTE_RANGE_C[0]:g} ... {CTE_RANGE_C[1]:g} C")
     keys = [(r.get("material"), r.get("property"), _text(r, "wavelength_um"),
-             _text(r, "temperature"), _text(r, "basis"))
+             _text(r, "temperature"), _text(r, "basis"), _text(r, "axis"))
             for r in table.to_dict("records")]
     seen = set()
     for i, key in zip(table.index, keys):
@@ -185,6 +242,23 @@ def problems(table: pd.DataFrame, sources: pd.DataFrame | None = None) -> list:
             out.append(f"row {i + 2}: {key[0]} has {key[1]} twice")
         seen.add(key)
     return out
+
+
+def _axis_problem(r):
+    material, prop, axis = r["material"], r["property"], _text(r, "axis")
+    if material == SILICA_FAMILY:
+        return "name fused silica or crystalline quartz, not the family"
+    if prop == "density":
+        return "density has no axis" if axis else None
+    if material in ANISOTROPIC:
+        if not axis:
+            return "needs an axis (or 'average' / 'not stated') in this crystal"
+    elif axis and prop in ("cte", DNDT):
+        return "this material is isotropic: no axis"
+    allowed = {"cte": CTE_AXES, DNDT: DNDT_AXES}.get(prop)
+    if axis and allowed and axis not in allowed:
+        return f"axis must be one of {', '.join(allowed)}"
+    return None
 
 
 def _applies(name: str) -> bool:
@@ -197,8 +271,11 @@ def _applies(name: str) -> bool:
 
 def _pages(glasses: pd.DataFrame, material: str, isotropic: bool) -> pd.DataFrame:
     """The literature pages a material's row applies to."""
-    g = glasses[glasses["manufacturer_id"].astype(str) == "RII"]
-    g = g[(g["glass_family"].astype(str) == material)
+    g = glasses[(glasses["manufacturer_id"].astype(str) == "RII")
+                & ~glasses["glass_id"].astype(str).isin(NOT_BULK)]
+    mine = [material_of(i, f) == material for i, f in
+            zip(g["glass_id"].astype(str), g["glass_family"].astype(str))]
+    g = g[pd.Series(mine, index=g.index, dtype=bool)
           & g["glass_name"].map(_applies).astype(bool)]
     if isotropic and "optic_axis" in g.columns:
         g = g[g["optic_axis"].fillna("").astype(str) == ""]
@@ -214,7 +291,7 @@ def point_value(rows: list, wavelength_um: float):
     usable, disputed = [], []
     for r in rows:
         wl = _number(r.get("wavelength_um"))
-        if wl is None:
+        if wl is None or _text(r, "axis") in NO_AXIS:
             continue
         if _disputed(r):
             disputed.append(wl)
@@ -264,10 +341,12 @@ def rows_for(glasses: pd.DataFrame, table: pd.DataFrame) -> pd.DataFrame:
         return pd.DataFrame(columns=cols)
     out, dndt = [], {}
     for r in table.to_dict("records"):
+        axis = _text(r, "axis")
         if r["property"] == DNDT:
-            dndt.setdefault(r["material"], []).append(r)
+            if axis not in NO_AXIS:
+                dndt.setdefault((r["material"], axis), []).append(r)
             continue
-        if _disputed(r):
+        if _disputed(r) or axis:     # an axis value is never the plain one
             continue
         note = "; ".join(p for p in (
             f"conditions: {r['conditions']}" if r["conditions"] else
@@ -281,7 +360,7 @@ def rows_for(glasses: pd.DataFrame, table: pd.DataFrame) -> pd.DataFrame:
                         "reference_wavelength_nm": float("nan"),
                         "data_type": r["data_type"], "source_id": r["source_id"],
                         "notes": note})
-    for material, rows in dndt.items():
+    for (material, ray), rows in dndt.items():
         absolute = [r for r in rows
                     if _disputed(r) or _text(r, "basis") == "absolute"]
         v, used, how = point_value(absolute, D_LINE_UM)
@@ -289,13 +368,27 @@ def rows_for(glasses: pd.DataFrame, table: pd.DataFrame) -> pd.DataFrame:
             continue
         note = (f"calculated: {how}; point value at {used['temperature']}, not a "
                 f"+20/+40 C mean; confirmed by {used['confirmed_by']}")
-        for gid in _pages(glasses, material, True)["glass_id"]:
+        pages = _pages(glasses, material, not ray)
+        if ray:
+            pages = pages[pages["optic_axis"].fillna("").astype(str) == ray]
+        for gid in pages["glass_id"]:
             out.append({"glass_id": str(gid), "property": SUMMARY_DNDT,
                         "value": round(v, 3), "unit": "1e-6/K",
                         "reference_wavelength_nm": D_LINE_UM * 1000,
                         "data_type": "interpolated",
                         "source_id": used["source_id"], "notes": note})
     return pd.DataFrame(out, columns=cols)
+
+
+def _shown_on(r: dict, ray: str) -> bool:
+    """Does a row belong on a page of this ray ('o', 'e' or '')? dn/dT of one
+    index belongs to that ray only; an isotropic CTE or dn/dT never to a ray."""
+    axis = _text(r, "axis")
+    if r["property"] == DNDT and axis in RAYS:
+        return axis == ray
+    if r["property"] in ("cte", DNDT) and not axis:
+        return not ray
+    return True
 
 
 def material_rows(db, glass_id: str, prop: str | None = None) -> list:
@@ -311,18 +404,21 @@ def material_rows(db, glass_id: str, prop: str | None = None) -> list:
     gid = str(glass_id)
     if gid not in cache:
         one = db.glasses[db.glasses["glass_id"].astype(str) == gid]
-        family = str(one["glass_family"].iloc[0])
-        mine = table[table["material"] == family].to_dict("records")
-        iso = not _pages(one, family, True).empty
-        any_page = not _pages(one, family, False).empty
-        cache[gid] = [r for r in mine
-                      if (iso if r["property"] in ("cte", DNDT) else any_page)]
+        material = material_of(gid, str(one["glass_family"].iloc[0]))
+        ray = (str(one["optic_axis"].fillna("").iloc[0])
+               if "optic_axis" in one.columns else "")
+        if material is None or _pages(one, material, False).empty:
+            cache[gid] = []
+        else:
+            cache[gid] = [r for r in table[table["material"] == material]
+                          .to_dict("records") if _shown_on(r, ray)]
     return [r for r in cache[gid] if prop is None or r["property"] == prop]
 
 
 def describe(db, glass_id: str) -> list:
     """[(headline, detail), ...] for the values that are not ordinary
-    properties: every dn/dT row, and every disputed value of any property."""
+    properties: every dn/dT row, every value that states an axis, and every
+    disputed value of any property."""
     out = []
 
     def source(sid):
@@ -332,11 +428,13 @@ def describe(db, glass_id: str) -> list:
         return f"{s['source_name']} ({sid}) | license: {s['license']} | {s['source_url']}"
 
     for r in material_rows(db, glass_id):
-        prop = r["property"]
-        if prop != DNDT and not _disputed(r):
+        prop, axis = r["property"], _text(r, "axis")
+        if prop != DNDT and not axis and not _disputed(r):
             continue
         label = {"dn_dt": "dn/dT", "cte": "CTE", "density": "density",
                  "knoop_hardness": "Knoop hardness"}.get(prop, prop)
+        if axis:
+            label += f" ({AXIS_LABELS.get(axis, axis)})"
         value = f"{r['value']:g} {r['unit']}"
         if prop == DNDT:
             wl = _number(r["wavelength_um"])
@@ -349,6 +447,11 @@ def describe(db, glass_id: str) -> list:
             status = "disputed, not used for scoring or filtering"
             value = (f"{value} ({r['source_id']}) vs {r['confirmed_value']:g} "
                      f"({r['confirmed_by']})")
+        elif axis and (prop != DNDT or axis in NO_AXIS):
+            why = ("the source states no single axis" if axis in NO_AXIS
+                   else "direction-dependent")
+            status = f"shown only: {why}, not used for scoring or filtering"
+            value += f"; confirmed by {r['confirmed_by']} ({r['confirmed_value']:g})"
         else:
             usable = (_number(r["wavelength_um"]) is not None
                       and r["basis"] != NOT_STATED
