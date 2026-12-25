@@ -31,6 +31,7 @@ sys.path.insert(0, str(ROOT))
 
 from glassmatch.database import GlassDatabase  # noqa: E402
 from glassmatch.importers.agf import verified_label  # noqa: E402
+from glassmatch.importers.chalcogenides import contradicted  # noqa: E402
 from glassmatch.reference_check import (MIN_COVERAGE, REFERENCES,  # noqa: E402
                                         TOLERANCE, compare_to_reference,
                                         verdict)
@@ -124,6 +125,10 @@ def verify_against_maker(sell, db) -> int:
         inside = [(w, n) for w, n in pts
                   if (lo_ld is None or w >= lo_ld - 1e-9)
                   and (hi_ld is None or w <= hi_ld + 1e-9)]
+        # One entry the maker's own formula contradicts while it gives all the
+        # others is an error in the table; it is named, not hidden.
+        odd = contradicted({"formula": formula, "coefficients": coeffs}, inside)
+        inside = [e for e in inside if e not in odd]
         diffs = [abs(zemax_n(formula, coeffs, w) - n) for w, n in inside]
         notes = str(sell.at[i, "notes"]).split(MAKER_MARK)[0].split(MARK)[0]
         if len(inside) < MAKER_MIN_SAMPLES or not diffs or any(d != d for d in diffs):
@@ -135,7 +140,9 @@ def verify_against_maker(sell, db) -> int:
             lo, hi = inside[0][0], inside[-1][0]
             detail = (f"max |n - n_maker| = {mx:.5f} at {len(inside)} tabulated "
                       f"wavelengths {lo:g}-{hi:g} um ({where}); tolerance "
-                      f"{MAKER_TOL}")
+                      f"{MAKER_TOL}"
+                      + "".join(f"; the printed {n:g} at {w:g} um does not fit the "
+                                "maker's own formula and is not used" for w, n in odd))
             ok = mx <= MAKER_TOL
         if ok:
             label = verified_label(formula, None)

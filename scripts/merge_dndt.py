@@ -6,6 +6,8 @@ Reads the data workbooks staged for scripts/merge_agf.py (SCHOTT, OHARA,
 HOYA, CDGM, HIKARI; see glassmatch/importers/dndt_xlsx.py), matches each
 workbook glass to the stored glass of the same maker and name, and writes
 one row per (glass, wavelength, temperature interval, relative/absolute).
+Rows of sources that are not read here (makers' data sheets, see
+scripts/merge_chalcogenides.py; workbooks that are not staged) are kept.
 Run after merge_agf.py; rebuilds MANIFEST.json.
 """
 from __future__ import annotations
@@ -44,24 +46,30 @@ def _names(glasses: pd.DataFrame, maker: str) -> dict:
     return out
 
 
+def other_sources(old: pd.DataFrame, read: set) -> pd.DataFrame:
+    """The stored rows whose source was not read in this run."""
+    return old[~old["source_id"].isin(read)]
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     import warnings
     warnings.filterwarnings("ignore", module="openpyxl")
     glasses = pd.read_csv(NORM / "glasses.csv", dtype=str, keep_default_na=False)
-    rows = []
+    rows, read = [], set()
     for maker, sid, path in _jobs():
         if not Path(path).exists():
             print(f"skip {sid}: {path} not staged")
             continue
         got, rep = import_dndt_xlsx(path, maker, sid, _names(glasses, maker))
         rows += got
+        read.add(sid)
         print(f"{sid}: {len(got)} values, {rep['glasses']} glass rows, "
               f"columns {rep['columns']}, {len(rep['unmatched'])} unmatched"
               + (f", {rep['implausible']} implausible" if rep["implausible"] else ""))
         if rep["unmatched"]:
             print("   unmatched:", ", ".join(rep["unmatched"][:20]))
-    df = pd.DataFrame(rows)
+    df = pd.concat([pd.DataFrame(rows), other_sources(pd.read_csv(OUT), read)])
     # A glass in two workbooks of one maker (OHARA S and special-order)
     # keeps the first; the order above is the maker's own precedence.
     df = df.drop_duplicates(["glass_id", "wavelength_um", "t_lo_c", "t_hi_c",

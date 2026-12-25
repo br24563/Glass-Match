@@ -153,6 +153,9 @@ class GlassDatabase:
     # Manufacturers' measured dn/dT: one row per glass, wavelength,
     # temperature interval and basis (relative / absolute), in 1e-6/K.
     dn_dt_measured: pd.DataFrame = field(default_factory=pd.DataFrame)
+    # dn/dT a maker states at one temperature (temperature_c), or without
+    # temperature and basis ("not stated"; shown, never used).
+    dn_dt_points: pd.DataFrame = field(default_factory=pd.DataFrame)
 
     @classmethod
     def load(cls, data_dir: Path | str = DEFAULT_DATA_DIR,
@@ -188,6 +191,7 @@ class GlassDatabase:
             equivalents=_read("equivalents.csv", required=False),
             nonlinear_n2=_read("nonlinear_n2.csv", required=False),
             dn_dt_measured=_read("dn_dt_measured.csv", required=False),
+            dn_dt_points=_read("dn_dt_points.csv", required=False),
         )
         # Only a database read from disk may use the cache: one built in
         # memory (tests, imports) must never be answered from it.

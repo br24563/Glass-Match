@@ -152,10 +152,12 @@ def test_unknown_limit_and_unknown_glass_are_refused(db):
 # --- IR materials and crystals ----------------------------------------------
 
 def test_chalcogenides_match_across_makers_in_the_lwir(db):
-    """SCHOTT IRG 24 and CDGM HWS5 are both the Ge10As40Se50 class."""
+    """SCHOTT IRG 24, Vitron IG4, NHG IRG207 and CDGM HWS5 are all the
+    Ge10As40Se50 class: the other three come before everything else."""
     r = alt.find_alternatives(db, "SCHOTT-IRG24", band=LWIR)
-    assert r.table["glass_id"].iloc[0] == "CDGM-HWS5"
-    row = r.table.iloc[0]
+    assert set(r.table["glass_id"].iloc[:3]) == {
+        "VITRON-IG4", "NHG-IRG207", "CDGM-HWS5"}
+    row = r.table.set_index("glass_id").loc["CDGM-HWS5"]
     bt = band.band_table(db, LWIR).set_index("glass_id")
     assert row["d_n"] == pytest.approx(
         bt.loc["CDGM-HWS5", "n_mid"] - bt.loc["SCHOTT-IRG24", "n_mid"])

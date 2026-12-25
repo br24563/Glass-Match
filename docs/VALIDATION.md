@@ -177,9 +177,9 @@ range, transmission figures only between listed samples. Checks:
 ## 8. n(λ, T, p): the dn/dT model against the makers' measured tables
 
 Every maker with a data workbook also tabulates the dn/dT it measured, per
-line and per 20 K interval: 116,639 values for 1,031 glasses
+line and per 20 K interval: 116,719 values for 1,050 glasses
 (`dn_dt_measured.csv`, `scripts/merge_dndt.py`; SCHOTT, HOYA and HIKARI
-relative and absolute, OHARA and CDGM relative). `scripts/validate_dndt.py`
+relative and absolute, OHARA, CDGM and NHG relative). `scripts/validate_dndt.py`
 evaluates the SCHOTT dn/dT model from each glass's own TD record over the
 same interval - absolute, or relative to air via the Edlén air index - and
 compares, for every value inside the model's stated validity (−100 … +140 °C,
@@ -305,8 +305,11 @@ against the refractive-index tables of SCHOTT's IRG datasheets (n at 22 C,
 0.6-12 um, four decimals; extracted by `scripts/extract_schott_irg.py` to
 `data/validation/schott_irg_datasheets.csv`). IRG 22, 24 and 25 reproduce
 every tabulated value within 2e-4 (worst 1.9e-4) and are verified. IRG 26
-misses by 2.1e-4 and IRG 27 by 3e-3 - the IRG 27 datasheet is the September
-2018 edition, newer than the July 2018 .agf - so both stay archived; IRG 23
+misses by 2.1e-4 (2.6e-4 at 0.85 um), so its fit stays archived and its index
+is read from SCHOTT's table, 3-12 um. IRG 27 gives 17 of the 18 values to 5e-5
+and misses the one at 10 um by 3e-3: the sheet prints 2.3842, its own formula
+gives 2.3873 there, and 2.3842 breaks the smooth run of its neighbours. That one
+entry is not used and named in the fit's notes; the fit is verified. IRG 23
 has no datasheet. Their transmission data are used either way. The .agf's TD
 constants reproduce the datasheets' dn/dT at 22 C within 0.07e-6/K (IRG 22:
 0.63e-6/K).
@@ -319,6 +322,7 @@ n(lambda, T), dn/dT and thermal focus shift at IR wavelengths, interpolated
 linearly between the tabulated lines and never outside the interval. SCHOTT's
 IRG datasheets give dn/dT only at 22 C - a point, not an interval - so the IRG
 glasses still give no n(T) at IR wavelengths rather than stretch it over a span.
+Their dn/dT itself is used inside -30...+70 C, named as a value at 22 C (§17).
 In band mode the pair finder's gamma uses that band-centre dn/dT and the
 catalog CTE; materials missing either are left out of the athermal ranking.
 
@@ -514,9 +518,10 @@ difference (`glassmatch/crossref.py`):
 | OHARA Corporation sheet, 2026-01 | 87 | - | A guide "between similar glass types" |
 | OHARA web page, read 2026-12-24 | 302 | 53 | Types and codes side by side; basis not stated |
 | CDGM data book, 2026-09 | 498 | 19 | A similar glass **code**; composition differs |
+| LightPath BD-2 sheet, 2013-05 | 1 | - | "Equivalent Glasses": Schott/Vitron IG5 |
 | Maintainer's | 3 | - | Reviewed near-equivalents |
 
-That is 1,130 different pairs: 122 statements repeat a pair another source
+That is 1,131 different pairs: 122 statements repeat a pair another source
 gives. No maker says what its brackets mean. HOYA publishes an index too; it is
 not used, because its site's terms require written permission.
 
@@ -554,7 +559,7 @@ figures compare settings with each other; they are not an accuracy.
 
 <!-- crossref:begin -->
 
-1252 statements about 1130 different pairs, each searched both ways with the default settings. All tables but the causes count the pairs that can be found; the total counts a pair once however many makers state it.
+1253 statements about 1131 different pairs, each searched both ways with the default settings. All tables but the causes count the pairs that can be found; the total counts a pair once however many makers state it.
 
 **Rank among the listed glasses of the partner's own maker**
 
@@ -574,9 +579,11 @@ figures compare settings with each other; they are not an accuracy.
 | glass code match only, in brackets (CDGM-PDF-2026-09), reverse | 19 | 19 (100.0%) | 18 (94.7%) | 7 (36.8%) | 17 (89.5%) | 17 (89.5%) | 19 (100.0%) | 2 |
 | near-equivalent, reviewed, as stated | 3 | 3 (100.0%) | 3 (100.0%) | 1 (33.3%) | 2 (66.7%) | 3 (100.0%) | 3 (100.0%) | 2 |
 | near-equivalent, reviewed, reverse | 3 | 3 (100.0%) | 3 (100.0%) | 1 (33.3%) | 3 (100.0%) | 3 (100.0%) | 3 (100.0%) | 2 |
-| total, both ways | 2056 | 2043 (99.4%) | 2042 (99.3%) | 1601 (77.9%) | 1996 (97.1%) | 2037 (99.1%) | 2043 (99.4%) | 1 |
+| similar glass (LIGHTPATH-BD-2-DATASHEET), as stated | 1 | 1 (100.0%) | 1 (100.0%) | 1 (100.0%) | 1 (100.0%) | 1 (100.0%) | 1 (100.0%) | 1 |
+| similar glass (LIGHTPATH-BD-2-DATASHEET), reverse | 0 | - | - | - | - | - | - | - |
+| total, both ways | 2057 | 2044 (99.4%) | 2043 (99.3%) | 1602 (77.9%) | 1997 (97.1%) | 2038 (99.1%) | 2044 (99.4%) | 1 |
 
-At most 1899 (92.4%) of the total could be first here: where one glass has several stated partners from a maker, only one can be. Of the 442 listed that are not first, 244 are behind only glasses of the same six-digit code as the partner (variants of one glass, such as H-K9L and H-K9LGT).
+At most 1900 (92.4%) of the total could be first here: where one glass has several stated partners from a maker, only one can be. Of the 442 listed that are not first, 244 are behind only glasses of the same six-digit code as the partner (variants of one glass, such as H-K9L and H-K9LGT).
 
 **Rank among all alternatives listed**
 
@@ -596,7 +603,9 @@ At most 1899 (92.4%) of the total could be first here: where one glass has sever
 | glass code match only, in brackets (CDGM-PDF-2026-09), reverse | 19 | 19 (100.0%) | 18 (94.7%) | 1 (5.3%) | 8 (42.1%) | 14 (73.7%) | 16 (84.2%) | 4 |
 | near-equivalent, reviewed, as stated | 3 | 3 (100.0%) | 3 (100.0%) | 0 (0.0%) | 0 (0.0%) | 1 (33.3%) | 2 (66.7%) | 9 |
 | near-equivalent, reviewed, reverse | 3 | 3 (100.0%) | 3 (100.0%) | 0 (0.0%) | 0 (0.0%) | 1 (33.3%) | 3 (100.0%) | 6 |
-| total, both ways | 2056 | 2043 (99.4%) | 2042 (99.3%) | 405 (19.7%) | 1129 (54.9%) | 1558 (75.8%) | 1931 (93.9%) | 3 |
+| similar glass (LIGHTPATH-BD-2-DATASHEET), as stated | 1 | 1 (100.0%) | 1 (100.0%) | 0 (0.0%) | 1 (100.0%) | 1 (100.0%) | 1 (100.0%) | 2 |
+| similar glass (LIGHTPATH-BD-2-DATASHEET), reverse | 0 | - | - | - | - | - | - | - |
+| total, both ways | 2057 | 2044 (99.4%) | 2043 (99.3%) | 405 (19.7%) | 1130 (54.9%) | 1559 (75.8%) | 1932 (93.9%) | 3 |
 
 **Not inside the limits** (n and V distances in multiples of the limit)
 
@@ -639,6 +648,12 @@ glass code match only, in brackets (CDGM-PDF-2026-09), 19 pairs:
 |---|---|---|---|---|---|---|---|
 | outside the index limit | 1 | 1 | 1 | 1.25 | 1.25 | 0.17 | 0.17 |
 
+similar glass (LIGHTPATH-BD-2-DATASHEET), 1 pairs:
+
+| Why not inside the limits | As stated | Reverse | Listed anyway (top-up) | Median n | Largest n | Median V | Largest V |
+|---|---|---|---|---|---|---|---|
+| no index data | 0 | 1 | 0 | - | - | - | - |
+
 **The two parts** (rank among the partner's maker)
 
 | Searches | Pairs | Listed | Inside limits | Top 1 | Top 3 | Top 5 | Top 10 | Median rank |
@@ -650,6 +665,7 @@ glass code match only, in brackets (CDGM-PDF-2026-09), 19 pairs:
 | tuning, in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24) | 79 | 69 (87.3%) | 69 (87.3%) | 40 (50.6%) | 67 (84.8%) | 69 (87.3%) | 69 (87.3%) | 1 |
 | tuning, glass code match only, in brackets (CDGM-PDF-2026-09) | 26 | 26 (100.0%) | 26 (100.0%) | 13 (50.0%) | 23 (88.5%) | 24 (92.3%) | 26 (100.0%) | 1 |
 | tuning, near-equivalent, reviewed | 6 | 6 (100.0%) | 6 (100.0%) | 2 (33.3%) | 5 (83.3%) | 6 (100.0%) | 6 (100.0%) | 2 |
+| tuning, similar glass (LIGHTPATH-BD-2-DATASHEET) | 1 | 1 (100.0%) | 1 (100.0%) | 1 (100.0%) | 1 (100.0%) | 1 (100.0%) | 1 (100.0%) | 1 |
 | held back, glass code match only (CDGM-PDF-2026-09) | 197 | 197 (100.0%) | 197 (100.0%) | 161 (81.7%) | 192 (97.5%) | 195 (99.0%) | 197 (100.0%) | 1 |
 | held back, similar glass (HIKARI-XLSX-2025-06-01) | 172 | 170 (98.8%) | 170 (98.8%) | 160 (93.0%) | 170 (98.8%) | 170 (98.8%) | 170 (98.8%) | 1 |
 | held back, in comparative table (OHARA-XREF-WEB-2026-12-24) | 110 | 110 (100.0%) | 110 (100.0%) | 94 (85.5%) | 107 (97.3%) | 109 (99.1%) | 110 (100.0%) | 1 |
@@ -657,6 +673,7 @@ glass code match only, in brackets (CDGM-PDF-2026-09), 19 pairs:
 | held back, in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24) | 25 | 25 (100.0%) | 25 (100.0%) | 20 (80.0%) | 24 (96.0%) | 25 (100.0%) | 25 (100.0%) | 1 |
 | held back, glass code match only, in brackets (CDGM-PDF-2026-09) | 12 | 11 (91.7%) | 10 (83.3%) | 6 (50.0%) | 10 (83.3%) | 11 (91.7%) | 11 (91.7%) | 1 |
 | held back, near-equivalent, reviewed | 0 | - | - | - | - | - | - | - |
+| held back, similar glass (LIGHTPATH-BD-2-DATASHEET) | 0 | - | - | - | - | - | - | - |
 
 <!-- crossref:end -->
 
@@ -694,24 +711,24 @@ the lists are 14-20 % shorter. On the tuning part one pair is lost
 
 | Setting | Pairs | Inside limits | Top 1 | Top 3 | Top 1 in maker | Top 3 in maker | List: median | mean | longest |
 |---|---|---|---|---|---|---|---|---|---|
-| default | 1570 | 1560 (99.4%) | 306 (19.5%) | 833 (53.1%) | 1188 (75.7%) | 1523 (97.0%) | 15 | 18.3 | 56 |
-| index limit 0.005 | 1570 | 1544 (98.3%) | 309 (19.7%) | 833 (53.1%) | 1190 (75.8%) | 1513 (96.4%) | 10 | 13 | 52 |
-| index limit 0.015 | 1570 | 1562 (99.5%) | 303 (19.3%) | 821 (52.3%) | 1183 (75.4%) | 1517 (96.6%) | 21 | 23.7 | 61 |
-| index limit 0.02 | 1570 | 1562 (99.5%) | 302 (19.2%) | 811 (51.7%) | 1173 (74.7%) | 1511 (96.2%) | 27 | 29.9 | 98 |
-| V limit 2 | 1570 | 1558 (99.2%) | 305 (19.4%) | 838 (53.4%) | 1196 (76.2%) | 1520 (96.8%) | 12 | 15.3 | 54 |
-| V limit 4 | 1570 | 1560 (99.4%) | 304 (19.4%) | 825 (52.5%) | 1184 (75.4%) | 1523 (97.0%) | 18 | 20.9 | 59 |
-| V limit 5 | 1570 | 1560 (99.4%) | 305 (19.4%) | 821 (52.3%) | 1177 (75.0%) | 1522 (96.9%) | 19 | 23.4 | 65 |
-| index weight 6 | 1570 | 1560 (99.4%) | 312 (19.9%) | 840 (53.5%) | 1202 (76.6%) | 1528 (97.3%) | 15 | 18.3 | 56 |
-| V weight 4 | 1570 | 1560 (99.4%) | 309 (19.7%) | 841 (53.6%) | 1203 (76.6%) | 1524 (97.1%) | 15 | 18.3 | 56 |
-| index and V weights doubled | 1570 | 1560 (99.4%) | 310 (19.7%) | 849 (54.1%) | 1208 (76.9%) | 1526 (97.2%) | 15 | 18.3 | 56 |
-| partial dispersion weight 3 | 1570 | 1560 (99.4%) | 309 (19.7%) | 836 (53.2%) | 1192 (75.9%) | 1517 (96.6%) | 15 | 18.3 | 56 |
-| without partial dispersion | 1570 | 1560 (99.4%) | 301 (19.2%) | 821 (52.3%) | 1172 (74.6%) | 1523 (97.0%) | 15 | 18.3 | 56 |
-| without transmission | 1570 | 1560 (99.4%) | 299 (19.0%) | 813 (51.8%) | 1196 (76.2%) | 1530 (97.5%) | 15 | 18.3 | 56 |
-| without density | 1570 | 1560 (99.4%) | 294 (18.7%) | 800 (51.0%) | 1173 (74.7%) | 1519 (96.8%) | 15 | 18.3 | 56 |
-| without CTE | 1570 | 1560 (99.4%) | 309 (19.7%) | 845 (53.8%) | 1201 (76.5%) | 1521 (96.9%) | 15 | 18.3 | 56 |
-| without dn/dT | 1570 | 1560 (99.4%) | 312 (19.9%) | 857 (54.6%) | 1200 (76.4%) | 1528 (97.3%) | 15 | 18.3 | 56 |
-| without T_g | 1570 | 1560 (99.4%) | 315 (20.1%) | 849 (54.1%) | 1188 (75.7%) | 1520 (96.8%) | 15 | 18.3 | 56 |
-| index and V only | 1570 | 1560 (99.4%) | 296 (18.9%) | 782 (49.8%) | 1153 (73.4%) | 1504 (95.8%) | 15 | 18.3 | 56 |
+| default | 1571 | 1561 (99.4%) | 306 (19.5%) | 834 (53.1%) | 1189 (75.7%) | 1524 (97.0%) | 15 | 18.3 | 56 |
+| index limit 0.005 | 1571 | 1545 (98.3%) | 309 (19.7%) | 834 (53.1%) | 1191 (75.8%) | 1514 (96.4%) | 10 | 13 | 52 |
+| index limit 0.015 | 1571 | 1563 (99.5%) | 303 (19.3%) | 822 (52.3%) | 1184 (75.4%) | 1518 (96.6%) | 21 | 23.6 | 61 |
+| index limit 0.02 | 1571 | 1563 (99.5%) | 302 (19.2%) | 812 (51.7%) | 1174 (74.7%) | 1512 (96.2%) | 27 | 29.9 | 98 |
+| V limit 2 | 1571 | 1559 (99.2%) | 305 (19.4%) | 838 (53.3%) | 1197 (76.2%) | 1521 (96.8%) | 12 | 15.3 | 54 |
+| V limit 4 | 1571 | 1561 (99.4%) | 304 (19.4%) | 826 (52.6%) | 1185 (75.4%) | 1524 (97.0%) | 18 | 20.9 | 59 |
+| V limit 5 | 1571 | 1561 (99.4%) | 305 (19.4%) | 822 (52.3%) | 1178 (75.0%) | 1523 (96.9%) | 19 | 23.3 | 65 |
+| index weight 6 | 1571 | 1561 (99.4%) | 312 (19.9%) | 841 (53.5%) | 1203 (76.6%) | 1529 (97.3%) | 15 | 18.3 | 56 |
+| V weight 4 | 1571 | 1561 (99.4%) | 309 (19.7%) | 842 (53.6%) | 1204 (76.6%) | 1525 (97.1%) | 15 | 18.3 | 56 |
+| index and V weights doubled | 1571 | 1561 (99.4%) | 310 (19.7%) | 850 (54.1%) | 1209 (77.0%) | 1527 (97.2%) | 15 | 18.3 | 56 |
+| partial dispersion weight 3 | 1571 | 1561 (99.4%) | 309 (19.7%) | 837 (53.3%) | 1193 (75.9%) | 1518 (96.6%) | 15 | 18.3 | 56 |
+| without partial dispersion | 1571 | 1561 (99.4%) | 301 (19.2%) | 822 (52.3%) | 1173 (74.7%) | 1524 (97.0%) | 15 | 18.3 | 56 |
+| without transmission | 1571 | 1561 (99.4%) | 299 (19.0%) | 814 (51.8%) | 1197 (76.2%) | 1531 (97.5%) | 15 | 18.3 | 56 |
+| without density | 1571 | 1561 (99.4%) | 294 (18.7%) | 801 (51.0%) | 1174 (74.7%) | 1520 (96.8%) | 15 | 18.3 | 56 |
+| without CTE | 1571 | 1561 (99.4%) | 309 (19.7%) | 846 (53.9%) | 1202 (76.5%) | 1522 (96.9%) | 15 | 18.3 | 56 |
+| without dn/dT | 1571 | 1561 (99.4%) | 312 (19.9%) | 858 (54.6%) | 1201 (76.4%) | 1529 (97.3%) | 15 | 18.3 | 56 |
+| without T_g | 1571 | 1561 (99.4%) | 316 (20.1%) | 850 (54.1%) | 1189 (75.7%) | 1521 (96.8%) | 15 | 18.3 | 56 |
+| index and V only | 1571 | 1561 (99.4%) | 296 (18.8%) | 782 (49.8%) | 1154 (73.5%) | 1505 (95.8%) | 15 | 18.3 | 56 |
 
 Best on the tuning part: index and V weights doubled.
 
@@ -738,6 +755,7 @@ Best on the tuning part: index and V weights doubled.
 | tuning | in comparative table, in brackets (OHARA-XREF-WEB-2026-12-24) | 79 | 0 (0.0%) | 40 (50.6%) | 40 (50.6%) | 20.6 | 18.7 |
 | tuning | near-equivalent, reviewed | 6 | 0 (0.0%) | 2 (33.3%) | 2 (33.3%) | 23.4 | 22.4 |
 | tuning | similar glass (HIKARI-XLSX-2025-06-01) | 548 | 0 (0.0%) | 441 (80.5%) | 446 (81.4%) | 18 | 14.7 |
+| tuning | similar glass (LIGHTPATH-BD-2-DATASHEET) | 1 | 0 (0.0%) | 1 (100.0%) | 1 (100.0%) | 7 | 4 |
 | tuning | similar glass (OHARA-XREF-SHEET-2026-01) | 129 | 2 (1.6%) | 105 (81.4%) | 102 (79.1%) | 18 | 15.3 |
 
 <!-- crossref-settings:end -->
@@ -836,9 +854,11 @@ entries state and never on a close index:
    is now apart from fused silica;
 2. one maker's entries under exactly one glass name (four obsolete HIKARI
    glasses are listed twice in the 2019 file);
-3. 28 third-party mirror entries linked by hand, each with its evidence: 21 to
+3. 30 third-party mirror entries linked by hand, each with its evidence: 21 to
    a crystal's literature pages, 2 to OHARA's and SUMITA's own glass (same name,
-   same dispersion coefficients), 1 to CDGM's by name, 4 to another mirror entry.
+   same dispersion coefficients), 1 to CDGM's by name, 4 to another mirror entry, and
+   AMTIR1 and BD2 to their makers' own entries (§17), which came later than the
+   figures below.
 
 Originals that were offered their own material, of 273 with another entry of it:
 
@@ -849,7 +869,7 @@ Originals that were offered their own material, of 273 with another entry of it:
 | with mirrors | 113 | 4 | 0 |
 | with mirrors and obsolete | 113 | 17 | 0 |
 
-No chalcogenide glass was affected: none is in the database twice. With mirrors,
+No chalcogenide glass was affected: none was in the database twice then. With mirrors,
 284 of the 2,959 lists showed one material twice; now none does. No other list
 changed, except those for the four quartz pages: the same materials, but
 transmission is no longer compared, as it had been fused silica's.
@@ -865,6 +885,65 @@ whose forms differ and are mostly not stated, so ZnS can still be offered for
 ZnS; and moulded glasses (`..._MOLD`), a different index and so another form.
 
 *Pinned by* `tests/test_same_material.py`. The figures of §14 did not change.
+
+## 17. Chalcogenide glasses from the makers' data sheets
+
+`scripts/merge_chalcogenides.py` reads the sheets with
+`glassmatch/importers/chalcogenides.py`; nothing is typed in by hand.
+
+| Maker | Glasses | Index | dn/dT as stated |
+|---|---|---|---|
+| SCHOTT sheets, 2018 | IRG 22, 24, 25, 26, 27 | formula; IRG 26 table | absolute, at 22 °C, 0.6/1-12 µm |
+| Vitron sheets, 2020-10 | IG2, 3, 4, 5, 6, 9 | formula; IG3 table | absolute, at 20 °C, 3.4 / 7.0 / 10.6 µm |
+| NHG workbook, 2026-08 | IRG201-209 | formula | relative, mean −40…80 °C, 3-14 µm |
+| Amorphous Materials, 2024 | AMTIR-1, AMTIR-8 | formula, at 22 and 20 °C | basis not stated: shown, not used |
+| LightPath | BD-2, BD6 | table | BD-2: no wavelength or basis; BD6: not parsable |
+
+**Index.** A formula is stored only over the wavelengths where it gives the
+maker's own table within 2×10⁻⁴. Vitron's for IG3 misses by up to 1.4×10⁻³ at
+12 µm, so the table is used; NHG's for IRG208 holds from 1.53 µm. Tables are read
+linearly, and only from the wavelength where that errs by less than 10⁻³. BD6 is
+printed to three decimals, too coarse for a band V, so Find Alternatives cannot
+offer it; BD-2, IRG 26 and IG3 have four, enough for V where the index changes by
+0.01 over the band (BD-2: LWIR only).
+
+**dn/dT at one temperature** (`dn_dt_points.csv`) stands for a span only inside
+−30…+70 °C, at its wavelength or between two, and the method says "value at
+22 C, not a mean". The d-line column stays empty for these glasses.
+NHG heads one column "3 µm/3.39 µm" without saying which; it is stored at 3 µm.
+
+**CTE** is stated over 20…100 °C (SCHOTT, Vitron), −60…120 °C (NHG), 20…120 °C
+(CDGM HWS8, 9, 27), 25…100/150 °C (AMTIR) or no range (BD-2), not −30/+70 °C.
+Each row names its range and the lens thermal model repeats it. SCHOTT's `.agf`
+puts the 20…100 °C figure in its −30/+70 field. Two makers' files disagree with
+themselves: IRG 27 is 22.5 on the sheet and 21.0 in the `.agf` (the sheet is used);
+CDGM's 20/120 column differs from the `.agf` by up to 3.6×10⁻⁶/K (HWS2: 14.0 against
+17.6), and there the `.agf` value stays.
+
+**T_g** is stored under each maker's own term; only AMTIR names a method (dilatometer).
+
+**Coverage** of the 38 current chalcogenide entries (19 before): dn/dT at the
+middle of a band 29 (LWIR 29, MWIR 21; before 9 and 1), T_g 34 (11), density 35
+(17), CTE 35 (14), Knoop hardness 31 (11). HWS1-7 have none at 4 µm because CDGM's
+table starts at 5 µm. LightPath and Amorphous Materials glasses have none that can
+be used; HWS27 has none in CDGM's workbook.
+
+**Second pass.** 101 stored values were compared by eye with images of the printed pages
+(IRG 22, IRG 27, IG3, AMTIR-8, BD-2, BD6), units included, and 202 NHG values with the
+workbook's cells by position. No stored value differed. The pass found two things
+the import had wrong, now fixed: IRG 27's T_g (197 °C) was missed, and its printed
+index at 10 µm contradicts its own formula (§11).
+
+**Not used**: Umicore (GASIR; copying and storing need written consent), HOYA
+(written permission), AMTIR-2 (its sheet is marked confidential), the
+hardness and Poisson's ratio of AMTIR-1 and AMTIR-8 (not tied to their labels in the
+PDF's text) and BD6's density, T_g, CTE and dn/dT (garbled in the text): read off the
+page image they would be typed in from one source, which CONTRIBUTING.md forbids. Vitron, NHG, Amorphous
+Materials and LightPath state no terms of reuse; SCHOTT's disclaimer forbids
+copying for commercial purposes without permission. Each is quoted in
+`sources.csv`. The mirror entries of these makers are unchanged and stay hidden. Two of them,
+`INFRARED-AMTIR1` and `LIGHTPATH-BD2`, repeat a maker's entry and are linked to it in
+`same_material.py` (§16), so neither is offered as an alternative to the other.
 
 ## Not validated
 

@@ -30,9 +30,18 @@ def test_fits_verified_only_where_they_match_the_datasheet():
     for g in ("SCHOTT-IRG22", "SCHOTT-IRG24", "SCHOTT-IRG25"):
         assert not s.loc[g, "formula"].startswith("Non-dispersable")
         assert "Maker table check" in s.loc[g, "notes"]
-    for g in ("SCHOTT-IRG26", "SCHOTT-IRG27"):          # 2.1e-4 and 3e-3 off
-        assert s.loc[g, "formula"].startswith("Non-dispersable")
-        assert "FAILED" in s.loc[g, "notes"]
+    assert s.loc["SCHOTT-IRG26", "formula"].startswith("Non-dispersable")
+    assert "FAILED" in s.loc["SCHOTT-IRG26", "notes"]            # 2.6e-4 off
+
+
+def test_irg27_misses_one_entry_that_its_own_sheet_contradicts():
+    """The .agf fit is the formula printed on the IRG 27 sheet. It gives 17 of
+    the 18 tabulated values to 5e-5 and misses the one at 10 um by 3e-3."""
+    s = pd.read_csv(DEFAULT_DATA_DIR / "sellmeier.csv", dtype=str,
+                    keep_default_na=False).set_index("glass_id")
+    r = s.loc["SCHOTT-IRG27"]
+    assert not r["formula"].startswith("Non-dispersable")
+    assert "17 tabulated" in r["notes"] and "2.3842 at 10 um" in r["notes"]
 
 
 def test_lwir_transmission_and_dispersion(db):

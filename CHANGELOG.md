@@ -6,6 +6,15 @@ the patch version, schema/format changes bump the minor version.
 
 ## [Unreleased]
 
+### Chalcogenide glasses from the makers' own data
+- 19 current glasses from their makers' data sheets: Vitron IG2-IG6 and IG9, NHG IRG201-IRG209, Amorphous Materials AMTIR-1 and AMTIR-8, LightPath BD-2 and BD6 (`scripts/merge_chalcogenides.py`). The mirror entries of the same names are unchanged.
+- SCHOTT IRG 22-27: dn/dT at 22 °C, T_g, hardness, moduli and CTE with its stated range. IRG 26 and IRG 27 had no index in the program and now have one. CDGM HWS8, 9 and 27 get a CTE.
+- A dn/dT stated at one temperature is used inside −30/+70 °C and named as such; one without a basis is told but not used (`dn_dt_points.csv`).
+- Glass Detail shows dn/dT at the infrared wavelengths where the maker states it, and where each value comes from.
+- The lens thermal model says when a maker's CTE is stated over another range than −30/+70 °C.
+- One table entry a maker's own formula contradicts no longer fails the whole fit; the entry is named (SCHOTT IRG 27 at 10 µm).
+- `merge_dndt.py` keeps the rows of sources it did not read.
+
 ### Crystal properties and dn/dT
 - Absorption coefficients measured at one laser line are recorded as points with their sample (CVD ZnSe and CVD ZnS at 10.6 µm, both disputed) and shown in Glass Detail and `info`; they never stand for a band. No new LWIR transmission value: docs/VALIDATION.md section 11 lists what was searched.
 - Density and CTE for more cubic crystals: of 230 current crystal entries, density now on 72 (was 45) and CTE on 59 (was 39). Sources whose terms forbid reproduction are not used.

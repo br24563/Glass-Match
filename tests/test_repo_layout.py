@@ -296,6 +296,7 @@ _BUCKET_MAKERS = {
     "SUMITA Aug-2026": {"SUMITA"},
     "HIKARI June-2025": {"HIKARI", "NIKON"},
     "LZOS / Corning": {"LZOS", "CORNING"},
+    "Vitron IG": {"VITRON", "NHG", "AMI"},
     "IR (generic": {"INFRARED", "LIGHTPATH", "UMICORE"},
     "Polymers (Zeon": {"ZEON", "ARTON", "TOPAS", "ARCHER", "RPO"},
 }
