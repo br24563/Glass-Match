@@ -42,6 +42,11 @@ Two more rules cover dn/dT and disagreement:
 * **Disputed is shown, never used.** Where two good sources differ by more
   than the tolerance, the row carries both values with `disputed` = "yes".
   It does not reach `db.properties`, so nothing is scored or filtered on it.
+* **A laser-line absorption coefficient is a point.** An
+  `absorption_coefficient` row (1/cm) states its one wavelength, temperature
+  (or "not stated"), and the sample and method. It is only shown, with them:
+  never a property, never spread over a band or interpolated, and no
+  transmission is calculated from it.
 
 `attach` adds the scored rows to a loaded database's `properties` table, so every
 consumer - search, filters, Glass Detail, the lens thermal model - sees them
@@ -54,6 +59,7 @@ import pandas as pd
 FILE_NAME = "material_properties.csv"
 DATA_TYPE = "datasheet (transcribed)"
 DNDT = "dn_dt"
+ABSORPTION = "absorption_coefficient"
 SUMMARY_DNDT = "dn_dt_abs_d_20_40"
 D_LINE_UM = 0.5875618
 BASES = ("absolute", "relative", "not stated")
@@ -62,7 +68,9 @@ NOT_STATED = "not stated"
 # Largest relative difference between the two datasheets for a value to be
 # entered. Density is a property of the compound; expansion and hardness
 # depend on temperature, indenter load and orientation, so they agree less.
-AGREEMENT = {"density": 0.01, "cte": 0.05, "knoop_hardness": 0.05}
+# Absorption differs between samples; calorimetry states about 10 %.
+AGREEMENT = {"density": 0.01, "cte": 0.05, "knoop_hardness": 0.05,
+             ABSORPTION: 0.10}
 DEFAULT_AGREEMENT = 0.05
 # dn/dT passes through zero, where a relative tolerance means nothing:
 # agreement is 5 % or 0.5e-6/K (thermal.CHECK_TOL), whichever is larger,
@@ -220,7 +228,9 @@ def problems(table: pd.DataFrame, sources: pd.DataFrame | None = None) -> list:
         problem = _axis_problem(r)
         if problem:
             out.append(f"{tag}: {problem}")
-        if prop == DNDT:
+        if prop == ABSORPTION:
+            out.extend(f"{tag}: {p}" for p in _point_problems(r))
+        elif prop == DNDT:
             wl = _text(r, "wavelength_um")
             if wl != NOT_STATED and not (_number(wl) or 0) > 0:
                 out.append(f"{tag}: needs a wavelength in um or 'not stated'")
@@ -241,6 +251,25 @@ def problems(table: pd.DataFrame, sources: pd.DataFrame | None = None) -> list:
         if key in seen:
             out.append(f"row {i + 2}: {key[0]} has {key[1]} twice")
         seen.add(key)
+    return out
+
+
+def _point_problems(r) -> list:
+    """What an absorption point lacks: one wavelength, unit, a positive value,
+    the temperature (or 'not stated'), and the sample and method."""
+    out = []
+    if not (_number(_text(r, "wavelength_um")) or 0) > 0:
+        out.append("needs one wavelength in um")
+    if _text(r, "unit") != "1/cm":
+        out.append("an absorption coefficient must be in 1/cm")
+    if not (float(r["value"]) > 0 and float(r["confirmed_value"]) > 0):
+        out.append("an absorption coefficient must be positive (an upper "
+                   "limit is not a value)")
+    temp = _text(r, "temperature")
+    if temp != NOT_STATED and not stated_temperatures_c(temp):
+        out.append("needs a temperature or 'not stated'")
+    if not _text(r, "conditions"):
+        out.append("needs the sample and method in conditions")
     return out
 
 
@@ -346,7 +375,8 @@ def rows_for(glasses: pd.DataFrame, table: pd.DataFrame) -> pd.DataFrame:
             if axis not in NO_AXIS:
                 dndt.setdefault((r["material"], axis), []).append(r)
             continue
-        if _disputed(r) or axis:     # an axis value is never the plain one
+        # A point says nothing about a band; an axis value is never the plain one.
+        if r["property"] == ABSORPTION or _disputed(r) or axis:
             continue
         note = "; ".join(p for p in (
             f"conditions: {r['conditions']}" if r["conditions"] else
@@ -417,8 +447,8 @@ def material_rows(db, glass_id: str, prop: str | None = None) -> list:
 
 def describe(db, glass_id: str) -> list:
     """[(headline, detail), ...] for the values that are not ordinary
-    properties: every dn/dT row, every value that states an axis, and every
-    disputed value of any property."""
+    properties: every dn/dT row and absorption point, every value that states
+    an axis, and every disputed value of any property."""
     out = []
 
     def source(sid):
@@ -429,14 +459,19 @@ def describe(db, glass_id: str) -> list:
 
     for r in material_rows(db, glass_id):
         prop, axis = r["property"], _text(r, "axis")
-        if prop != DNDT and not axis and not _disputed(r):
+        if prop not in (DNDT, ABSORPTION) and not axis and not _disputed(r):
             continue
         label = {"dn_dt": "dn/dT", "cte": "CTE", "density": "density",
                  "knoop_hardness": "Knoop hardness"}.get(prop, prop)
         if axis:
             label += f" ({AXIS_LABELS.get(axis, axis)})"
         value = f"{r['value']:g} {r['unit']}"
-        if prop == DNDT:
+        if prop == ABSORPTION:
+            label = ("absorption coefficient at "
+                     f"{_number(r['wavelength_um']):g} um")
+            temp = r["temperature"]
+            value += (f", {r['conditions']}, temperature {temp}")
+        elif prop == DNDT:
             wl = _number(r["wavelength_um"])
             label += (f" at {wl:g} um" if wl is not None
                       else " (wavelength not stated)")
@@ -447,6 +482,11 @@ def describe(db, glass_id: str) -> list:
             status = "disputed, not used for scoring or filtering"
             value = (f"{value} ({r['source_id']}) vs {r['confirmed_value']:g} "
                      f"({r['confirmed_by']})")
+            if prop == ABSORPTION:
+                status += "; one wavelength, not used over a band"
+        elif prop == ABSORPTION:
+            status = "shown only: one wavelength, not used over a band"
+            value += f"; confirmed by {r['confirmed_by']} ({r['confirmed_value']:g})"
         elif axis and (prop != DNDT or axis in NO_AXIS):
             why = ("the source states no single axis" if axis in NO_AXIS
                    else "direction-dependent")
