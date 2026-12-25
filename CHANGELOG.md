@@ -6,6 +6,11 @@ the patch version, schema/format changes bump the minor version.
 
 ## [Unreleased]
 
+### Optical polymers
+- Four ZEONEX optical grades (K22R, K26R, T62R, 360R) from Zeon Specialty Materials' sheets: n_d, density, T_g, CTE. No Abbe number is published, so they cannot be matched by dispersion (`scripts/merge_polymers.py`).
+- Measured PMMA (two), polystyrene, polycarbonate and Zeonex E48R pages from refractiveindex.info, with dispersion. The mirror's E48R is linked to the measured one.
+- Other makers' terms forbid reuse or could not be read; see docs/VALIDATION.md section 18.
+
 ### Chalcogenide glasses from the makers' own data
 - 19 current glasses from their makers' data sheets: Vitron IG2-IG6 and IG9, NHG IRG201-IRG209, Amorphous Materials AMTIR-1 and AMTIR-8, LightPath BD-2 and BD6 (`scripts/merge_chalcogenides.py`). The mirror entries of the same names are unchanged.
 - SCHOTT IRG 22-27: dn/dT at 22 °C, T_g, hardness, moduli and CTE with its stated range. IRG 26 and IRG 27 had no index in the program and now have one. CDGM HWS8, 9 and 27 get a CTE.
