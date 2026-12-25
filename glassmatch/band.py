@@ -19,6 +19,8 @@ extrapolated. The figures are CALCULATED. The triad presets are conventions
 """
 from __future__ import annotations
 
+from functools import lru_cache
+
 import pandas as pd
 
 PRESETS = {
@@ -168,6 +170,7 @@ def band_glass_table(gtable: pd.DataFrame, bt: pd.DataFrame, db=None,
 ROOM_C = (15.0, 30.0)
 
 
+@lru_cache(maxsize=None)
 def measurement_temperature_c(name: str):
     """Measurement temperature (C) a crystal page's display name states
     ('Si (Li, 100 K)' -> -173.15), or None when it states none."""
